@@ -1,28 +1,41 @@
 # YS Film AI
 
-YS Film AI is the family of tools for making and reviewing commercial videos. Start with **YS Director**, the skill that helps you choose an idea, plan the shots and check the final cut.
+Plan, review and finish commercial videos with an AI agent.
 
-## Get YS Director
+## Install
 
-Open the project where you want to work. Paste this into Codex or Claude Code:
+Open your project in Codex or Claude Code and paste this:
 
 ```text
-Install YS Director in this project from https://github.com/YoussTech-Gn/Ys-Director. Copy the complete ys-director folder into .agents/skills/ for Codex or .claude/skills/ for Claude Code, using the host I am running now. Verify that ys-director/SKILL.md is installed and that its name is ys-director. Tell me the command to use in my next session.
+Install YS Film AI from:
+https://github.com/YoussTech-Gn/Ys-Film-Ai
+
+Copy the complete ys-film-ai folder into the skills directory
+for the agent I am using in this project.
+Verify that ys-film-ai/SKILL.md is installed.
+Tell me how to invoke it in a new session.
 ```
 
-You need access to the [YS Director repository](https://github.com/YoussTech-Gn/Ys-Director). You can also [download its archive](https://github.com/YoussTech-Gn/Ys-Director/archive/refs/heads/main.zip) and give your agent the extracted folder.
+In Codex the project skills directory is `.agents/skills/`.
+In Claude Code it is `.claude/skills/`. GitHub access to this
+repository is required. You can also download the repository
+archive and give the extracted folder to your agent.
 
-## Your first brief
+## Use it
 
-In a new project session, type `$ys-director` in Codex or `/ys-director` in Claude Code, then add:
+Start a new session. Type `$ys-film-ai` in Codex or
+`/ys-film-ai` in Claude Code, then describe your project.
 
-> I have one product photo and the physical product. Plan a 12-second ad I can shoot today. Tell me where the camera goes and what the viewer should understand by the end.
+> Review this ad at phone size. List the most important problems,
+> their timestamps, and the smallest fixes.
 
-Already have footage? Attach it and ask for the three fixes that would most improve the cut. The [YS Director guide](https://github.com/YoussTech-Gn/Ys-Director#try-it) shows how to request a plan, review or delivery check.
+The skill can also plan shots, guide production and prepare a
+delivery review. Actual visual and sound judgments require the
+video and playback tools. Local technical checks require Python,
+FFmpeg and ffprobe. Pillow is needed for contact sheets.
 
-## Coming from AI Commercial Director?
-
-This repository contains the earlier production toolkit. Its maintained successor is YS Director. The installation message above fetches the current skill directly from its maintained repository.
+YS Film AI includes the production and review toolkit also used by
+[YS Director](https://github.com/YoussTech-Gn/Ys-Director).
 
 ## License
 
