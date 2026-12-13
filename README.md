@@ -1,0 +1,6 @@
+# AI Commercial Director · v1.0.0
+Independent, modular Agent Skill for commercial direction, finishing, QA and handover. Copy the entire `ai-commercial-director` directory into the skills location supported by your agent (e.g. `.agents/skills/` where supported). Do not copy only SKILL.md. Use: “Use ai-commercial-director to audit/direct/finish this campaign.” Installation and automatic activation depend on the host.
+
+Core rules in SKILL.md; task-specific detail in references; project templates and an example house profile in assets; local QA tools in scripts; automated smoke tests and manual agent scenarios in tests. Python 3.10+, FFmpeg/ffprobe on PATH; Pillow required only for contact sheets. No API keys, paid services or network calls in scripts. The profile is a starting point, not a platform standard. Adapt its fields to actual brief and use verified source color conversion. The scripts are not a substitute for manual viewing/listening or AE and cloud validation.
+
+Run `python -m unittest discover -s tests -v` from this directory. See VALIDATION.md for packaging and test scope. The Skill is an original synthesis; references/research.md records external influences and limitations. No full ad or agent benchmark executed.

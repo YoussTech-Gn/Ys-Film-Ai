@@ -1,0 +1,16 @@
+# Project brief (copy to project; do not invent unknowns)
+- Campaign / version / owner / approver:
+- Brand / SKU / approved reference IDs:
+- Audience / market / language:
+- Business objective / desired response / CTA:
+- Core idea / reason to believe:
+- Approved product claims and evidence:
+- Style / references / forbidden treatments:
+- Duration / rational FPS / target frames / placement specs and source dates:
+- Aspect ratios / safe-zone overlays / captions / mandatory text:
+- Audio target / true peak / delivery codec / byte caps:
+- Budget / credits / approved services / data-sharing authorization:
+- Rights / disclosures / privacy / review schedule:
+- Editability level (A/B/C) / delivery audience:
+- Locked ranges / known blockers / assumptions:
+- Approval records (date, owner, scope, version):
