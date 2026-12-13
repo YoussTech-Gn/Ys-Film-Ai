@@ -25,3 +25,7 @@ Already have footage? Attach it and ask for the three fixes that would most impr
 ## Coming from AI Commercial Director?
 
 This repository contains the earlier production toolkit. Its maintained successor is YS Director. The installation message above fetches the current skill directly from its maintained repository.
+
+## License
+
+MIT License. Copyright (c) 2026 YoussTech. See [LICENSE](LICENSE).
