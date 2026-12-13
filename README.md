@@ -1,7 +1,5 @@
 # YS Film AI
 
-**Say it:** “why-ess film ay-eye”
-
 YS Film AI is the family of tools for making and reviewing commercial videos. Start with **YS Director**, the skill that helps you choose an idea, plan the shots and check the final cut.
 
 ## Get YS Director
