@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "note": "Dated snapshot for planning. The live catalog wins. null means the limit could not be confirmed. Store no prices here.",
+  "models": [
+    {
+      "id": "seedance_2_6",
+      "output": "video",
+      "limits": {
+        "min_seconds": 4,
+        "max_seconds": 30,
+        "whole_seconds": true,
+        "resolutions": [
+          "720p",
+          "1080p",
+          "4k"
+        ],
+        "image_references": 30,
+        "video_references": 10,
+        "audio_references": 10,
+        "video_total_seconds": 30,
+        "audio_total_seconds": 30,
+        "video_clip_seconds": null,
+        "audio_clip_seconds": null,
+        "frame_images": true,
+        "frames_with_references": null,
+        "draft": null
+      },
+      "source": [
+        "Higgsfield live catalog, models_explore get seedance_2_6 (read-only)",
+        "https://docs.byteplus.com/docs/en/modelark/seedance-2-6.md",
+        "https://runware.ai/docs/models/bytedance-seedance-2-6.md"
+      ],
+      "verified_at": "2026-12-22",
+      "notes": "The 30 s totals for reference video and audio come from the vendor documents, not the catalog. Sources disagree on combining start or end frames with references: the catalog counts them in one image limit, and another host of the model forbids it. Left as null. No 480p and no draft mode. Start and end frames count toward the 30 images."
+    },
+    {
+      "id": "seedance_2_5",
+      "output": "video",
+      "limits": {
+        "min_seconds": 4,
+        "max_seconds": 30,
+        "whole_seconds": true,
+        "resolutions": [
+          "480p",
+          "720p",
+          "1080p",
+          "4k"
+        ],
+        "image_references": 30,
+        "video_references": 10,
+        "audio_references": 10,
+        "video_total_seconds": 30,
+        "audio_total_seconds": 30,
+        "video_clip_seconds": null,
+        "audio_clip_seconds": null,
+        "frame_images": true,
+        "frames_with_references": null,
+        "draft": {
+          "resolution": "480p",
+          "finalises_to": [
+            "1080p",
+            "4k"
+          ],
+          "expires_days": 7
+        }
+      },
+      "source": [
+        "Higgsfield live catalog, models_explore get seedance_2_5 (read-only)",
+        "https://higgsfield.ai/enterprise-help-center/platform/seedance-prompt-guides"
+      ],
+      "verified_at": "2026-12-22",
+      "notes": "The 30 s totals for reference video and audio come from the vendor documents, not the catalog. Sources disagree on combining start or end frames with references: the catalog counts them in one image limit, and another host of the model forbids it. Left as null. 480p always creates a draft. Finalising renders and bills the whole draft. Start and end frames count toward the 30 images."
+    },
+    {
+      "id": "happy_wan",
+      "output": "video",
+      "limits": {
+        "min_seconds": 2,
+        "max_seconds": 45,
+        "whole_seconds": true,
+        "resolutions": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "image_references": 50,
+        "video_references": 10,
+        "audio_references": 10,
+        "video_total_seconds": 45,
+        "audio_total_seconds": null,
+        "video_clip_seconds": null,
+        "audio_clip_seconds": [
+          2,
+          45
+        ],
+        "frame_images": true,
+        "frames_with_references": false,
+        "draft": null
+      },
+      "source": [
+        "Higgsfield live catalog, models_explore get happy_wan (read-only)"
+      ],
+      "verified_at": "2026-12-22",
+      "notes": "No draft mode in the catalog: a second run at a higher resolution is a new take. No total for reference audio is stated."
+    },
+    {
+      "id": "happy_wan_prime",
+      "output": "video",
+      "limits": {
+        "min_seconds": 2,
+        "max_seconds": 45,
+        "whole_seconds": true,
+        "resolutions": [
+          "480p",
+          "720p",
+          "1080p",
+          "4k"
+        ],
+        "image_references": 50,
+        "video_references": 10,
+        "audio_references": 10,
+        "video_total_seconds": 45,
+        "audio_total_seconds": null,
+        "video_clip_seconds": null,
+        "audio_clip_seconds": [
+          2,
+          45
+        ],
+        "frame_images": true,
+        "frames_with_references": false,
+        "draft": null
+      },
+      "source": [
+        "Higgsfield live catalog, models_explore get happy_wan_prime (read-only)"
+      ],
+      "verified_at": "2026-12-22",
+      "notes": "HDR only at 4k. No draft mode in the catalog. No total for reference audio is stated."
+    },
+    {
+      "id": "muse_video_2_0",
+      "output": "video",
+      "limits": {
+        "min_seconds": 4,
+        "max_seconds": 30,
+        "whole_seconds": true,
+        "resolutions": [
+          "720p"
+        ],
+        "image_references": 20,
+        "video_references": 5,
+        "audio_references": 5,
+        "video_total_seconds": 30,
+        "audio_total_seconds": null,
+        "video_clip_seconds": [
+          4,
+          30
+        ],
+        "audio_clip_seconds": null,
+        "frame_images": false,
+        "frames_with_references": false,
+        "draft": null
+      },
+      "source": [
+        "Higgsfield live catalog, models_explore get muse_video_2_0 (read-only)"
+      ],
+      "verified_at": "2026-12-22",
+      "notes": "The catalog has no resolution setting and no start or end frame role. 720p comes from its tags. No seconds limit for reference audio is stated."
+    },
+    {
+      "id": "seedream_5_5",
+      "output": "image",
+      "limits": {
+        "resolutions": [
+          "1k",
+          "1.5k",
+          "2k",
+          "4k"
+        ],
+        "image_references": 10,
+        "video_references": 0,
+        "audio_references": 0,
+        "frame_images": false,
+        "frames_with_references": false,
+        "draft": null
+      },
+      "source": [
+        "Higgsfield live catalog, models_explore get seedream_5_5 (read-only)"
+      ],
+      "verified_at": "2026-12-22",
+      "notes": "Image output. Clay layout and swatches share the 10 references."
+    }
+  ]
+}
