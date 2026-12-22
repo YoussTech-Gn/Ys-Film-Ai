@@ -1,4 +1,8 @@
-# Validation for 2.1.0
+# Validation for 2.1.1
+
+Version 2.1.1 changes guides only: which shots to build instead of generating, and how to place a title over a take. The scripts and tests are the same as in 2.1.0. All 57 tests were run again on 2026-12-22 on Linux with Python 3.13.18 and pass. No credits were spent. Everything below was checked on 2.1.0 or earlier.
+
+## Checked for 2.1.0
 
 Checked on 2026-12-22 on Linux, and later the same day [on Windows](#windows-added-after-the-release). The tests and the dry run spent no Higgsfield credits. One paid scene was generated afterwards, with 2.0.0. Version 2.1.0 applies its findings and spent nothing, so its new advice has not been tried on a paid scene: [what changed and why](docs/proof/FOLLOW-UP.md).
 

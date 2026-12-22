@@ -12,7 +12,7 @@ https://github.com/YoussTech-Gn/Ys-Film-Ai
 
 Copy the complete ys-film-ai folder into the skills directory
 for the agent I am using in this project.
-Verify that ys-film-ai/SKILL.md is installed and says version 2.1.0.
+Verify that ys-film-ai/SKILL.md is installed and says version 2.1.1.
 Tell me how to invoke it in a new session.
 ```
 
@@ -80,6 +80,7 @@ Then start with its sister, [YS Director](https://github.com/YoussTech-Gn/Ys-Dir
 | - | - |
 | Turn an idea into a script or a shot plan | YS Director |
 | Generate those shots without losing track of credits | YS Film AI |
+| Make a title, a chart or a map that moves, for zero credits | YS Director |
 | Pick the best take, or check the video before delivery | YS Director |
 
 Film AI also works alone. It will just tell you that nobody has approved the creative side or run the technical checks.
@@ -88,7 +89,7 @@ Film AI also works alone. It will just tell you that nobody has approved the cre
 
 - **One paid scene is all the proof there is.** It was one model at 480p. That is a start, not a guarantee.
 - No 1080p final has been made.
-- Version 2.1.0 learned from that scene, but its new advice has not been tried on another paid one.
+- Versions 2.1.0 and 2.1.1 learned from that scene, but their new advice has not been tried on another paid one.
 - The scripts pass their tests on Linux and Windows.
 - In 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion.
 - It has not been tried in Codex yet.

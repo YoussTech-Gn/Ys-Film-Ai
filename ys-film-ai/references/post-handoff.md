@@ -30,6 +30,12 @@ One request for trims, speed changes, sound and music together came back with un
 
 Grades: 1, 4 and 5 are Hypothesis, 2 and 3 answer the failure above. Order of tasks: selection, trims, speed, picture lock, colour, sound.
 
+## Titles over a take
+
+YS Director can render a title with a transparent background (`render_motion.py title.html title.mov`). Place it over the take in the edit. Do not burn it into the only copy of the take.
+
+Look at the title against the start, middle and end of the shot. On the Proof clip the first position covered the hands holding the watch. The empty wall on the right worked (Trial, one clip).
+
 ## Sound after picture lock
 
 A changed picture meant redoing the sound (Observed failure, W 5:26:47). Sound from different takes also breaks at the cuts (Observed failure, W 4:34:47). Use scratch sound until the picture is locked.
