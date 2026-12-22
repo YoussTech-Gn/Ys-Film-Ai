@@ -7,6 +7,7 @@ Exit 0 done, 1 refused, 2 unverified.
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import shutil
@@ -33,7 +34,7 @@ HEADER = [
 CURRENCY = "credits"
 HELD = ("reserved", "submitted", "unknown")
 FINAL = ("completed", "failed")
-STATUSES = ("quoted", *HELD, *FINAL)
+STATUSES = ("quoted", *HELD, *FINAL, "released")
 DUE_WITHIN = timedelta(hours=48)
 
 WORKFLOW = """\
@@ -44,6 +45,7 @@ order of work:
   reserve    holds the credits, all listed jobs or none. Needs a credit_cap
   submit     run it BEFORE sending. Then send, and run it again with
              --provider-job-id to record the id the provider returned
+  release    frees jobs that were never sent, all listed jobs or none
   complete   with the credits really billed
   fail       after the provider confirms the failure. --billed 0 if refunded
   unknown    after a timeout. The credits stay held. Search recent
@@ -207,6 +209,24 @@ def set_provider_id(rows, row, provider_job_id):
     row["provider_job_id"] = provider_job_id
 
 
+def reference_files(request, contract, contract_path):
+    """The file behind each reference, with its hash if it can be read, and references with no file."""
+    declared = {element["id"]: element.get("reference") for element in contract["elements"]}
+    files, missing = [], []
+    for reference in request.get("references", []):
+        name = reference.get("element") or reference["path"]
+        path = reference.get("path") or declared.get(name)
+        if not path:
+            missing.append(name)
+            continue
+        entry = {"ref": name, "path": path}
+        file = contract_file(contract_path, path)
+        if file.is_file():
+            entry["sha256"] = hashlib.sha256(file.read_bytes()).hexdigest()
+        files.append(entry)
+    return files, missing
+
+
 def quote(args, contract, rows):
     request = read_json(args.request)
     report = preflight(request, contract, args.contract, read_json(args.models))
@@ -227,6 +247,11 @@ def quote(args, contract, rows):
     settings["shots"] = [shot["shot_id"] for shot in request.get("shots", [])]
     if report.names("UNVERIFIED"):
         settings["accepted_unverified"] = report.names("UNVERIFIED")
+    files, missing = reference_files(request, contract, args.contract)
+    if files:
+        settings["reference_files"] = files
+    if missing:
+        result["note"] = "No file is recorded for " + ", ".join(missing) + ". Give its path in the request."
     references = dict.fromkeys(
         reference.get("element") or reference["path"] for reference in request.get("references", [])
     )
@@ -264,6 +289,14 @@ def reserve(args, contract, rows):
     return 0, {"reserved": args.job_ids, "held_now": plain(wanted)}
 
 
+def release(args, contract, rows):
+    if len(set(args.job_ids)) != len(args.job_ids):
+        raise Refused("A job is listed twice")
+    for row in [find(rows, job_id, "quoted", "reserved") for job_id in args.job_ids]:
+        row.update(status="released", cost="0")
+    return 0, {"released": args.job_ids}
+
+
 def submit(args, contract, rows):
     row = find(rows, args.job_id, "reserved", "submitted")
     if row["status"] == "submitted" and not args.provider_job_id:
@@ -296,10 +329,9 @@ def complete(args, contract, rows):
 
 
 def fail(args, contract, rows):
-    row = find(rows, args.job_id, "reserved", "submitted")
-    if row["status"] == "reserved" and args.billed:
-        raise Refused(f"{args.job_id} was never sent, so it cannot have been billed")
-    return finish(row, rows, args, "failed")
+    if any(row["job_id"] == args.job_id and row["status"] == "reserved" for row in rows):
+        raise Refused(f"{args.job_id} was never sent, so it cannot have failed. Use release.")
+    return finish(find(rows, args.job_id, "submitted"), rows, args, "failed")
 
 
 def unknown(args, contract, rows):
@@ -402,8 +434,8 @@ def summary(args, contract, rows):
 
 READ_ONLY = {"due": due, "summary": summary}
 WRITERS = {
-    "quote": quote, "reserve": reserve, "submit": submit, "complete": complete,
-    "fail": fail, "unknown": unknown, "resolve": resolve, "refund": refund,
+    "quote": quote, "reserve": reserve, "release": release, "submit": submit,
+    "complete": complete, "fail": fail, "unknown": unknown, "resolve": resolve, "refund": refund,
 }
 
 
@@ -424,6 +456,8 @@ def build_parser():
         help="a preflight check you confirmed against a live source. Repeat as needed",
     )
     command = commands.add_parser("reserve", help="hold credits for quoted jobs, all or none")
+    command.add_argument("job_ids", nargs="+", metavar="JOB_ID")
+    command = commands.add_parser("release", help="free quoted or reserved jobs that will never be sent, all or none")
     command.add_argument("job_ids", nargs="+", metavar="JOB_ID")
 
     def job_command(name, help_text, billed=False, required=True):

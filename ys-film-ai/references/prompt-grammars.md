@@ -25,9 +25,10 @@ Then add what the plan already decided: first state, last state, sides of the fr
 | Give each reference one job in words: face, place, movement or sound | Official workflow | Seedance 2.5 and HappyWan guides below |
 | Do not describe again what a reference already shows. Spend words on action and camera | Official workflow | [HappyWan guide](https://higgsfield.ai/blog/happy-wan-prompt-guide) |
 | Write time ranges that follow each other without gaps. They budget time and are not exact cut points | Official workflow | [Seedance 2.5 guide](https://higgsfield.ai/enterprise-help-center/platform/seedance-prompt-guides) |
+| Give **every** shot a range longer than its planned length, and end its action before the range ends: [margins](shots-and-previs.md#give-every-shot-a-margin) | Trial | Proof |
 | Say "while" for things that happen together. Otherwise they tend to play one after another | Observed | Skill: Seedance Shot Prompt |
 | Say where each person looks. Without it they tend to look into the lens | Observed failure | Skill: Seedance Shot Prompt |
-| Describe the state you want. Naming an unwanted thing, even to forbid it, can bring it in | Observed failure | Skill: Film Take Check |
+| Describe the state you want. Naming an unwanted thing, even to forbid it, can bring it in. For stills of places there is [an exception to try](#seedream-55) | Observed failure | Skill: Film Take Check |
 | Leave about 2.5 words per second for plain speech, less for slow speech. If the contract has `speech_rates`, that wins | Observed | Skill: Seedance Shot Prompt |
 | Do not rely on generation alone for text, logos or subtitles that must be exact. Finish them in the edit | Official workflow | [Seedance 2.5 guide](https://higgsfield.ai/enterprise-help-center/platform/seedance-prompt-guides) |
 | Ask in plain words: "No background music". It lowers the risk but does not remove it, so listen to every take | Observed failure | W 1:56:58, 3:05:01 |
@@ -107,6 +108,8 @@ Model: `muse_video_2_0`. 720p only, so preflight refuses it for a larger deliver
 
 For stills and edits. One change per edit, then the list of what must stay. Put words that must be printed in quotation marks and say where they go ([Higgsfield](https://higgsfield.ai/blog/seedream-5-5-higgsfield), 2026-11-09, Official workflow). Before a second edit on the same image, read [edits](assets.md#edits).
 
+**Exclusions in stills.** First describe [the whole room and its lights](assets.md#location). Then one short exclusion may close the prompt, for example "no people, no windows, no text". A host of the model writes its own examples this way ([Runware](https://runware.ai/docs/models/bytedance-seedream-5-5/guides/prompting), 2026-11-09, Official workflow). Whether it really keeps a window out is a Hypothesis: our paid scene had no exclusion in the prompt, so the two ways were never compared. If the thing appears anyway, [look for a crop](assets.md#crop-before-you-repeat), then remove the exclusion instead of making it stronger.
+
 ## Previs in the prompt
 
 The Seedance 2.5 guide separates two kinds (Official workflow, [guide](https://higgsfield.ai/enterprise-help-center/platform/seedance-prompt-guides)). Decide which one you have:
@@ -127,6 +130,6 @@ Write acting, eyes and lines in words, because a blockout has no face (Observed,
 
 1. Save the prompt at the `prompt_path` of the request.
 2. Every reference in the request appears in the prompt with a role, and the other way round.
-3. Shot count, ranges and total seconds match the request.
+3. Shot count and total seconds match the request. Each range is the planned length plus its margin.
 4. Each line is there once, and fits its time.
 5. Go to [the paid job loop](session-and-budget.md#one-paid-job-start-to-end).

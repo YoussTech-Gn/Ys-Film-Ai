@@ -6,7 +6,7 @@ An AI agent uses this skill to group shots into jobs, prepare references, write 
 
 > **Version 2.0.0 changed what this skill does.** It no longer plans or reviews videos. For that, install [YS Director](https://github.com/YoussTech-Gn/Ys-Director). See [MIGRATION.md](MIGRATION.md).
 
-**Not yet tried on a paid scene.** The scripts are tested, but no video has been generated with this workflow. See [VALIDATION.md](VALIDATION.md).
+**Tried on one paid scene so far**, three shots at 480p. That is weak evidence, and no final at 1080p has been made. See [VALIDATION.md](VALIDATION.md).
 
 ## Which skill do I need?
 
@@ -28,7 +28,7 @@ https://github.com/YoussTech-Gn/Ys-Film-Ai
 
 Copy the complete ys-film-ai folder into the skills directory
 for the agent I am using in this project.
-Verify that ys-film-ai/SKILL.md is installed and says version 2.0.0.
+Verify that ys-film-ai/SKILL.md is installed and says version 2.1.0.
 Tell me how to invoke it in a new session.
 ```
 

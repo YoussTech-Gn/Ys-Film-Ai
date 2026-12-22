@@ -3,14 +3,14 @@ name: ys-film-ai
 description: Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once. Use to start a generation project, group shots into jobs, prepare character, location or voice references, build a previs, write Seedance, HappyWan, Muse Video or Seedream prompts for planned shots, check and quote a request, track credits, drafts and timeouts, repair a failed take, or hand takes back for editing and QC. Not for story, creative direction, shot design, choosing the final take, technical QC or delivery review. Those belong to YS Director.
 metadata:
   author: YoussTech
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # YS Film AI
 
 Take shots someone has already approved and return takes that can be used, at a known cost. The value is control: which asset version was used, what each job cost, when a draft expires, and why a retry changed one thing.
 
-**Status: this workflow has not been tried on a paid scene.** The scripts are tested and vendor limits were read on the dates given. The prompts and the order of work have not been proven by a paid generation. Say so when it affects a decision.
+**Status: tried on one paid scene, which is weak evidence.** Three shots on `happy_wan` at 480p came back usable, one with a timing defect the owner accepted, and the log matched the account. No 1080p final, second video model, expiring draft or real timeout has been tried. Vendor limits were read on the dates given. Say so when it affects a decision.
 
 ## Borders
 
@@ -25,7 +25,7 @@ Take shots someone has already approved and return takes that can be used, at a 
 ## Before any credit is spent
 
 1. A request to start is not approval to spend. Only the owner sets `credit_cap`, in the contract.
-2. Get live estimates for **every** planned job, references and likely repeats included. Record them with `quote`, add up the totals it prints, and show the owner the whole sum before asking for a cap.
+2. Get live estimates for **every** planned job, references included. Record them with `quote` and add up the totals it prints. Show the owner that sum and, beside it, the room you want for repeats, then ask for a cap.
 3. Without an approved cap, stop after this free preparation.
 4. An estimate made before the references exist is provisional. Quote again with the real references before reserving, and reserve only the new job ids.
 5. When comparing two models, use the hardest shot. First check that the full-length price of either winner fits under the cap.
@@ -44,10 +44,10 @@ Open one guide per step, when you reach it.
 | 4. Write the prompt | Use the grammar of the chosen model and save the prompt as a file | [Prompt grammars](references/prompt-grammars.md) |
 | 5. Preflight | `FAIL`: change the plan. `UNVERIFIED`: look it up live | [One paid job](references/session-and-budget.md#one-paid-job-start-to-end) |
 | 6. Quote | Take a live estimate for one take, then record it | Same section |
-| 7. Reserve | Hold the credits for every take before sending the first | Same section |
-| 8. Submit | Mark the job as submitted, **then** send it, then add the provider's id | Same section |
+| 7. Reserve | Hold the credits for every take you will send now, before sending the first. Repeats stay unreserved | Same section |
+| 8. Submit | Mark the job as submitted, **then** send it, then add the provider's id. While it runs, [do other work](references/session-and-budget.md#while-a-job-runs) | Same section |
 | 9. Record | Enter the credits really charged. Then add one row per shot to `take-log.csv` | [Log first](references/take-repair.md#log-first-then-judge) |
-| 10. Repair | Reuse or trim first. Otherwise change one thing. After two repeats, switch method | [Take repair](references/take-repair.md) |
+| 10. Repair | Reuse, trim or crop first. Otherwise change one thing. After two repeats, switch method | [Take repair](references/take-repair.md) |
 | 11. Hand back | Return the files, the logs, known defects and every UNVERIFIED point | [Post and handoff](references/post-handoff.md) |
 
 After a timeout, run `unknown` and look for the job. Do not send it again: [after a timeout](references/session-and-budget.md#after-a-timeout).
@@ -75,7 +75,7 @@ They read and write local files only and never call Higgsfield. You make the liv
 | - | - | - |
 | `init_project.py` | Create the contract, plan and logs | 0 created, 1 refused |
 | `preflight.py` | Check a planned request against the model limits, the plan, consent and the delivery size | 0 pass, 1 fail, 2 unverified |
-| `ledger.py` | `quote`, `reserve`, `submit`, `complete`, `fail`, `unknown`, `resolve`, `refund`, `due`, `summary` | 0 done, 1 refused, 2 unverified |
+| `ledger.py` | `quote`, `reserve`, `release`, `submit`, `complete`, `fail`, `unknown`, `resolve`, `refund`, `due`, `summary` | 0 done, 1 refused, 2 unverified |
 
 `--help` lists the request fields and the order of the ledger steps. Change `job-log.csv` only through `ledger.py`.
 

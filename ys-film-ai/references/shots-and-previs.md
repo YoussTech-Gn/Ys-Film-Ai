@@ -7,7 +7,7 @@ Film-Ai does not change the story. A missing or impossible shot goes back to Dir
 ## Group shots into a job
 
 1. Take neighbouring shots that share a place, light and characters.
-2. Add their lengths, then add `setup_seconds` for footage you pay for and cut away.
+2. Add their lengths, then add `setup_seconds` for footage you pay for and cut away: an opening shot and [a margin for every shot](#give-every-shot-a-margin).
 3. Compare the total with the model's limit. `preflight.py` does the same check.
 4. Too long? Move the last shots to a second job. **Split at a cut, never inside a continuous move.**
 5. Too many events for the seconds? Split as well, even when the length fits.
@@ -26,6 +26,23 @@ Film-Ai does not change the story. A missing or impossible shot goes back to Dir
 | Keep each side of the place on the same side of the frame across cuts | Observed | W 4:19:31 |
 
 A second job does not remember the first. Attach the same elements and describe the starting state again.
+
+## Give every shot a margin
+
+The model never sees `setup_seconds`. It sees only the ranges in the prompt, and it fills all of them with story. A spare second that is not shared out does not come back as footage you can trim.
+
+1. Give each shot a range of its planned length plus about half a second. A shot whose range equals its plan can come back too short.
+2. Add the margins up and count them in `setup_seconds`. If the job allows whole seconds only, round up.
+3. Finish the action before the range ends, then say what holds: "She has turned to the wall and stands still."
+4. When the take comes back, compare each shot's real length with the plan before you judge it.
+
+| Shot in Proof, at 24 fps | Plan | Range in the prompt | Came back |
+| - | - | - | - |
+| S01 | 72 frames | 72 | 68, too short |
+| S02 | 60 | 72 | 69 |
+| S03 | 84 | 96 | 104, but the action ended in the last frames |
+
+Grade: Trial. One clip on `happy_wan`, where the two cuts came 4 and 7 frames early. Half a second (12 frames) is our choice, a little more than that. That ranges are not exact cut points is Official workflow for Seedance 2.5 ([guide](https://higgsfield.ai/enterprise-help-center/platform/seedance-prompt-guides)).
 
 ## Choose the cheapest control that works
 

@@ -27,10 +27,10 @@ One job can hold both rejected and usable shots. **Do not reject a whole job bec
 Go down this list and stop at the first one that solves it.
 
 1. Is another take of this shot already `usable`?
-2. Does a trim remove the defect?
+2. Does a trim remove the defect? For a reference picture, [does a crop](assets.md#crop-before-you-repeat)?
 3. Is it harmless to the story? Send it to Director as a possible waiver.
 4. Can a small edit of the clip fix it? This is a new paid job.
-5. Generate again.
+5. Generate again. Save the new prompt, then quote and reserve it. The room for this is the `available` credits under the cap.
 
 Grade: Hypothesis, cheapest first. Steps 1 and 2 follow W 4:28:18 and 4:26:56.
 
