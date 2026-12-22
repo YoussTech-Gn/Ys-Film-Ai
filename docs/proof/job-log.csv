@@ -1,13 +1,16 @@
 job_id,provider_job_id,status,model_version,settings,prompt_path,input_refs,seconds,setup_seconds,cost,currency,expires_at,output_path
-job-d1e9d111e306,,quoted,soul_2,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/01-face.md,,,0,0.12,credits,,
-job-641c4c738c0c,,quoted,soul_2,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/01-face.md,,,0,0.12,credits,,
-job-c07a0002afb8,,quoted,seedream_5_5,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/02-outfit.md,,,0,1.5,credits,,
-job-be47b6350fb0,,quoted,seedream_5_5,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/02-outfit.md,,,0,1.5,credits,,
-job-e8b72f556c63,,quoted,gpt_image_2_6,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/03-sheet.md,,,0,1.75,credits,,
-job-6b4cc37d8ff5,,quoted,gpt_image_2_6,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/03-sheet.md,,,0,1.75,credits,,
-job-26aef0ba6da3,,quoted,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/04-watch.md,,,0,1.5,credits,,
-job-5bf15436a589,,quoted,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/04-watch.md,,,0,1.5,credits,,
-job-afa69ac374bc,,quoted,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/05-shop.md,,,0,1.5,credits,,
-job-8d4b103624a9,,quoted,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/05-shop.md,,,0,1.5,credits,,
-job-48b85d67e844,,quoted,happy_wan,"{""aspect_ratio"": ""16:9"", ""purpose"": ""test"", ""resolution"": ""480p"", ""shots"": [""S01"", ""S02"", ""S03""]}",prompts/06-group.md,@Odile;@Watch;@Shop,10,1,10,credits,,
-job-69e4eeea143a,,quoted,happy_wan,"{""aspect_ratio"": ""16:9"", ""purpose"": ""test"", ""resolution"": ""480p"", ""shots"": [""S01"", ""S02"", ""S03""]}",prompts/06-group.md,@Odile;@Watch;@Shop,10,1,10,credits,,
+job-d1e9d111e306,ccf02765-8479-4383-8420-2acb9c032628,completed,soul_2,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/01-face.md,,,0,0.12,credits,,/mnt/project-files/p11-proof/refs/01-face-a.png
+job-641c4c738c0c,,failed,soul_2,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/01-face.md,,,0,0,credits,,
+job-c07a0002afb8,07a2a723-2540-4729-b797-1876dc1e9ea6,completed,seedream_5_5,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/02-outfit.md,,,0,1.5,credits,,/mnt/project-files/p11-proof/refs/02-outfit-a.png
+job-be47b6350fb0,,reserved,seedream_5_5,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/02-outfit.md,,,0,1.5,credits,,
+job-e8b72f556c63,,failed,gpt_image_2_6,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/03-sheet.md,,,0,0,credits,,
+job-6b4cc37d8ff5,,failed,gpt_image_2_6,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/03-sheet.md,,,0,0,credits,,
+job-26aef0ba6da3,30e744bb-8429-4769-a580-216126fc0565,completed,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/04-watch.md,,,0,1.5,credits,,/mnt/project-files/p11-proof/refs/04-watch-a.png
+job-5bf15436a589,,reserved,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/04-watch.md,,,0,1.5,credits,,
+job-afa69ac374bc,736176b5-c2b3-41a3-b3cb-72ee5bf015b0,completed,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/05-shop.md,,,0,1.5,credits,,/mnt/project-files/p11-proof/refs/05-shop-a.png
+job-8d4b103624a9,,reserved,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/05-shop.md,,,0,1.5,credits,,
+job-48b85d67e844,c8de9b90-5d99-4ffb-ab5a-4f94144fadad,submitted,happy_wan,"{""aspect_ratio"": ""16:9"", ""purpose"": ""test"", ""resolution"": ""480p"", ""shots"": [""S01"", ""S02"", ""S03""]}",prompts/06-group.md,@Odile;@Watch;@Shop,10,1,10,credits,,
+job-69e4eeea143a,,reserved,happy_wan,"{""aspect_ratio"": ""16:9"", ""purpose"": ""test"", ""resolution"": ""480p"", ""shots"": [""S01"", ""S02"", ""S03""]}",prompts/06-group.md,@Odile;@Watch;@Shop,10,1,10,credits,,
+job-323279615295,08327137-85d5-41d4-acc8-bb4309642ce3,completed,soul_2,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/01-face-v2.md,,,0,0.12,credits,,/mnt/project-files/p11-proof/refs/01-face-b.png
+job-7d75a2e03330,b1c7a6fa-1d68-4fd5-ba5e-f200614987d5,completed,gpt_image_2_6,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/03-sheet.md,refs/01-face-b.png;refs/02-outfit-a.png,,0,1.75,credits,,/mnt/project-files/p11-proof/refs/03-sheet-a.png
+job-a6caf8fd73b2,,reserved,gpt_image_2_6,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/03-sheet.md,refs/01-face-b.png;refs/02-outfit-a.png,,0,1.75,credits,,
