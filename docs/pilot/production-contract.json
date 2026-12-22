@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "pilot-stopped-watch",
+  "mode": "narrative",
+  "fps": "24",
+  "shot_plan": "shot-plan.csv",
+  "take_log": "take-log.csv",
+  "job_log": "job-log.csv",
+  "elements": [
+    {"id": "@Odile", "kind": "character", "state": "Watch repairer, about 60, short grey hair, dark green work apron over a cream shirt, sleeves rolled", "rights": "synthetic"},
+    {"id": "@Watch", "kind": "prop", "state": "Open-faced brass pocket watch, no chain, ridged crown at the top, one long dent on the rim. Stopped until S02", "rights": "synthetic"},
+    {"id": "@Shop", "kind": "location", "state": "Narrow repair shop at night, one desk lamp, wall of pendulum clocks. All pendulums swing until S03", "rights": "synthetic"}
+  ],
+  "deliveries": [{"id": "film-16x9", "profile": "film-16x9.json"}]
+}

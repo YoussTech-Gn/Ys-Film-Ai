@@ -1,0 +1,25 @@
+{
+  "model": "seedance_2_5",
+  "purpose": "draft",
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "seconds": 4,
+  "setup_seconds": 1.5,
+  "takes": 1,
+  "shots": [
+    {
+      "shot_id": "S02"
+    }
+  ],
+  "references": [
+    {
+      "role": "image",
+      "element": "@Watch"
+    },
+    {
+      "role": "image",
+      "element": "@Shop"
+    }
+  ],
+  "prompt_path": "prompts/06-hardest.md"
+}
