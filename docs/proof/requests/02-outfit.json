@@ -1,0 +1,8 @@
+{
+  "model": "seedream_5_5",
+  "purpose": "final",
+  "resolution": "2k",
+  "aspect_ratio": "3:4",
+  "takes": 2,
+  "prompt_path": "prompts/02-outfit.md"
+}

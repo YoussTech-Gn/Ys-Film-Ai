@@ -19,6 +19,7 @@ The same grades and source codes are used in all six guides of this skill.
 | `W 1:29:23` | Time in the captions of the [workshop recording](https://www.youtube.com/live/38f14vHSCFo), 2026-12-16. The picture was not watched |
 | `Skill: name` | One of the six [free workshop skills](https://higgsfield.ai/@adilinthewildtempo/blogs/free-higgsfield-workshop-skills), 2026-12-16, read in full on 2026-12-22 |
 | `Live` | Higgsfield tool description, model catalog or workflow, read through its MCP on 2026-12-22 without spending credits |
+| `Proof` | This skill's [one paid scene](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/proof/RESULT.md), 2026-12-22, 480p. One sample, so a rule that rests on it alone is at most a Trial |
 | `Script` | Enforced by `preflight.py` or `ledger.py` in this skill |
 
 A step, list item or table row with no grade in it, beside it or under its table is Hypothesis.
@@ -27,7 +28,7 @@ UNVERIFIED means no source settled it. Treat it as unknown, not as probably fine
 
 ## Start of session
 
-1. Open `production-contract.json`. Without `credit_cap` you can plan and record quotes, but `reserve` refuses. Show the owner the whole quoted total, then ask for a cap.
+1. Open `production-contract.json`. Without `credit_cap` you can plan and record quotes, but `reserve` refuses. Show the owner the whole quoted total and the room for repeats, then ask for a cap.
 2. Run `summary` and `due`. Then read `job-log.csv` for rows that are `submitted` or `unknown`, and settle those before planning anything new.
 3. Read the account balance. It must be able to cover the remaining cap.
 4. Read the live entry of each model you plan to use (`models_explore`, action `get`) and compare it with `specs/models.json`. The live answer wins.
@@ -41,7 +42,7 @@ Commands here assume the skill folder is the current folder and the contract pat
 
 ## One paid job, start to end
 
-Grade of the loop: Hypothesis. The order and the cap are enforced by Script.
+Grade of the loop: Trial. On one paid scene the log matched the account, job by job (Proof). The order and the cap are enforced by Script.
 
 1. **Write the request** as a JSON file. `python scripts/preflight.py --help` lists every field.
 
@@ -55,10 +56,12 @@ Grade of the loop: Hypothesis. The order and the cap are enforced by Script.
   "setup_seconds": 2,
   "takes": 2,
   "shots": [{"shot_id": "S01", "seconds": 4}, {"shot_id": "S02", "seconds": 6}],
-  "references": [{"role": "image", "element": "@Mara"}],
+  "references": [{"role": "image", "element": "@Mara", "path": "assets/mara-sheet-v2.png"}],
   "prompt_path": "prompts/s01-s02.md"
 }
 ```
+
+   `path` is the exact file you will send, a crop for example. The log keeps it with its SHA-256 under `reference_files` in `settings`. Without `path` it takes the element's `reference` from the contract, and `quote` prints a note if there is none. The log records what you declare. It cannot see what was uploaded, so if the file changes, quote again.
 
 2. **Preflight.** `FAIL` means change the plan. `UNVERIFIED` means look it up live.
 
@@ -73,6 +76,8 @@ python scripts/preflight.py production-contract.json requests/s01-s02.json
 python scripts/ledger.py production-contract.json quote requests/s01-s02.json --cost-each LIVE_QUOTE
 python scripts/ledger.py production-contract.json reserve JOB_ID_1 JOB_ID_2
 ```
+
+   Do not reserve repeats in advance. A repeat nearly always needs a new prompt, and a reserved job keeps the old `prompt_path`. Leave that money unreserved: `available` in `summary` shows it. When a repeat is needed, save the new prompt, quote it and reserve it. If it no longer fits, stop and ask. Several takes of the **same** prompt that you will send together are not repeats: reserve them all.
 
    For a check you confirmed live, add `--accept-unverified CHECK_NAME`. The name is kept in the row.
 
@@ -91,16 +96,33 @@ python scripts/ledger.py production-contract.json fail JOB_ID --billed 0
 python scripts/ledger.py production-contract.json refund JOB_ID
 ```
 
-   Use `fail` only when the provider confirms the failure. `refund` is for a finished job whose credits came back later. A job that was reserved and will never be sent is released with `fail JOB_ID --billed 0`.
+   Use `fail` only when the provider confirms the failure. `refund` is for a finished job whose credits came back later. A job that will never be sent is not a failure. Release it, or an old quote that a new one replaced:
+
+```text
+python scripts/ledger.py production-contract.json release JOB_ID_1 JOB_ID_2
+```
+
+   YS Director up to 5.0.1 does not know the status `released`. Its `validate_contract.py` prints a warning for each such row and still passes.
 
 | Rule | Grade | Source |
 | - | - | - |
 | Count paid jobs, not shots. Seven shots in one generation are one job | Observed | W 4:23:19 |
-| Reserve every take before sending the first | Hypothesis | Script |
+| Reserve every take you will send now before sending the first | Hypothesis | Script |
+| Keep repeats as unreserved room under the cap | Trial | Proof: the only repeat needed new wording, so its reserved job was useless |
 | Estimate with `count` 1. The estimate covers the whole requested quantity, while `--cost-each` wants one take | Official workflow | Live: `estimate_video_cost` |
 | Generate from the `quote_ref` the estimate returned, so what is sent is what was priced | Official workflow | Live: `generate_video` |
 | Read `adjustments` in the answer. An unsupported duration is moved to an allowed one without an error | Official workflow | Live: `generate_video` |
 | If the number of returned job IDs differs from the takes you reserved, stop and check the transactions before sending more | Hypothesis | Plan section 4.1 |
+
+## While a job runs
+
+A slow job is not a timeout. Once the provider's ID is in the log, the job stays `submitted` until it ends, however long that takes. Do not mark it `unknown` and do not send it again.
+
+1. Do free work: check another take, write the next prompt, fill in the logs.
+2. Look again with `jobs_wait`. It waits 15 seconds at most. If `all_terminal` is false, wait at least the `poll_after_seconds` it returns (Official workflow, Live: `jobs_wait`).
+3. Still running after a few looks? Stop asking in a loop. Tell the user what is running and check back later, with a reminder if your tools have one. The next session finds the job through `summary`.
+
+A 10-second 480p clip took more than three minutes (Trial, Proof). No official running time was found.
 
 ## After a timeout
 

@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 import os
 import subprocess
@@ -160,7 +161,7 @@ class LedgerTests(unittest.TestCase):
             self.call(*step, code=1)
         self.call("reserve", job)
         self.call("reserve", job, code=1)
-        for step in (["complete", job, "--billed", 1], ["unknown", job], ["fail", job, "--billed", 1]):
+        for step in (["complete", job, "--billed", 1], ["unknown", job], ["fail", job, "--billed", 0]):
             self.call(*step, code=1)
         self.call("submit", job)
         self.call("submit", job, code=1)
@@ -168,6 +169,54 @@ class LedgerTests(unittest.TestCase):
         self.call("complete", job, "--billed", 1)
         self.call("fail", job, "--billed", 0, code=1)
         self.assertEqual(self.call("refund", job)["spent"], "0")
+
+    def test_released_jobs_free_the_credits_and_are_not_failures(self):
+        first, second, third = self.quote(30, takes=3)
+        self.call("reserve", first, second)
+        self.assertIn("release", self.call("fail", first, "--billed", 0, code=1)["error"])
+        result = self.call("release", first, third)
+        self.assertEqual((result["spent"], result["held"]), ("0", "30"))
+        jobs = self.call("summary")["jobs"]
+        self.assertEqual((jobs["released"], jobs["failed"], jobs["reserved"]), (2, 0, 1))
+        for step in (["submit", first], ["reserve", first], ["refund", first], ["release", first]):
+            self.call(*step, code=1)
+
+    def test_release_is_all_or_none_and_never_takes_a_sent_job(self):
+        sent = self.submitted(10)
+        held, = self.quote(10)
+        self.call("reserve", held)
+        self.call("release", held, sent, code=1)
+        self.call("release", held, held, code=1)
+        self.assertEqual([row["status"] for row in self.rows()], ["submitted", "reserved"])
+
+    def test_the_log_names_the_exact_reference_files(self):
+        def element(name, **extra):
+            return {"id": name, "kind": "prop", "state": "clean", "rights": "synthetic", **extra}
+        self.save("production-contract.json", {**self.contract, "elements": [
+            element("@Watch", reference="watch.png"), element("@Lamp", reference="gone.png"), element("@Shop"),
+        ]})
+        (self.root / "watch.png").write_bytes(b"full")
+        (self.root / "watch-crop.png").write_bytes(b"crop")
+
+        def files(*references):
+            self.save("request.json", {
+                "model": "seedance_2_6", "purpose": "final", "resolution": "1080p", "seconds": 4,
+                "shots": [{"shot_id": "S1"}], "references": [{"role": "image", **item} for item in references],
+            })
+            result = self.call("quote", self.root / "request.json", "--cost-each", 1)
+            return result, json.loads(self.rows()[-1]["settings"]).get("reference_files")
+
+        result, recorded = files({"element": "@Watch"}, {"element": "@Watch", "path": "watch-crop.png"})
+        self.assertNotIn("note", result)
+        self.assertEqual(recorded, [
+            {"ref": "@Watch", "path": "watch.png", "sha256": hashlib.sha256(b"full").hexdigest()},
+            {"ref": "@Watch", "path": "watch-crop.png", "sha256": hashlib.sha256(b"crop").hexdigest()},
+        ])
+        self.assertEqual(self.rows()[-1]["input_refs"], "@Watch")
+        result, recorded = files({"element": "@Lamp"}, {"element": "@Shop"})
+        self.assertEqual(recorded, [{"ref": "@Lamp", "path": "gone.png"}])
+        self.assertIn("@Shop", result["note"])
+        self.assertNotIn("@Lamp", result["note"])
 
     def test_provider_id_belongs_to_one_job(self):
         first, second = self.submitted(1), self.submitted(1)

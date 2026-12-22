@@ -49,9 +49,33 @@ A Video ID uses up the total seconds allowed for reference video. An image sheet
 | Motivated light, one prominent anchor object, a three-quarter view | Observed | W 0:43:26 |
 | Make a reverse view too. The model fills an unseen side with more of what it has seen | Observed | W 0:37:22. Skill: Film Asset Prompts |
 | Give the job one location image, two at most, showing the time of day you need. Do not ask for night in words over a day image | Observed | Skill: Film Take Check |
+| Describe every side of the room that can be in the picture, and the number of light sources and where each one is | Trial | Proof: the prompt closed only the wall behind the bench. A window came on the side wall, and a second lamp on the ceiling |
 | Grey clay layout plus material swatches, combined in one edit | Trial | W 2:35:52, 2:52:18. The gain seen was mostly fine surface detail |
 
 **Swatch trial:** make one direct image of the location and one from clay plus swatches, with the same brief. Keep the clay route only if the difference is visible at delivery size. Layout and swatches share Seedream's 10 image references. Soul 2 is described as unsuitable for objects, so do not make swatches with it (Live).
+
+## Crop before you repeat
+
+A fault at the edge of a picture or in one panel often needs no new job. Look for a crop first.
+
+1. Crop a copy and save it under a new name. Keep the original.
+2. Check that the crop still shows every view and detail the shots need, and is still large enough.
+3. Point the element's `reference` in the contract to the crop. A crop is not a generated edit, so `edit_depth` stays the same.
+4. [Send the new file](#send-an-edited-file). The original job's ID still points to the uncropped picture.
+
+Trial, Proof: crops removed a second face, a second crown and a window with a second lamp. That saved three repeats, 4.75 credits. The watch lost its side view, which no shot needed.
+
+## Send an edited file
+
+For a file you changed yourself: a crop, a masked repair, a trimmed clip.
+
+1. `media_upload` with the file name returns an upload address and a `media_id`.
+2. Send the bytes to that address with HTTP PUT. Go on only after status 200.
+3. `media_confirm` with the `media_id` and the `type`: `image`, `video` or `audio`.
+4. Use the `media_id` as the reference in the job. For a saved element, pass it to `elements_create` as `media_input`, or as `video_input` for a video.
+5. Give the same file as `path` in the request, so the log names the version you sent.
+
+Grade: Official workflow for steps 1 to 4 (Live: `media_upload`, `media_confirm`, `elements_create`). Consent comes before the upload.
 
 ## Edits
 
