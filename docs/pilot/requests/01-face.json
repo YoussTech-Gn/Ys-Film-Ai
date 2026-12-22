@@ -1,0 +1,7 @@
+{
+  "model": "soul_2",
+  "purpose": "final",
+  "resolution": "2k",
+  "aspect_ratio": "3:4",
+  "prompt_path": "prompts/01-face.md"
+}

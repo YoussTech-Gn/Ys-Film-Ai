@@ -1,0 +1,7 @@
+{
+  "model": "seedream_5_5",
+  "purpose": "final",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt_path": "prompts/05-shop.md"
+}

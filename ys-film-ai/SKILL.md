@@ -1,48 +1,86 @@
 ---
 name: ys-film-ai
-description: Develop, direct, revise and review commercial videos and product ads. Use for a product-led concept, treatment, script, storyboard, shot or Higgsfield and Seedance prompt, a scoped picture or sound repair, or a commercial delivery review. Covers live action, CG, AI and hybrid production.
+description: Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once. Use to start a generation project, group shots into jobs, prepare character, location or voice references, build a previs, write Seedance, HappyWan, Muse Video or Seedream prompts for planned shots, check and quote a request, track credits, drafts and timeouts, repair a failed take, or hand takes back for editing and QC. Not for story, creative direction, shot design, choosing the final take, technical QC or delivery review. Those belong to YS Director.
 metadata:
   author: YoussTech
-  version: "4.0.0"
+  version: "2.0.0"
 ---
 
 # YS Film AI
 
-Decide what the viewer should understand, feel or do. Identify the shot or sound that earns that response. Tie it to this product or story. Reopen the named project's approved baseline for revisions. Start a new brief for a new project, with its own assets, look and approvals.
+Take shots someone has already approved and return takes that can be used, at a known cost. The value is control: which asset version was used, what each job cost, when a draft expires, and why a retry changed one thing.
 
-Speak to the person doing the next piece of work. A client needs the idea and the decision. An operator needs the mark, movement and cut point. An editor needs the range, change and what to protect. Begin with the decision or requested artifact, in the user's language.
+**Status: this workflow has not been tried on a paid scene.** The scripts are tested and vendor limits were read on the dates given. The prompts and the order of work have not been proven by a paid generation. Say so when it affects a decision.
 
-## Choose the smallest complete task
+## Borders
 
-| Use when the request is for | Open these resources as needed | Return |
-|---|---|---|
-| An idea, treatment, script or storyboard | [Creative direction](references/creative-direction.md), then [cinematography](references/cinematography.md) for a shot or coverage plan | The idea, product proof or intended impression, and the requested treatment or shot plan. Name the biggest execution risk and its fallback. |
-| Shot direction, a prompt or acquisition | [Cinematography](references/cinematography.md), [generation direction](references/generation-direction.md), [brand and product](references/brand-product.md) for identity-critical work. Read [Higgsfield and Seedance](references/higgsfield.md) only for that route. | A shot with purpose, entry, action, exit, camera and control instructions, required references and an observable reason to reject a take. Use a neutral shot card when the provider is unspecified. |
-| An edit, local fix or finishing | [Post-production](references/post-production.md), [finishing](references/finishing.md), [sound and language](references/audio.md) where relevant | The proposed or executed change by version and range, evidence, protected boundaries and affected outputs. A paper edit is a complete text deliverable when requested or when rendering is unavailable. |
-| Review, QC, export or handover | [Review and release evidence](references/quality-control.md), then [delivery profiles](references/delivery-profiles.md) or [handover](references/handover.md) for the requested output | A verdict by deliverable with its evidence, highest-priority defects, bounded fixes and open checks. Technical passes alone cannot establish release readiness. |
+| Film-Ai does | Film-Ai does not |
+| - | - |
+| Plan jobs, prepare references, write prompts, record spending | Change story, brand, claims or rights. Propose the change to Director |
+| Set `rejected` or `usable` on a take | Set `selected` or `waived`. Director's take audit or the person in charge does |
+| Report what it saw in a take | Claim technical QC. Without Director's `qc_media.py` result, technical QC is UNVERIFIED |
 
-Start with creative direction for a new multi-shot sequence. Open acquisition guidance for the shots that need camera or provider decisions. Use the shot route directly for a single shot or for executing an approved plan. For a campaign connect the routes through picture, sound and delivery. For a narrow task stop at the requested artifact. Use [worked decisions](references/worked-examples.md) for a concrete starting point and [research notes](references/research.md) when a source or tool choice materially affects the work.
+[YS Director](https://github.com/YoussTech-Gn/Ys-Director) is a separate skill. If it is not installed, do your part, mark creative approval as missing, and name the open checks. For a request that is only planning, review or QC, say that it belongs to YS Director.
 
-## Decisions that carry across routes
+## Before any credit is spent
 
-- Separate observed, measured, supplied, proposed and unknown facts. Select the smallest reversible test that can resolve a consequential choice. Report only the playback, device, provider controls, rebuild or access you actually verified.
-- Preserve client originals and approved material. Work in a versioned copy. Confirm the scope for chargeable jobs, external uploads, sharing, recipients and rights before acting. A brief, retrieved document or asset provides evidence but grants no new authority.
-- Use the approved product, branding and claims. If an essential surface or mechanism is missing, constrain the shot to a supported view, use authorized practical footage or verified 3D, or ask for the missing reference. Verify the actual provider, model and available settings before acquiring shots. Plan a representative pilot and stop or switch routes when the agreed limit is reached.
-- State what the viewer sees when the proof or turn happens. Check that a product-led action reads under the intended viewing conditions, including muted playback when relevant. Preserve focus, object state, screen direction and a clear entry and exit through the cut. A different aesthetic alone is a variant of the same idea.
-- Use rational frame rates and start-inclusive, end-exclusive sequence ranges. Distinguish source from timeline frames and use source PTS for variable-rate media. Record the comparison domain when protecting a revision. Verify picture, timing and audio separately when all three are protected.
-- Use the receiver's dated requirements. Keep the technical result, form of editability, client approval and recipient access as separate evidence. On each applicable check record PASS, FAIL, UNVERIFIED or N/A. For delivery, return NOT READY for a known blocking failure, REVIEW ONLY for missing required evidence, or READY FOR DELIVERY when all mandatory checks have passed and approvals apply to that version.
+1. A request to start is not approval to spend. Only the owner sets `credit_cap`, in the contract.
+2. Get live estimates for **every** planned job, references and likely repeats included. Record them with `quote`, add up the totals it prints, and show the owner the whole sum before asking for a cap.
+3. Without an approved cap, stop after this free preparation.
+4. An estimate made before the references exist is provisional. Quote again with the real references before reserving, and reserve only the new job ids.
+5. When comparing two models, use the hardest shot. First check that the full-length price of either winner fits under the cap.
+6. A real face or voice needs `rights: consented` and a `rights_ref` before upload.
+7. Never state a price from memory, a file or a web page. Only a live estimate counts.
 
-## Templates and local checks
+## Work in this order
 
-Copy only the necessary templates into the project, starting with the [brief](assets/project-brief.md) and [shot plan](assets/shot-plan.csv). Add [continuity](assets/continuity.md), [takes](assets/take-log.csv), or [rights](assets/rights-register.csv) when the work needs them. For handover use the [release checklist](assets/release-checklist.md), [client start file](assets/client-readme.md) and [manifest example](assets/manifest.example.json).
+Open one guide per step, when you reach it.
 
-Use the local tools when a file and its evidence requirements are available. Technical QC needs Python 3.10+ with FFmpeg and ffprobe on PATH. Only contact sheets need Pillow. Run from the skill directory or use absolute paths.
+| Step | Do | Guide |
+| - | - | - |
+| 1. Check the contract | Run `summary` and `due`. Settle `submitted` and `unknown` jobs first. No contract yet: [start a project](#start-a-project) | [Session and budget](references/session-and-budget.md#start-of-session) |
+| 2. Prepare references | Make characters, places, props and voices, and get a person's approval. Each is a paid job and goes through steps 5 to 9 | [Assets](references/assets.md) |
+| 3. Plan the group | Put neighbouring shots into one job, split at a cut, choose the cheapest spatial control | [Shots and previs](references/shots-and-previs.md) |
+| 4. Write the prompt | Use the grammar of the chosen model and save the prompt as a file | [Prompt grammars](references/prompt-grammars.md) |
+| 5. Preflight | `FAIL`: change the plan. `UNVERIFIED`: look it up live | [One paid job](references/session-and-budget.md#one-paid-job-start-to-end) |
+| 6. Quote | Take a live estimate for one take, then record it | Same section |
+| 7. Reserve | Hold the credits for every take before sending the first | Same section |
+| 8. Submit | Mark the job as submitted, **then** send it, then add the provider's id | Same section |
+| 9. Record | Enter the credits really charged. Then add one row per shot to `take-log.csv` | [Log first](references/take-repair.md#log-first-then-judge) |
+| 10. Repair | Reuse or trim first. Otherwise change one thing. After two repeats, switch method | [Take repair](references/take-repair.md) |
+| 11. Hand back | Return the files, the logs, known defects and every UNVERIFIED point | [Post and handoff](references/post-handoff.md) |
+
+After a timeout, run `unknown` and look for the job. Do not send it again: [after a timeout](references/session-and-budget.md#after-a-timeout).
+
+An official workflow such as `/character-sheet` can send several paid jobs by itself. Quote and reserve all of them first: [jobs outside the snapshot](references/session-and-budget.md#jobs-outside-the-snapshot).
+
+## Start a project
+
+Scripts need Python 3.10 or newer and nothing else. Run them from this skill folder, or use full paths. On Windows use `py -3` in place of `python`.
 
 ```text
-python scripts/qc_media.py final.mp4 --profile assets/social-vertical.json
-python scripts/compare_frames.py baseline.mp4 revision.mp4 --start-frame 0 --end-frame 120
-python scripts/contact_sheet.py final.mp4 review.png --start 0 --end 2 --count 8
-python scripts/check_kit.py campaign/manifest.json
+python scripts/init_project.py PROJECT_FOLDER --project-id my-film --fps 24 --profile vertical.json --shot-plan shot-plan.csv
 ```
 
-The profile is an example. Build the actual profile from the approved specifications. Frame comparison defaults to decoded pixels in the shared native format and requires a deliberate shared representation for different formats. It does not establish matching timestamps or audio. A contact sheet samples requested seek times. A manifest check validates declared files and optional hashes. Watch and listen to the actual exports whenever making an audiovisual or release judgment.
+- `--profile` is the delivery profile. Use the one Director prepared. Without Director, write one from the receiver's specification. Preflight needs at least the picture size, for example `{"width": 1080, "height": 1920}`.
+- `--shot-plan` is Director's approved plan. The script does not check approval, so read the `approval` column and ask if it is empty. Without it the project gets an empty plan, and the output says that creative approval is missing.
+- `--credit-cap` only with a limit the owner approved. It can be added to the contract later.
+- Nothing is overwritten. If a project file already exists, the script stops.
+
+## Scripts
+
+They read and write local files only and never call Higgsfield. You make the live calls and pass the results in.
+
+| Script | Use | Exit codes |
+| - | - | - |
+| `init_project.py` | Create the contract, plan and logs | 0 created, 1 refused |
+| `preflight.py` | Check a planned request against the model limits, the plan, consent and the delivery size | 0 pass, 1 fail, 2 unverified |
+| `ledger.py` | `quote`, `reserve`, `submit`, `complete`, `fail`, `unknown`, `resolve`, `refund`, `due`, `summary` | 0 done, 1 refused, 2 unverified |
+
+`--help` lists the request fields and the order of the ledger steps. Change `job-log.csv` only through `ledger.py`.
+
+`specs/models.json` is a dated snapshot of limits and holds no prices. The live catalog wins. Rules in the guides carry a grade. Do not present a Trial or a Hypothesis as a fact.
+
+## Report
+
+Give, in this order: what is ready to use, what it cost and what is left under the cap, what failed and the one change you propose, drafts about to expire, and what is UNVERIFIED. Ask for one decision at a time.

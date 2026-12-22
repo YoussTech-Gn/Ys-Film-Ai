@@ -1,9 +1,0 @@
-{
-  "width": 1080, "height": 1920,
-  "video_codec": "h264", "pix_fmt": "yuv420p",
-  "color_space": "bt709", "color_primaries": "bt709", "color_transfer": "bt709",
-  "sample_aspect_ratio": "1:1", "audio_stream_count": 1,
-  "audio_codec": "aac", "sample_rate": 48000, "channels": 2,
-  "target_lufs": -14, "lufs_tolerance": 1, "max_dbtp": -1.5,
-  "max_bytes": 25000000
-}

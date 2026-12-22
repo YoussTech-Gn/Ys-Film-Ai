@@ -1,9 +1,0 @@
-{
-  "campaign": "Replace with actual campaign",
-  "version": "v001",
-  "files": [
-    {"path": "README.md"},
-    {"path": "01_Publish_Ready/Brand_v001_9x16_1080x1920.mp4"},
-    {"path": "03_Editable_Kit/Audio_Stems/VO_Stem.wav"}
-  ]
-}

@@ -1,6 +1,22 @@
 # YS Film AI
 
-Plan, review and finish commercial videos with an AI agent.
+Turn an approved shot plan into generated takes through Higgsfield, within a credit limit you set, with every paid job recorded.
+
+An AI agent uses this skill to group shots into jobs, prepare references, write prompts, check a request before it is paid for, and repair takes that fail. It keeps a log of what each job cost and when a draft expires.
+
+> **Version 2.0.0 changed what this skill does.** It no longer plans or reviews videos. For that, install [YS Director](https://github.com/YoussTech-Gn/Ys-Director). See [MIGRATION.md](MIGRATION.md).
+
+**Not yet tried on a paid scene.** The scripts are tested, but no video has been generated with this workflow. See [VALIDATION.md](VALIDATION.md).
+
+## Which skill do I need?
+
+| You want to | Use |
+| - | - |
+| Develop an idea, a script or a shot plan | YS Director |
+| Generate the planned shots and control the credits | YS Film AI |
+| Choose the final take, review a cut or check a delivery | YS Director |
+
+They work together through shared project files. YS Film AI also runs alone, but then it marks creative approval and technical QC as missing.
 
 ## Install
 
@@ -12,30 +28,29 @@ https://github.com/YoussTech-Gn/Ys-Film-Ai
 
 Copy the complete ys-film-ai folder into the skills directory
 for the agent I am using in this project.
-Verify that ys-film-ai/SKILL.md is installed.
+Verify that ys-film-ai/SKILL.md is installed and says version 2.0.0.
 Tell me how to invoke it in a new session.
 ```
 
 In Codex the project skills directory is `.agents/skills/`.
-In Claude Code it is `.claude/skills/`. GitHub access to this
-repository is required. You can also download the repository
-archive and give the extracted folder to your agent.
+In Claude Code it is `.claude/skills/`. You can also download the
+repository archive and give the extracted folder to your agent.
+
+You need Python 3.10 or newer for the scripts, and a
+[Higgsfield connection](https://higgsfield.ai/mcp) in your agent to generate anything.
 
 ## Use it
 
 Start a new session. Type `$ys-film-ai` in Codex or
-`/ys-film-ai` in Claude Code, then describe your project.
+`/ys-film-ai` in Claude Code, then describe the work.
 
-> Review this ad at phone size. List the most important problems,
-> their timestamps, and the smallest fixes.
+> Start a project from this shot plan. Quote every job and show me the total before I set a credit cap.
 
-The skill can also plan shots, guide production and prepare a
-delivery review. Actual visual and sound judgments require the
-video and playback tools. Local technical checks require Python,
-FFmpeg and ffprobe. Pillow is needed for contact sheets.
+> Shot S04 came back with the cup passing through the table. Repair it with one change.
 
-YS Film AI includes the production and review toolkit also used by
-[YS Director](https://github.com/YoussTech-Gn/Ys-Director).
+> How many credits are left, and which drafts expire this week?
+
+Nothing is paid for until you set `credit_cap` in the project contract. The ledger refuses to reserve a job that would go over it. The agent sends the jobs, so this protects you only while it follows the skill. Check the balance in your Higgsfield account too.
 
 ## License
 
