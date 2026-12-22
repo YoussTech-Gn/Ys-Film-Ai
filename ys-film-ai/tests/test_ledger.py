@@ -113,11 +113,15 @@ class LedgerTests(unittest.TestCase):
         jobs = self.quote("0.1", takes=3)
         self.assertEqual(self.call("reserve", *jobs)["held"], "0.3")
 
-    def test_no_cap_refuses(self):
-        job, = self.quote(1)
-        del self.contract["credit_cap"]
+    def test_quote_before_the_cap_then_reserve_after_it(self):
+        cap = self.contract.pop("credit_cap")
         self.save("production-contract.json", self.contract)
+        job, = self.quote(1)
+        before = self.log.read_bytes()
         self.assertIn("credit_cap", self.call("reserve", job, code=1)["error"])
+        self.assertEqual(self.log.read_bytes(), before)
+        self.save("production-contract.json", {**self.contract, "credit_cap": cap})
+        self.assertEqual(self.call("reserve", job)["held"], "1")
 
     def test_preflight_failure_records_nothing(self):
         self.quote(1, code=1, seconds=31)
