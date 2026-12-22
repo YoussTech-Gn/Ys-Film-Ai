@@ -1,7 +1,7 @@
 # Audit: Ys-Film-Ai upgrade plan, workshop notes and video
 
 Audited 2026-12-22 against commit `44a29f4`. Companion file: [UPGRADE-PLAN.md](UPGRADE-PLAN.md).
-Director's audit is in `Ys-Director`, branch `plan/v5-upgrade`, `docs/AUDIT.md`.
+Director has [its own audit](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/AUDIT.md).
 
 Labels: **[RUN]** executed. **[CODE]** read in the repo. **[LIVE]** read-only query of the Higgsfield MCP on 2026-12-22, no credits spent. **[DOC]** official page. **[VIDEO]** workshop captions with timestamp. **[INFER]** my reasoning. **[UNVERIFIED]** no evidence found.
 
