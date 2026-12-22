@@ -1,7 +1,7 @@
 # Upgrade plan: Ys-Film-Ai to v2.0.0
 
 **Status:** proposal. No code has been changed. Implementation starts after owner approval.
-**Evidence:** [AUDIT.md](AUDIT.md). **Depends on:** Ys-Director v5 Phases 0 and 1.
+**Evidence:** [AUDIT.md](AUDIT.md) and [WORKSHOP-STUDY.md](WORKSHOP-STUDY.md). **Depends on:** Ys-Director v5 Phases 0 and 1.
 
 ## 1. Deliverable
 
@@ -18,6 +18,7 @@ One installable skill, `ys-film-ai/`, that turns an approved shot plan into sele
 | Call official workflows instead of copying them | They change often and have their own checks | A vendor change can alter results, so record the workflow version used |
 | Never store a price as fact | Live quotes already differ from the blog and the old plan | One estimate call before each submission |
 | Store limits as a dated snapshot, confirm live | Limits are needed offline for planning | The snapshot can be old, so the live answer wins |
+| Count paid jobs, not shots | One request can return several shots | Two CSV files joined by `job_id` |
 | Grade every rule | The video marks several "laws" as trials | Less tidy than a list of laws |
 | Standard library scripts, no MCP client | The agent calls MCP. Scripts only calculate and record | The agent must pass results to the scripts |
 
@@ -33,6 +34,7 @@ Ys-Film-Ai/
     ├── SKILL.md
     ├── assets/
     │   ├── production-contract.schema.json   # pinned copy from Director
+    │   ├── job-log.csv                       # same header as Director
     │   └── take-log.csv                      # same header as Director
     ├── specs/models.json
     ├── references/
@@ -55,12 +57,15 @@ Remove the root v1 skill and the Director clone inside `ys-film-ai/`. Git histor
 
 ### 4.1 Credit ledger
 
-`ledger.py` writes to `take-log.csv`. Each paid job moves through:
+`ledger.py` writes to `job-log.csv`, one row per paid request. `take-log.csv` holds one row per shot, points to the job with `job_id`, and carries no cost. Each paid job moves through:
 
 `quoted` → `reserved` → `submitted` → `completed`, `failed` or `unknown`
 
 - Refuse a reservation when `spent + reserved + quote` is above `credit_cap`.
+- `job_id` is created locally before sending. `provider_job_id` is added when the provider returns it.
 - **After a timeout, set `unknown` and keep the reservation.** Look for the job in recent generations before submitting again. Resubmitting blindly can pay twice.
+- A request for four takes is four jobs if the provider returns four job IDs. Reserve the total before sending.
+- Cost per usable second = total job cost, rejected jobs included, ÷ seconds of shots marked `selected` or `waived`.
 - Release a reservation only after a confirmed failure or refund.
 - No `credit_cap` means no paid job. The agent asks for one.
 
@@ -74,7 +79,7 @@ Before finalising, compare the seconds kept with the seconds billed. Finalising 
 
 `preflight.py` checks a planned request against `models.json` before a quote:
 
-- duration and resolution against the model and the delivery profile
+- total generated length (all grouped shots plus `setup_seconds`) and resolution against the model and the delivery profile. Too long: split at a cut, never inside a continuous move
 - number of image, video and audio references
 - total seconds of video references, because each Video ID uses part of the same limit
 - start or end frame combined with references, where the model forbids it
@@ -115,7 +120,9 @@ An age check warns after 14 days. It never blocks, because the live catalog deci
 | Sound effects | `/sfx`, set to the profile's true peak | Seed Audio 1.0 plus manual mix |
 | Edit | Resolve Studio 21.1+ assistant connection | Manual edit. Computer Use last |
 
-After an agent edit, check every cut for stray frames, speed changes and lost sync.
+Edit from the first result: place it in the cut, find the gap, ask Director for the next shot. Mix sound after picture lock.
+
+An agent edits a copy of the timeline, one task at a time. After an agent edit, check every cut for stray frames, speed changes and lost sync.
 
 ### 4.7 Rules and their evidence
 
@@ -137,8 +144,10 @@ A real face or voice needs `rights: consented` and a `rights_ref` in the contrac
 ## 5. Handoff with Director
 
 - **In:** `production-contract.json`, `shot-plan.csv`, delivery profiles. Film-Ai does not change story, brand or rights.
+- **During the edit:** Film-Ai may propose a missing shot. Director adds it to `shot-plan.csv` with a new ID, and existing IDs stay.
+- **Verdicts:** Film-Ai records `rejected` or `usable`. Director's take audit, or the person in charge, sets `selected` or `waived` after seeing the shot between its neighbours. A waiver needs a reason.
 - **Standalone:** Film-Ai creates a minimal contract and marks creative approval as missing.
-- **Out:** master file, take log, contract. Director runs `qc_media.py --profile <delivery profile>`.
+- **Out:** master file, job log, take log, contract. Director runs `qc_media.py --profile <delivery profile>`.
 - **Without Director:** report technical QC as UNVERIFIED. Do not claim a pass.
 - **Schema drift:** a test compares the pinned schema's hash with the recorded Director release.
 
@@ -147,7 +156,8 @@ A real face or voice needs `rights: consented` and a `rights_ref` in the contrac
 **Phase 0. Pilot before building**
 - One scene of 8 to 10 s, three shots, run by hand with this plan. Proposed cap: **100 credits**.
 - Basis: HappyWan was quoted at 1 credit/s for 480p and 4 credits/s for 1080p. Four 10 s takes at 480p plus one at 1080p is about 80. Get live quotes first.
-- *Accept:* a complete take log, and a list of steps that were unclear. Those decide what the skill must contain.
+- Group the three shots into one request at least once, to test the job and take split.
+- *Accept:* complete job and take logs whose total matches the account's real spend, and a list of steps that were unclear. Those decide what the skill must contain.
 
 **Phase 1. Clean base**
 - Confirm Director has received the v1 gates and severity rules. Then remove both old copies. Add `MIGRATION.md`: planning and review users install Ys-Director.
@@ -155,7 +165,7 @@ A real face or voice needs `rights: consented` and a `rights_ref` in the contrac
 
 **Phase 2. Scripts**
 - Build `init_project.py`, `preflight.py`, `ledger.py`, with tests.
-- *Accept:* tests cover cap exceeded, timeout then found job, expiring draft, too many reference seconds, 720p model for a 1080p delivery, and unknown limit. All pass on Windows with no network.
+- *Accept:* tests cover seven shots in one job counted once, four takes reserved four times, shots plus setup seconds over the model limit, cap exceeded, timeout then found job, expiring draft, too many reference seconds, 720p model for a 1080p delivery, and unknown limit. All pass on Windows with no network.
 
 **Phase 3. Skill and references**
 - Write `SKILL.md` and six references. Give every rule a grade and a source.
