@@ -40,12 +40,15 @@ planned request (JSON object, unknown fields are refused):
   aspect_ratio   optional. For example "9:16"
   seconds        required for video. Full generated length, setup included
   setup_seconds  optional, default 0. Paid footage that is cut later
-  takes          optional, default 1. Each take is one paid job
+  takes          optional, default 1. Each take is one paid job. Count takes
+                 you will send now, not repeats you may need later
   shots          list of {"shot_id", "seconds"}. "seconds" is optional and
                  defaults to the frame range in shot-plan.csv
   references     list of {"role", "element", "path", "seconds", "real_person"}
                  role: image, video, audio, start_frame or end_frame
-                 element: id from the contract. Without one, give "path"
+                 element: id from the contract
+                 path: the exact file you send. Required without an element.
+                 With one, it overrides the element's "reference" in the log
                  seconds: needed for video and audio
                  real_person: true if a real face or voice is present. Needed
                  when there is no element, or when a character or voice

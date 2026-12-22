@@ -1,16 +1,16 @@
-# Validation for 2.0.0
+# Validation for 2.1.0
 
-Checked on 2026-12-22 on Linux. The tests and the dry run spent no Higgsfield credits. One paid scene was generated afterwards.
+Checked on 2026-12-22 on Linux. The tests and the dry run spent no Higgsfield credits. One paid scene was generated afterwards, with 2.0.0. Version 2.1.0 applies its findings and spent nothing, so its new advice has not been tried on a paid scene: [what changed and why](docs/proof/FOLLOW-UP.md).
 
 ## Tests
 
-`python -m unittest discover -s tests` from the `ys-film-ai` folder: 54 tests pass on each of Python 3.10.20, 3.11.18, 3.12.3 and 3.13.18. They also pass on 3.13 with FFmpeg off the PATH. The scripts make no network calls.
+`python -m unittest discover -s tests` from the `ys-film-ai` folder: 57 tests pass on each of Python 3.10.20, 3.11.18, 3.12.3 and 3.13.18. The scripts make no network calls.
 
 The two tests that failed in earlier versions checked the media tools of YS Director. They were removed here together with those tools. YS Director 5.0.0 contains the corrected ones.
 
 ## Dry run
 
-With an invented quote of 7 credits per take, and nothing sent:
+Done with 2.0.0. With an invented quote of 7 credits per take, and nothing sent:
 
 | Step | Result |
 | - | - |
@@ -20,6 +20,15 @@ With an invented quote of 7 credits per take, and nothing sent:
 | `ledger.py reserve` without a cap | Refused |
 | `ledger.py reserve` after a cap of 20 was set | Both jobs reserved, 6 credits left |
 | YS Director's `validate_contract.py` on the project | PASS |
+
+Repeated with 2.1.0 on a copy of the paid project, with the cropped pictures as references and nothing sent:
+
+| Step | Result |
+| - | - |
+| `quote` with `path` beside each element | Path and SHA-256 of all three crops in the log |
+| `quote` without `path` | Recorded, with a note naming the three elements that have no file |
+| `reserve`, then `release` | Credits free again. `summary` counts `released` apart from `failed` |
+| YS Director 5.0.1's `validate_contract.py` | PASS, with one warning per `released` row |
 
 ## One paid scene
 

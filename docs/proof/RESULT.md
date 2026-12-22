@@ -48,7 +48,7 @@ There is nothing to compare, so nothing here shows an improvement over working b
 
 ## What should change in the skill
 
-Not changed in this part.
+Not changed in this part. What became of each point: [FOLLOW-UP.md](FOLLOW-UP.md).
 
 1. **Repeats reserved in advance point to the old prompt.** A repeat with new wording had to be released and quoted again. Reserve only first takes, and keep the money for repeats as unreserved room under the cap.
 2. **A job that was never sent ends as `failed`.** The summary shows eight failures and there were none. A `released` status would fix that. It changes a shared interface.
