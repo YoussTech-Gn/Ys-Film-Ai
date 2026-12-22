@@ -1,0 +1,8 @@
+{
+  "model": "gpt_image_2_6",
+  "purpose": "final",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "takes": 2,
+  "prompt_path": "prompts/03-sheet.md"
+}

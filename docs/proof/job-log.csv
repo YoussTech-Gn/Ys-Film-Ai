@@ -1,0 +1,13 @@
+job_id,provider_job_id,status,model_version,settings,prompt_path,input_refs,seconds,setup_seconds,cost,currency,expires_at,output_path
+job-d1e9d111e306,,quoted,soul_2,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/01-face.md,,,0,0.12,credits,,
+job-641c4c738c0c,,quoted,soul_2,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/01-face.md,,,0,0.12,credits,,
+job-c07a0002afb8,,quoted,seedream_5_5,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/02-outfit.md,,,0,1.5,credits,,
+job-be47b6350fb0,,quoted,seedream_5_5,"{""aspect_ratio"": ""3:4"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/02-outfit.md,,,0,1.5,credits,,
+job-e8b72f556c63,,quoted,gpt_image_2_6,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/03-sheet.md,,,0,1.75,credits,,
+job-6b4cc37d8ff5,,quoted,gpt_image_2_6,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/03-sheet.md,,,0,1.75,credits,,
+job-26aef0ba6da3,,quoted,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/04-watch.md,,,0,1.5,credits,,
+job-5bf15436a589,,quoted,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/04-watch.md,,,0,1.5,credits,,
+job-afa69ac374bc,,quoted,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/05-shop.md,,,0,1.5,credits,,
+job-8d4b103624a9,,quoted,seedream_5_5,"{""aspect_ratio"": ""16:9"", ""purpose"": ""final"", ""resolution"": ""2k"", ""shots"": []}",prompts/05-shop.md,,,0,1.5,credits,,
+job-48b85d67e844,,quoted,happy_wan,"{""aspect_ratio"": ""16:9"", ""purpose"": ""test"", ""resolution"": ""480p"", ""shots"": [""S01"", ""S02"", ""S03""]}",prompts/06-group.md,@Odile;@Watch;@Shop,10,1,10,credits,,
+job-69e4eeea143a,,quoted,happy_wan,"{""aspect_ratio"": ""16:9"", ""purpose"": ""test"", ""resolution"": ""480p"", ""shots"": [""S01"", ""S02"", ""S03""]}",prompts/06-group.md,@Odile;@Watch;@Shop,10,1,10,credits,,
