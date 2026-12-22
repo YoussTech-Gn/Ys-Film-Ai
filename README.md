@@ -6,7 +6,7 @@
 
 *She fixes one watch and breaks every clock in the shop. We have all had that kind of day at work. The preview is silent, so [watch it with sound](docs/media/stopped-watch.mp4): the ticking is half the story.*
 
-This skill made that clip: three shots, 10 seconds, 480p. It cost **16.49 credits**, 10 for the video and 6.49 for the pictures that guided it.
+This skill made that clip, in version 2.0.0: three shots, 10 seconds, 480p. It cost **16.49 credits**, 10 for the video and 6.49 for the pictures that guided it.
 
 It did not go perfectly, and I would rather you hear that from me:
 
@@ -22,7 +22,7 @@ AI video is fun until you ask where the credits went. With this skill, your agen
 
 1. **Asks the price first.** It gets a live quote for every job before anything is paid for.
 2. **Waits for your limit.** You set a credit cap. The log refuses to set aside credits for a job that would go over it.
-3. **Prepares the pictures.** Faces, places and props come first, so your character looks like the same person in the next shot.
+3. **Prepares the pictures.** Faces, places and props come first, to help your character stay the same person in the next shot.
 4. **Writes the prompts and sends the jobs.** Neighbouring shots can share one job.
 5. **Fixes one thing at a time.** If a cup passes through a table, it repairs the cup. It does not start your film again.
 
@@ -67,7 +67,7 @@ That costs nothing. You get a number, and you decide. Later you can ask things l
 
 ## No shot plan yet?
 
-Then start with its sister, [YS Director](https://github.com/YoussTech-Gn/Ys-Director). Director does the thinking, Film AI does the spending. Like many couples, they work best when they talk to each other.
+Then start with its sister, [YS Director](https://github.com/YoussTech-Gn/Ys-Director). Director does the thinking, Film AI does the spending. Like most siblings, they get more done when they are on speaking terms.
 
 | You want to | Use |
 | - | - |
