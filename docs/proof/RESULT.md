@@ -12,12 +12,12 @@ The skill carried one scene from an approved cap to three usable shots for 16.49
 | Character sheet | `gpt_image_2_6` | 1.75 | Used after a free crop: it showed a second face |
 | Watch | `seedream_5_5` | 1.5 | Used after a free crop: the side view had a second crown |
 | Shop | `seedream_5_5` | 1.5 | Used after a free crop: a second lamp and a window |
-| Three shots, 10 s, 480p | `happy_wan` | 10 | Three shots, all `usable` |
+| Three shots, 10 s, 480p | `happy_wan` | 10 | S01 and S03 `usable`, S02 `waived` |
 | **Total** | | **16.49** | |
 
 The account shows the same seven charges, and its balance fell from 1001.47 to 984.98. Every charge equalled its quote. No job is open. The eight jobs marked `failed` in `job-log.csv` were reserved and never sent.
 
-Credits per generated second, references included: 1.64 (16.49 over 10.04 s). The ledger gives no cost per usable second yet, because no take is `selected`.
+Credits per generated second, references included: 1.64 (16.49 over 10.04 s). The ledger shows 5.74 per usable second, because it counts only S02 (2.875 s): S01 and S03 are `usable` and have not been marked `selected`.
 
 ## Shots
 
@@ -26,7 +26,7 @@ Frames count from the start of the clip at 24 fps.
 | Shot | Frames | Plan | What was checked |
 | - | - | - | - |
 | S01 | 0 to 68 | 72 | Passes its reject criteria. Tracked pendulums swing through the whole shot. Four frames short |
-| S02 | 68 to 137 | 60 | Hands, crown and dial hold their shape. **Defect:** the second hand starts during the first turn (about frame 77). The plan wants it after the second (about frame 103) |
+| S02 | 68 to 137 | 60 | Hands, crown and dial hold their shape. **Defect:** the second hand starts during the first turn (about frame 77). The plan wants it after the second (about frame 103). The owner accepted it on 2026-12-22, so it is logged as `waived` |
 | S03 | 137 to 241 | 84 | Passes. The two tracked pendulums swing for about one second and then stop together, and Odile turns after that. The turn ends in the last frames, so 84 frames would cut it |
 
 Sound follows the prompt: ticking, two winding sounds, then the room goes quiet near 6.9 s and faint single ticks remain. This was read from the spectrogram, not judged by ear.
@@ -40,6 +40,7 @@ The dial's 12 o'clock mark is doubled in S02 and single in the reference. Direct
 | Credits spent | 0, never run | 16.49 |
 | Paid jobs | 0 | 7 |
 | Repeats | none | 1, the face |
+| Credits per usable second | none | 5.74 in the ledger, counting only S02 |
 | Rejected takes | none | 1 picture, 0 shots |
 | Unlogged jobs | none | 0 |
 

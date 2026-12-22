@@ -29,7 +29,7 @@ Three shots in one 10-second `happy_wan` job at 480p, with five kinds of referen
 | - | - |
 | Spending | 16.49 credits under an approved cap of 33. Seven paid jobs, one of them a repeat |
 | Job log against the account | Equal: seven transactions, and the balance fell from 1001.47 to 984.98 |
-| Shots marked `usable` | 3 of 3. S02 has a known timing defect that waits for the owner's decision |
+| Shots that can be used | 3 of 3. S02 has a known timing defect, which the owner accepted |
 | Final delivery | Not made. 480p is a test, and nothing was run at 1080p |
 
 One scene on one model is weak evidence. The pilot was never paid for, so this does not show that the skill beats working by hand.
