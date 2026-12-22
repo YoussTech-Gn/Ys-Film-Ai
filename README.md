@@ -1,24 +1,36 @@
 # YS Film AI
 
-Turn an approved shot plan into generated takes through Higgsfield, within a credit limit you set, with every paid job recorded.
+**You bring the shot plan. Your AI agent makes the shots on Higgsfield, and writes down every credit it spends.**
 
-An AI agent uses this skill to group shots into jobs, prepare references, write prompts, check a request before it is paid for, and repair takes that fail. It keeps a log of what each job cost and when a draft expires.
+[![A watch repairer winds a stopped pocket watch, and every other clock in the shop stops](docs/media/stopped-watch.webp)](docs/media/stopped-watch.mp4)
 
-> **Version 2.0.0 changed what this skill does.** It no longer plans or reviews videos. For that, install [YS Director](https://github.com/YoussTech-Gn/Ys-Director). See [MIGRATION.md](MIGRATION.md).
+*She fixes one watch and breaks every clock in the shop. We have all had that kind of day at work. The preview is silent, so [watch it with sound](docs/media/stopped-watch.mp4): the ticking is half the story.*
 
-**Tried on one paid scene so far**, three shots at 480p. That is weak evidence, and no final at 1080p has been made. See [VALIDATION.md](VALIDATION.md).
+This skill made that clip: three shots, 10 seconds, 480p. It cost **16.49 credits**, 10 for the video and 6.49 for the pictures that guided it.
 
-## Which skill do I need?
+It did not go perfectly, and I would rather you hear that from me:
 
-| You want to | Use |
-| - | - |
-| Develop an idea, a script or a shot plan | YS Director |
-| Generate the planned shots and control the credits | YS Film AI |
-| Choose the final take, review a cut or check a delivery | YS Director |
+- The first face came back with a dark blond bob. The brief said short grey hair. We tried again.
+- The shop picture arrived with an extra lamp and a window nobody ordered. Cropping them out was free.
+- In the close-up, the second hand starts moving before she has finished winding. An eager little watch. I saw it and kept the shot.
 
-They work together through shared project files. YS Film AI also runs alone, but then it marks creative approval and technical QC as missing.
+The [full story, with every credit](docs/proof/RESULT.md), is in the repo.
+
+## What it does for you
+
+AI video is fun until you ask where the credits went. With this skill, your agent:
+
+1. **Asks the price first.** It gets a live quote for every job before anything is paid for.
+2. **Waits for your limit.** You set a credit cap. The log refuses to set aside credits for a job that would go over it.
+3. **Prepares the pictures.** Faces, places and props come first, so your character looks like the same person in the next shot.
+4. **Writes the prompts and sends the jobs.** Neighbouring shots can share one job.
+5. **Fixes one thing at a time.** If a cup passes through a table, it repairs the cup. It does not start your film again.
+
+**One honest warning:** the agent sends the jobs, so the cap only protects you while the agent follows the skill. Look at your Higgsfield balance yourself too. Trust, but count.
 
 ## Install
+
+You need Python 3.10 or newer, and [Higgsfield connected](https://higgsfield.ai/mcp) to your agent when you want to generate.
 
 Open your project in Codex or Claude Code and paste this:
 
@@ -32,26 +44,48 @@ Verify that ys-film-ai/SKILL.md is installed and says version 2.1.0.
 Tell me how to invoke it in a new session.
 ```
 
-In Codex the project skills directory is `.agents/skills/`.
-In Claude Code it is `.claude/skills/`. You can also download the
-repository archive and give the extracted folder to your agent.
+Prefer to do it by hand? [Download the project](https://github.com/YoussTech-Gn/Ys-Film-Ai/archive/refs/heads/main.zip) and copy the inner `ys-film-ai` folder, the one with `SKILL.md` in it, to:
 
-You need Python 3.10 or newer for the scripts, and a
-[Higgsfield connection](https://higgsfield.ai/mcp) in your agent to generate anything.
+| Your agent | Put it here, inside your project |
+| - | - |
+| Claude Code | `.claude/skills/ys-film-ai` |
+| Codex | `.agents/skills/ys-film-ai` |
 
-## Use it
+**Coming from an older version?** Read [MIGRATION.md](MIGRATION.md) first. Version 2 does a different job from the versions before it.
 
-Start a new session. Type `$ys-film-ai` in Codex or
-`/ys-film-ai` in Claude Code, then describe the work.
+## Your first five minutes
+
+Start a new session. Type `/ys-film-ai` in Claude Code or `$ys-film-ai` in Codex, then talk to it normally:
 
 > Start a project from this shot plan. Quote every job and show me the total before I set a credit cap.
+
+That costs nothing. You get a number, and you decide. Later you can ask things like:
 
 > Shot S04 came back with the cup passing through the table. Repair it with one change.
 
 > How many credits are left, and which drafts expire this week?
 
-Nothing is paid for until you set `credit_cap` in the project contract. The ledger refuses to reserve a job that would go over it. The agent sends the jobs, so this protects you only while it follows the skill. Check the balance in your Higgsfield account too.
+## No shot plan yet?
+
+Then start with its sister, [YS Director](https://github.com/YoussTech-Gn/Ys-Director). Director does the thinking, Film AI does the spending. Like many couples, they work best when they talk to each other.
+
+| You want to | Use |
+| - | - |
+| Turn an idea into a script or a shot plan | YS Director |
+| Generate those shots without losing track of credits | YS Film AI |
+| Pick the best take, or check the video before delivery | YS Director |
+
+Film AI also works alone. It will just tell you that nobody has approved the creative side or run the technical checks.
+
+## What I have not tested yet
+
+- **One paid scene is all the proof there is.** It was one model at 480p. That is a start, not a guarantee.
+- No 1080p final has been made.
+- Version 2.1.0 learned from that scene, but its new advice has not been tried on another paid one.
+- Nothing has been tested on Windows yet. The scripts were tested on Linux.
+
+The details are in [VALIDATION.md](VALIDATION.md). If something breaks for you, [open an issue](https://github.com/YoussTech-Gn/Ys-Film-Ai/issues) and tell me what happened.
 
 ## License
 
-MIT License. Copyright (c) 2026 YoussTech. See [LICENSE](LICENSE).
+MIT License. Copyright (c) 2026 YoussTech. Use it, change it, make something good with it. See [LICENSE](LICENSE).
