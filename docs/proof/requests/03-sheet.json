@@ -1,0 +1,20 @@
+{
+  "model": "gpt_image_2_6",
+  "purpose": "final",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "takes": 2,
+  "prompt_path": "prompts/03-sheet.md",
+  "references": [
+    {
+      "role": "image",
+      "path": "refs/01-face-b.png",
+      "real_person": false
+    },
+    {
+      "role": "image",
+      "path": "refs/02-outfit-a.png",
+      "real_person": false
+    }
+  ]
+}

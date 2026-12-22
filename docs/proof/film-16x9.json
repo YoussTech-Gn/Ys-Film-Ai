@@ -1,0 +1,8 @@
+{
+  "width": 1920, "height": 1080,
+  "fps": "24", "frame_rate_mode": "cfr",
+  "duration": 9, "duration_tolerance": 0.05,
+  "video_codec": "h264", "pix_fmt": "yuv420p",
+  "sample_aspect_ratio": "1:1", "audio_stream_count": 1,
+  "audio_codec": "aac", "sample_rate": 48000, "channels": 2
+}
