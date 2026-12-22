@@ -87,7 +87,7 @@
         "video_references": 10,
         "audio_references": 10,
         "video_total_seconds": 45,
-        "audio_total_seconds": null,
+        "audio_total_seconds": 45,
         "video_clip_seconds": null,
         "audio_clip_seconds": [
           2,
@@ -98,10 +98,11 @@
         "draft": null
       },
       "source": [
-        "Higgsfield live catalog, models_explore get happy_wan (read-only)"
+        "Higgsfield live catalog, models_explore get happy_wan (read-only)",
+        "https://www.alibabacloud.com/help/en/model-studio/happywan-guide"
       ],
       "verified_at": "2026-12-22",
-      "notes": "No draft mode in the catalog: a second run at a higher resolution is a new take. No total for reference audio is stated."
+      "notes": "No draft mode in the catalog: a second run at a higher resolution is a new take. The 45 s total for reference audio comes from the vendor guide, updated 2026-12-21, not the catalog."
     },
     {
       "id": "happy_wan_prime",
@@ -134,7 +135,7 @@
         "Higgsfield live catalog, models_explore get happy_wan_prime (read-only)"
       ],
       "verified_at": "2026-12-22",
-      "notes": "HDR only at 4k. No draft mode in the catalog. No total for reference audio is stated."
+      "notes": "HDR only at 4k. No draft mode in the catalog. No total for reference audio is stated. The vendor guide gives 45 s for HappyWan and does not name Prime."
     },
     {
       "id": "muse_video_2_0",
@@ -188,6 +189,49 @@
       ],
       "verified_at": "2026-12-22",
       "notes": "Image output. Clay layout and swatches share the 10 references."
+    },
+    {
+      "id": "soul_2",
+      "output": "image",
+      "limits": {
+        "resolutions": [
+          "1.5k",
+          "2k"
+        ],
+        "image_references": 1,
+        "video_references": 0,
+        "audio_references": 0,
+        "frame_images": false,
+        "frames_with_references": false,
+        "draft": null
+      },
+      "source": [
+        "Higgsfield live catalog, models_explore get soul_2 (read-only)"
+      ],
+      "verified_at": "2026-12-22",
+      "notes": "Image output. The catalog calls the resolution setting quality. A curated style cannot be combined with an image reference. No saved elements."
+    },
+    {
+      "id": "gpt_image_2_6",
+      "output": "image",
+      "limits": {
+        "resolutions": [
+          "1k",
+          "2k",
+          "4k"
+        ],
+        "image_references": 16,
+        "video_references": 0,
+        "audio_references": 0,
+        "frame_images": false,
+        "frames_with_references": false,
+        "draft": null
+      },
+      "source": [
+        "Higgsfield live catalog, models_explore get gpt_image_2_6 (read-only)"
+      ],
+      "verified_at": "2026-12-22",
+      "notes": "Image output. The separate quality setting is not in the request, so name it in the prompt file. SVG output takes no image references."
     }
   ]
 }

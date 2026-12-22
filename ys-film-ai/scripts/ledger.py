@@ -39,8 +39,9 @@ DUE_WITHIN = timedelta(hours=48)
 WORKFLOW = """\
 order of work:
 
-  quote      after a live estimate. Runs preflight and prints new job ids
-  reserve    holds the credits, all listed jobs or none
+  quote      after a live estimate. Runs preflight and prints new job ids.
+             Works without a credit_cap, so the owner can see the quotes first
+  reserve    holds the credits, all listed jobs or none. Needs a credit_cap
   submit     run it BEFORE sending. Then send, and run it again with
              --provider-job-id to record the id the provider returned
   complete   with the credits really billed

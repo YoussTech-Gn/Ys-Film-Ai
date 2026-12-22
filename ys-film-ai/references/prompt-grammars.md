@@ -81,7 +81,7 @@ Models: `happy_wan`, `happy_wan_prime`. Vendor: [Alibaba guide](https://www.alib
 | Shots | Time ranges, or `Shot 1` with its range | Official workflow | Alibaba guide |
 | Dialogue | Speaker, language in parentheses, then the line in quotation marks | Official workflow | Alibaba guide |
 | Start or end frame | Cannot be combined with any reference | Official workflow | Alibaba guide, Live |
-| Audio references | 45 seconds in total. The snapshot lacks this limit, so add them up yourself | Official workflow | Alibaba guide |
+| Audio references | 45 seconds in total. Preflight checks this for `happy_wan`. The guide does not name Prime, so add them up yourself there | Official workflow | Alibaba guide |
 | Acting | Give the situation and the reason for the emotion, not the muscles | Observed | W 4:11:46 |
 | Camera | One move per shot. Several moves or fast pans tend to jitter | Official workflow | [Higgsfield guide](https://higgsfield.ai/blog/happy-wan-prompt-guide), 2026-12-08 |
 | Weak spot | Small detailed objects and hands in close-up | Official workflow | The same guide |

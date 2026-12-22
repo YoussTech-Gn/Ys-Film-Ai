@@ -27,7 +27,7 @@ UNVERIFIED means no source settled it. Treat it as unknown, not as probably fine
 
 ## Start of session
 
-1. Open `production-contract.json`. Without `credit_cap` no paid job is possible. Ask the owner for one.
+1. Open `production-contract.json`. Without `credit_cap` you can plan and record quotes, but `reserve` refuses. Show the owner the whole quoted total, then ask for a cap.
 2. Run `summary` and `due`. Then read `job-log.csv` for rows that are `submitted` or `unknown`, and settle those before planning anything new.
 3. Read the account balance. It must be able to cover the remaining cap.
 4. Read the live entry of each model you plan to use (`models_explore`, action `get`) and compare it with `specs/models.json`. The live answer wins.
@@ -142,7 +142,7 @@ To finalise, write a new request with `"purpose": "final"`, the same `model` and
 
 ## Jobs outside the snapshot
 
-`specs/models.json` holds six models. Any other one, such as an audio or a portrait model, gives UNVERIFIED for the check `model`.
+`specs/models.json` holds eight models. Any other one, such as an audio model, gives UNVERIFIED for the check `model`.
 
 - Read its live limits yourself, then quote with `--accept-unverified model`.
 - `resolution` is a required field. For audio write `"audio"`.

@@ -90,6 +90,8 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(self.check(model="happy_wan", references=videos(15, 30)).status, "PASS")
         self.assertResult(self.check(model="happy_wan", references=videos(16, 30)), "FAIL", "video_reference_seconds")
         self.assertResult(self.check(references=videos(None)), "UNVERIFIED", "video_reference_seconds")
+        voices = [{"role": "audio", "path": f"{n}.wav", "seconds": 23, "real_person": False} for n in range(2)]
+        self.assertResult(self.check(model="happy_wan", references=voices), "FAIL", "audio_reference_seconds")
 
     def test_frames_combined_with_references(self):
         frame = {"role": "start_frame", "element": "@Street"}
@@ -157,9 +159,11 @@ class PreflightTests(unittest.TestCase):
         self.assertResult(use(real_person=True), "FAIL", "consent")
         self.assertEqual(use(real_person=False).status, "PASS")
 
-    def test_no_cap_fails(self):
+    def test_no_cap_warns_only(self):
         del self.contract["credit_cap"]
-        self.assertResult(self.check(), "FAIL", "credit_cap")
+        report = self.check()
+        self.assertEqual(report.status, "PASS")
+        self.assertIn("credit_cap", report.names("WARN"))
 
     def test_old_snapshot_warns_only(self):
         self.assertNotIn("snapshot_age", self.check(now=NOW + timedelta(days=14)).names("WARN"))

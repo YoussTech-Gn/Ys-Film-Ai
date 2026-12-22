@@ -489,7 +489,7 @@ def preflight(request, contract, contract_path, snapshot, now=None):
     now = now or datetime.now(timezone.utc)
     report = Report()
     if contract.get("credit_cap") is None:
-        report.fail("credit_cap", "The contract has no credit_cap. Ask the owner for one before any paid job.")
+        report.warn("credit_cap", "The contract has no credit_cap. You can plan and record quotes, but reserve refuses.")
     check_consent(report, request, contract)
     if request.get("finalises"):
         check_finalises(report, request, contract, contract_path, now)
