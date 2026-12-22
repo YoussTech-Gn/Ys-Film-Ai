@@ -2,9 +2,9 @@
 
 **You bring the shot plan. Your AI agent makes the shots on Higgsfield, and writes down every credit it spends.**
 
-[![A watch repairer winds a stopped pocket watch, and every other clock in the shop stops](docs/media/stopped-watch.webp)](docs/media/stopped-watch.mp4)
+[![A watch repairer winds a stopped pocket watch, and every other clock in the shop stops](docs/media/stopped-watch.webp)](docs/media/stopped-watch.mp4?raw=true)
 
-*She fixes one watch and breaks every clock in the shop. We have all had that kind of day at work. The preview is silent, so [watch it with sound](docs/media/stopped-watch.mp4): the ticking is half the story.*
+*She fixes one watch and breaks every clock in the shop. We have all had that kind of day at work. The preview is silent and the ticking is half the story, so [download the clip with sound](docs/media/stopped-watch.mp4?raw=true) (3 MB).*
 
 This skill made that clip, in version 2.0.0: three shots, 10 seconds, 480p. It cost **16.49 credits**, 10 for the video and 6.49 for the pictures that guided it.
 
@@ -77,12 +77,14 @@ Then start with its sister, [YS Director](https://github.com/YoussTech-Gn/Ys-Dir
 
 Film AI also works alone. It will just tell you that nobody has approved the creative side or run the technical checks.
 
-## What I have not tested yet
+## What is tested, and what is not
 
 - **One paid scene is all the proof there is.** It was one model at 480p. That is a start, not a guarantee.
 - No 1080p final has been made.
 - Version 2.1.0 learned from that scene, but its new advice has not been tried on another paid one.
-- Nothing has been tested on Windows yet. The scripts were tested on Linux.
+- The scripts pass their tests on Linux and Windows.
+- In 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion.
+- It has not been tried in Codex yet.
 
 The details are in [VALIDATION.md](VALIDATION.md). If something breaks for you, [open an issue](https://github.com/YoussTech-Gn/Ys-Film-Ai/issues) and tell me what happened.
 
