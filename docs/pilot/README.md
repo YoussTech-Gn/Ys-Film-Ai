@@ -1,17 +1,19 @@
 # Pilot: the stopped watch
 
-**Status:** prepared, waiting for the owner's approval of the scene, the total and the cap. No credits spent.
+**Status:** not run. On 2026-12-22 the owner saw the quote and chose to spend nothing. No credits were spent and no media was generated.
+
+The files stay as an unspent plan. `job-log.csv` and `take-log.csv` hold only their headers.
 
 A watch repairer restarts a dead pocket watch, and every other clock in the shop stops. Three shots, 9 s, 16:9, 1080p, 24 fps. The character is fictional.
 
-- Contract: `production-contract.json`. It has no `credit_cap` yet, so `ledger.py` refuses every paid job.
+- Contract: `production-contract.json`. It has no `credit_cap`, so `ledger.py` refuses every paid job.
 - Shots and reject criteria: `shot-plan.csv`, column `risk`.
 - Planned requests: `requests/`. Prompts: `prompts/`.
-- `prompts/01-face.md` to `03-sheet.md` are written when the job runs, because the official `/character-sheet` workflow (version 2.0) builds each prompt from its own text and the picture before it.
+- `prompts/01-face.md` to `03-sheet.md` do not exist. They are written when the job runs, because the official `/character-sheet` workflow (version 2.0) builds each prompt from its own text and the picture before it.
 
 ## Live quotes, 2026-12-22
 
-Each number came from a Higgsfield estimate call without reference images, because the references do not exist yet. Every job is quoted again, with its references, before it is reserved.
+Each number came from a Higgsfield estimate call without reference images, because the references do not exist yet. If the plan is ever run, quote every job again, with its references, before reserving it.
 
 | Request | Model | Setting | Jobs | Credits |
 | - | - | - | - | - |
@@ -38,7 +40,5 @@ The final uses `happy_wan` even if Seedance does better on S02. The same 10 s at
 3. The grouped request at 480p. Give each shot its own verdict.
 4. The 1080p request, only if a grouped test shows that all three shots can work.
 
-## Findings so far, for `FINDINGS.md`
 
-- `preflight.py` fails without `credit_cap`, and `ledger.py quote` runs preflight. A quote can therefore not be logged before the owner approves a cap, although the owner needs the quote to choose one. The plan was checked on a temporary copy with a cap of 100.
-- `soul_2` and `gpt_image_2_6`, which the official character workflow uses, are not in `specs/models.json`, so preflight returns UNVERIFIED for both.
+What the preparation showed is in [FINDINGS.md](FINDINGS.md).
