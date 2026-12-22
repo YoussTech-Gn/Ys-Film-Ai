@@ -69,8 +69,8 @@ There are also **six free workshop skills**, published 2026-12-16 for viewers to
 | - | - | - |
 | 1:16:53 | Phone-to-Blender is his own app, not released yet | Presented as available |
 | 1:28:37 | HappyWan 30 s costs 30 credits at 480p, 120 at 1080p | Omitted. Different rates used without saying so |
-| 1:43 | Location fix made in Seedream, then applied through a mask | Barely covered |
-| 2:29:03 | Earlier lessons came from Seedance 2.5 and should not become fixed rules | Became "8 Non-Negotiable Laws" |
+| 0:42:46 | Location fix made in Seedream, then applied through a mask | Barely covered |
+| 2:30:01 | Earlier lessons came from Seedance 2.5 and should not become fixed rules | Became "8 Non-Negotiable Laws" |
 | 2:31, 2:57:33 | Video ID is for voice, expression and quirks. An image sheet is enough for a generic character. He chose the version without external audio | Decision rule missing |
 | 2:35:52, 2:52:20 | Gray clay plus swatches is a trial. The gain may be small | Presented as a law |
 | 3:05:03 | A test clip added background voices nobody asked for | Missing |
