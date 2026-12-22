@@ -3,7 +3,7 @@ name: ys-film-ai
 description: Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once. Use to start a generation project, group shots into jobs, prepare character, location or voice references, build a previs, write Seedance, HappyWan, Muse Video or Seedream prompts for planned shots, check and quote a request, track credits, drafts and timeouts, repair a failed take, or hand takes back for editing and QC. Not for story, creative direction, shot design, choosing the final take, technical QC or delivery review. Those belong to YS Director.
 metadata:
   author: YoussTech
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # YS Film AI
@@ -40,7 +40,7 @@ Open one guide per step, when you reach it.
 | - | - | - |
 | 1. Check the contract | Run `summary` and `due`. Settle `submitted` and `unknown` jobs first. No contract yet: [start a project](#start-a-project) | [Session and budget](references/session-and-budget.md#start-of-session) |
 | 2. Prepare references | Make characters, places, props and voices, and get a person's approval. Each is a paid job and goes through steps 5 to 9 | [Assets](references/assets.md) |
-| 3. Plan the group | Put neighbouring shots into one job, split at a cut, choose the cheapest spatial control | [Shots and previs](references/shots-and-previs.md) |
+| 3. Plan the group | Take out shots that [should be built, not generated](references/shots-and-previs.md#build-it-instead-of-generating-it). Put neighbouring shots into one job, split at a cut, choose the cheapest spatial control | [Shots and previs](references/shots-and-previs.md) |
 | 4. Write the prompt | Use the grammar of the chosen model and save the prompt as a file | [Prompt grammars](references/prompt-grammars.md) |
 | 5. Preflight | `FAIL`: change the plan. `UNVERIFIED`: look it up live | [One paid job](references/session-and-budget.md#one-paid-job-start-to-end) |
 | 6. Quote | Take a live estimate for one take, then record it | Same section |

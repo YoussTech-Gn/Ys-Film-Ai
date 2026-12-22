@@ -4,6 +4,20 @@ Use this to turn approved rows of `shot-plan.csv` into generation jobs, and to b
 
 Film-Ai does not change the story. A missing or impossible shot goes back to Director.
 
+## Build it instead of generating it
+
+Do this before grouping. Some rows of the plan should never reach a video model:
+
+| The shot is | Do this |
+| - | - |
+| A title, chart, map, counter, logo or product screen with exact content | Leave it out of the job. YS Director builds it locally with its `motion-graphics.md` guide, at no credits |
+| A generated shot with words over it | Generate the shot **without** the words. Ask Director where they will sit, and keep that area calm in the prompt |
+| A real sign or label inside the place | Generate it blank or out of focus, and add the approved artwork in the edit |
+
+Tell the owner which rows you took out and what that saves, using a live estimate if you give a number. `method` belongs to Director's shot plan, so propose the change there.
+
+Grade: Official workflow for not relying on generation for exact text ([Seedance 2.5 guide](https://higgsfield.ai/enterprise-help-center/platform/seedance-prompt-guides)). Trial for a transparent title over a finished take, done once on the Proof clip. Hypothesis for the rest.
+
 ## Group shots into a job
 
 1. Take neighbouring shots that share a place, light and characters.
