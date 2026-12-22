@@ -1,12 +1,18 @@
 # Validation for 2.1.0
 
-Checked on 2026-12-22 on Linux. The tests and the dry run spent no Higgsfield credits. One paid scene was generated afterwards, with 2.0.0. Version 2.1.0 applies its findings and spent nothing, so its new advice has not been tried on a paid scene: [what changed and why](docs/proof/FOLLOW-UP.md).
+Checked on 2026-12-22 on Linux, and later the same day [on Windows](#windows-added-after-the-release). The tests and the dry run spent no Higgsfield credits. One paid scene was generated afterwards, with 2.0.0. Version 2.1.0 applies its findings and spent nothing, so its new advice has not been tried on a paid scene: [what changed and why](docs/proof/FOLLOW-UP.md).
 
 ## Tests
 
 `python -m unittest discover -s tests` from the `ys-film-ai` folder: 57 tests pass on each of Python 3.10.20, 3.11.18, 3.12.3 and 3.13.18. The scripts make no network calls.
 
 The two tests that failed in earlier versions checked the media tools of YS Director. They were removed here together with those tools. YS Director 5.0.0 contains the corrected ones.
+
+## Windows, added after the release
+
+Run on 2026-12-22 on the owner's PC from the release tag, with Python 3.11.9: all 57 tests pass. No Higgsfield credits were spent.
+
+With both skills in an isolated folder, Claude Code listed them. Of 8 requests, each tried once, 7 activated the expected skill, or neither when neither fits. The miss: a request to write a prompt for an approved picture activated YS Film AI instead of YS Director. One try each is limited evidence. Codex was not tested.
 
 ## Dry run
 
@@ -53,6 +59,5 @@ One scene on one model is weak evidence. The pilot was never paid for, so this d
 ## Not tested
 
 - A final at 1080p, a second model on the same shot, drafts that expire, and a real timeout.
-- Everything on Windows. From the `ys-film-ai` folder: `py -3 -m unittest discover -s tests`
-- Whether the skill activates on the right requests in Claude Code or Codex.
+- Installation and activation in Codex.
 - Whether Seedance on Higgsfield accepts a start or end frame together with references.
