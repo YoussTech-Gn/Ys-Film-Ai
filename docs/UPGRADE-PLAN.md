@@ -1,6 +1,6 @@
 # Upgrade plan: Ys-Film-Ai to v2.0.0
 
-**Status:** proposal. No code has been changed. Implementation starts after owner approval.
+**Status:** finished. Released as 2.0.0 on 2026-12-22, then 2.1.0. The text below is the plan as it was written before the work, open questions included.
 **Evidence:** [AUDIT.md](AUDIT.md) and [WORKSHOP-STUDY.md](WORKSHOP-STUDY.md). **Depends on:** Ys-Director v5 Phases 0 and 1.
 
 ## 1. Deliverable

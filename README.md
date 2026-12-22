@@ -2,6 +2,50 @@
 
 **You bring the shot plan. Your AI agent makes the shots on Higgsfield, and writes down every credit it spends.**
 
+## Install
+
+Feeling lazy? Good, so am I. Open your project in Codex or Claude Code, paste this, and let the agent do the work:
+
+```text
+Install YS Film AI from:
+https://github.com/YoussTech-Gn/Ys-Film-Ai
+
+Copy the complete ys-film-ai folder into the skills directory
+for the agent I am using in this project.
+Verify that ys-film-ai/SKILL.md is installed and says version 2.1.0.
+Tell me how to invoke it in a new session.
+```
+
+You need Python 3.10 or newer, and [Higgsfield connected](https://higgsfield.ai/mcp) to your agent when you want to generate.
+
+<details>
+<summary>Prefer to do it by hand?</summary>
+
+[Download the project](https://github.com/YoussTech-Gn/Ys-Film-Ai/archive/refs/heads/main.zip) and copy the inner `ys-film-ai` folder, the one with `SKILL.md` in it, to:
+
+| Your agent | Put it here, inside your project |
+| - | - |
+| Claude Code | `.claude/skills/ys-film-ai` |
+| Codex | `.agents/skills/ys-film-ai` |
+
+</details>
+
+**Coming from an older version?** Read [MIGRATION.md](MIGRATION.md) first. Version 2 does a different job from the versions before it.
+
+## Your first five minutes
+
+Start a new session. Type `/ys-film-ai` in Claude Code or `$ys-film-ai` in Codex, then talk to it normally:
+
+> Start a project from this shot plan. Quote every job and show me the total before I set a credit cap.
+
+That costs nothing. You get a number, and you decide. Later you can ask things like:
+
+> Shot S04 came back with the cup passing through the table. Repair it with one change.
+
+> How many credits are left, and which drafts expire this week?
+
+## See what it made
+
 [![A watch repairer winds a stopped pocket watch, and every other clock in the shop stops](docs/media/stopped-watch.webp)](docs/media/stopped-watch.mp4?raw=true)
 
 *She fixes one watch and breaks every clock in the shop. We have all had that kind of day at work. The preview is silent and the ticking is half the story, so [download the clip with sound](docs/media/stopped-watch.mp4?raw=true) (3 MB).*
@@ -28,43 +72,6 @@ AI video is fun until you ask where the credits went. With this skill, your agen
 
 **One honest warning:** the agent sends the jobs, so the cap only protects you while the agent follows the skill. Look at your Higgsfield balance yourself too. Trust, but count.
 
-## Install
-
-You need Python 3.10 or newer, and [Higgsfield connected](https://higgsfield.ai/mcp) to your agent when you want to generate.
-
-Open your project in Codex or Claude Code and paste this:
-
-```text
-Install YS Film AI from:
-https://github.com/YoussTech-Gn/Ys-Film-Ai
-
-Copy the complete ys-film-ai folder into the skills directory
-for the agent I am using in this project.
-Verify that ys-film-ai/SKILL.md is installed and says version 2.1.0.
-Tell me how to invoke it in a new session.
-```
-
-Prefer to do it by hand? [Download the project](https://github.com/YoussTech-Gn/Ys-Film-Ai/archive/refs/heads/main.zip) and copy the inner `ys-film-ai` folder, the one with `SKILL.md` in it, to:
-
-| Your agent | Put it here, inside your project |
-| - | - |
-| Claude Code | `.claude/skills/ys-film-ai` |
-| Codex | `.agents/skills/ys-film-ai` |
-
-**Coming from an older version?** Read [MIGRATION.md](MIGRATION.md) first. Version 2 does a different job from the versions before it.
-
-## Your first five minutes
-
-Start a new session. Type `/ys-film-ai` in Claude Code or `$ys-film-ai` in Codex, then talk to it normally:
-
-> Start a project from this shot plan. Quote every job and show me the total before I set a credit cap.
-
-That costs nothing. You get a number, and you decide. Later you can ask things like:
-
-> Shot S04 came back with the cup passing through the table. Repair it with one change.
-
-> How many credits are left, and which drafts expire this week?
-
 ## No shot plan yet?
 
 Then start with its sister, [YS Director](https://github.com/YoussTech-Gn/Ys-Director). Director does the thinking, Film AI does the spending. Like most siblings, they get more done when they are on speaking terms.
@@ -86,7 +93,11 @@ Film AI also works alone. It will just tell you that nobody has approved the cre
 - In 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion.
 - It has not been tried in Codex yet.
 
-The details are in [VALIDATION.md](VALIDATION.md). If something breaks for you, [open an issue](https://github.com/YoussTech-Gn/Ys-Film-Ai/issues) and tell me what happened.
+The details are in [VALIDATION.md](VALIDATION.md).
+
+## Want to help?
+
+Found a bug, a confusing sentence, or a model limit that changed overnight? [CONTRIBUTING.md](CONTRIBUTING.md) tells you what to do in two minutes. You do not need to spend a single credit.
 
 ## License
 

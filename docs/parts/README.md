@@ -2,9 +2,11 @@
 
 Ys-Director v5.0.0 and Ys-Film-Ai v2.0.0, split into 11 parts that separate threads can carry out. This file and `SHARED-INTERFACES.md` are identical in both repos. Each part file lives only in the repo it changes.
 
-**Base branch in both repos:** `youssagent/project-thread-lbqdyh`
+**Status: finished.** All 11 parts were merged and released on 2026-12-22, except the paid pilot in P8, which the owner declined. This page stays as a record. Do not start a part again.
 
-## How to start
+The text below still names the old base branch, `youssagent/project-thread-lbqdyh`. It is not needed any more: everything is on `main`.
+
+## How a part was started
 
 Inside the project: `Start part P1`, or `نفّذ الجزء P1`. To start a whole round: `Start round 1`, or `ابدأ الجولة 1`.
 Anywhere else, name the repo and the branch: `Do part P1 from docs/parts on branch youssagent/project-thread-lbqdyh of YoussTech-Gn/Ys-Director`.
@@ -14,20 +16,20 @@ Anywhere else, name the repo and the branch: `Do part P1 from docs/parts on bran
 | Part | Repo | What it does | Needs merged first |
 | - | - | - | - |
 | **Round 1** | | | |
-| [P1](https://github.com/YoussTech-Gn/Ys-Director/blob/youssagent/project-thread-lbqdyh/docs/parts/P01-director-qc.md) | Ys-Director | Fix the QC false failure, add `--report`, port the review gates and severity rules | none |
-| [P2](https://github.com/YoussTech-Gn/Ys-Director/blob/youssagent/project-thread-lbqdyh/docs/parts/P02-director-contract.md) | Ys-Director | Production contract: schema, example, validator, job and take logs | none |
-| [P3](https://github.com/YoussTech-Gn/Ys-Director/blob/youssagent/project-thread-lbqdyh/docs/parts/P03-director-craft.md) | Ys-Director | Story and take-audit guides, cinematography additions, scenarios | none |
-| [P4](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/youssagent/project-thread-lbqdyh/docs/parts/P04-film-ledger-preflight.md) | Ys-Film-Ai | Credit ledger, preflight, model snapshot | none |
+| [P1](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/parts/P01-director-qc.md) | Ys-Director | Fix the QC false failure, add `--report`, port the review gates and severity rules | none |
+| [P2](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/parts/P02-director-contract.md) | Ys-Director | Production contract: schema, example, validator, job and take logs | none |
+| [P3](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/parts/P03-director-craft.md) | Ys-Director | Story and take-audit guides, cinematography additions, scenarios | none |
+| [P4](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/parts/P04-film-ledger-preflight.md) | Ys-Film-Ai | Credit ledger, preflight, model snapshot | none |
 | **Round 2** | | | |
-| [P5](https://github.com/YoussTech-Gn/Ys-Director/blob/youssagent/project-thread-lbqdyh/docs/parts/P05-director-release.md) | Ys-Director | Route the new files in `SKILL.md`, release v5.0.0 | P1, P2, P3 |
-| [P6](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/youssagent/project-thread-lbqdyh/docs/parts/P06-film-project-kit.md) | Ys-Film-Ai | Project starter, pinned schema, drift test | P2 |
-| [P7](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/youssagent/project-thread-lbqdyh/docs/parts/P07-film-references.md) | Ys-Film-Ai | The six reference guides | P3, P4 |
-| [P8](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/youssagent/project-thread-lbqdyh/docs/parts/P08-film-pilot.md) | Ys-Film-Ai | Paid pilot of one short scene. Spends credits | P2, P4 |
+| [P5](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/parts/P05-director-release.md) | Ys-Director | Route the new files in `SKILL.md`, release v5.0.0 | P1, P2, P3 |
+| [P6](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/parts/P06-film-project-kit.md) | Ys-Film-Ai | Project starter, pinned schema, drift test | P2 |
+| [P7](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/parts/P07-film-references.md) | Ys-Film-Ai | The six reference guides | P3, P4 |
+| [P8](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/parts/P08-film-pilot.md) | Ys-Film-Ai | Paid pilot of one short scene. Spends credits | P2, P4 |
 | **Round 3** | | | |
-| [P9](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/youssagent/project-thread-lbqdyh/docs/parts/P09-film-release.md) | Ys-Film-Ai | Remove both old copies, write `SKILL.md`, release v2.0.0 | P1, P4, P6, P7. P8 if approved |
+| [P9](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/parts/P09-film-release.md) | Ys-Film-Ai | Remove both old copies, write `SKILL.md`, release v2.0.0 | P1, P4, P6, P7. P8 if approved |
 | **Round 4** | | | |
-| [P10](https://github.com/YoussTech-Gn/Ys-Director/blob/youssagent/project-thread-lbqdyh/docs/parts/P10-director-vendor-handover.md) | Ys-Director | Move neutral rules out of `higgsfield.md`, delete it | P5, P9 |
-| [P11](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/youssagent/project-thread-lbqdyh/docs/parts/P11-film-proof.md) | Ys-Film-Ai | Repeat the pilot with the finished skill. Spends credits | P8, P9 |
+| [P10](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/parts/P10-director-vendor-handover.md) | Ys-Director | Move neutral rules out of `higgsfield.md`, delete it | P5, P9 |
+| [P11](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/parts/P11-film-proof.md) | Ys-Film-Ai | Repeat the pilot with the finished skill. Spends credits | P8, P9 |
 
 Parts in the same round never edit the same file. A round starts when the pull requests it needs are merged into the base branch.
 

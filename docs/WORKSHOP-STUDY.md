@@ -1,6 +1,6 @@
 # Workshop study: changes for Ys-Film-Ai
 
-Studied 2026-12-22 from the full transcript (0:34:41 to 5:51:58). The main study and the time-stamped table are in the `Ys-Director` repo, same branch name: `docs/WORKSHOP-STUDY.md` and `docs/WORKSHOP-REFERENCE-TABLE.md`. Plan discussed: [UPGRADE-PLAN.md](UPGRADE-PLAN.md).
+Studied 2026-12-22 from the full transcript (0:34:41 to 5:51:58). The main study and the time-stamped table are in the Ys-Director repo: [study](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/WORKSHOP-STUDY.md) and [table](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/WORKSHOP-REFERENCE-TABLE.md). Plan discussed: [UPGRADE-PLAN.md](UPGRADE-PLAN.md).
 
 ## 1. The ledger must count jobs, not shots
 
@@ -52,7 +52,7 @@ The order he uses when asking the LLM for a video prompt (1:10:48): model, numbe
 - The masked location fix is at **0:42:46**. `AUDIT.md` said 1:43.
 - The remark that Seedance 2.5 lessons should not become fixed rules is at **2:30:01**. `AUDIT.md` said 2:29:03.
 
-Both are fixed on this branch.
+Both were fixed at the time.
 
 ## Limits
 
