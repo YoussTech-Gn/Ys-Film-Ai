@@ -39,7 +39,7 @@ cd ys-film-ai
 python -m unittest discover -s tests
 ```
 
-On Windows, use `py -3` in place of `python`. You only need Python 3.10 or newer. The tests never call Higgsfield, so they cost nothing. Today there are 57 tests and they all pass.
+On Windows, use `py -3` in place of `python`. You only need Python 3.10 or newer. The tests never call Higgsfield, so they cost nothing. GitHub runs them again on Linux, Windows and macOS when you open the pull request.
 
 4. Open the pull request. Say what changed, why, and what you checked. "I did not test this on Windows" is a perfectly good sentence.
 

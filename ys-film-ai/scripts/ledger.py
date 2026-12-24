@@ -44,7 +44,8 @@ order of work:
              Works without a credit_cap, so the owner can see the quotes first
   reserve    holds the credits, all listed jobs or none. Needs a credit_cap
   submit     run it BEFORE sending. Then send, and run it again with
-             --provider-job-id to record the id the provider returned
+             --provider-job-id to record the id the provider returned.
+             With guard.py running, the id is recorded for you
   release    frees jobs that were never sent, all listed jobs or none
   complete   with the credits really billed
   fail       after the provider confirms the failure. --billed 0 if refunded
@@ -156,15 +157,13 @@ def read_log(path):
     return fields + [name for name in HEADER if name not in fields], rows
 
 
-def write_log(path, fields, rows):
-    """Write beside the log, then swap, so a crash leaves the old or the new file."""
+def swap_in(path, write):
+    """Write beside the file, then swap, so a crash leaves the old or the new file."""
     handle, name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
     temporary = Path(name)
     try:
         with os.fdopen(handle, "w", encoding="utf-8", newline="") as file:
-            writer = csv.DictWriter(file, fields, restval="", lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(rows)
+            write(file)
             file.flush()
             os.fsync(file.fileno())
         if path.exists():
@@ -174,6 +173,34 @@ def write_log(path, fields, rows):
         retry_if_open(lambda: os.replace(temporary, path))
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def write_log(path, fields, rows):
+    def write(file):
+        writer = csv.DictWriter(file, fields, restval="", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+    swap_in(path, write)
+
+
+def guard_file(log_path):
+    return log_path.with_name(log_path.name + ".guard.json")
+
+
+def read_guard(log_path):
+    """What guard.py saw, or None if it never ran for this log."""
+    path = guard_file(log_path)
+    if not path.exists():
+        return None
+    state = read_json(path)
+    if not isinstance(state, dict) or not isinstance(state.get("quotes"), dict):
+        raise Refused(f"{path} is damaged. Take new estimates after removing it by hand.")
+    return state
+
+
+def write_guard(log_path, state):
+    swap_in(guard_file(log_path), lambda file: json.dump(state, file, indent=1, default=float))
 
 
 def totals(rows):
@@ -227,6 +254,37 @@ def reference_files(request, contract, contract_path):
     return files, missing
 
 
+def priced_by(args, contract, request, rows):
+    """The price of one take, and whether guard.py read it or the agent typed it."""
+    typed = args.cost_each
+    if not args.quote_ref:
+        if typed is None:
+            raise Refused("Give --cost-each with the live quote for one take")
+        return typed, "typed"
+    if any(settings_of(row).get("quote_ref") == args.quote_ref and row["status"] != "released" for row in rows):
+        raise Refused(f"{args.quote_ref} is already in the log. Take a new estimate for a new job.")
+    state = read_guard(contract_file(args.contract, contract["job_log"]))
+    seen = state["quotes"].get(args.quote_ref) if state else None
+    if seen is None:
+        if typed is None:
+            raise Refused("The guard did not see this estimate. Give --cost-each as well")
+        return typed, "typed"
+    priced = seen["params"]
+    if any(priced.get(name, 1) != 1 for name in ("count", "batch_size")):
+        raise Refused("That estimate covers several results. Take one with count 1.")
+    for ours, theirs in (
+        ("model", "model"), ("seconds", "duration"), ("resolution", "resolution"), ("aspect_ratio", "aspect_ratio"),
+    ):
+        if ours in request and theirs in priced and priced[theirs] != "auto":
+            a, b = request[ours], priced[theirs]
+            if (a.lower() != b.lower()) if isinstance(a, str) and isinstance(b, str) else a != b:
+                raise Refused(f"The request says {ours} {a} but the estimate was for {b}.")
+    credits = amount(seen["credits"], "Estimate")
+    if typed is not None and typed != credits:
+        raise Refused(f"--cost-each is {plain(typed)} but the estimate said {plain(credits)}.")
+    return credits, "guard"
+
+
 def quote(args, contract, rows):
     request = read_json(args.request)
     report = preflight(request, contract, args.contract, read_json(args.models))
@@ -244,6 +302,10 @@ def quote(args, contract, rows):
         name: request[name]
         for name in ("purpose", "resolution", "aspect_ratio", "finalises") if name in request
     }
+    cost_each, source = priced_by(args, contract, request, rows)
+    settings["price_source"] = source
+    if args.quote_ref:
+        settings["quote_ref"] = args.quote_ref
     settings["shots"] = [shot["shot_id"] for shot in request.get("shots", [])]
     if report.names("UNVERIFIED"):
         settings["accepted_unverified"] = report.names("UNVERIFIED")
@@ -261,13 +323,13 @@ def quote(args, contract, rows):
         row.update(
             job_id="job-" + uuid.uuid4().hex[:12], status="quoted", model_version=request["model"],
             settings=json.dumps(settings, sort_keys=True), prompt_path=request.get("prompt_path", ""),
-            input_refs=";".join(references), cost=plain(args.cost_each), currency=CURRENCY,
+            input_refs=";".join(references), cost=plain(cost_each), currency=CURRENCY,
             seconds=plain(request["seconds"]) if request.get("seconds") is not None else "",
             setup_seconds=plain(request.get("setup_seconds") or 0),
         )
         rows.append(row)
         created.append(row["job_id"])
-    return 0, {**result, "job_ids": created, "total_quote": plain(args.cost_each * len(created))}
+    return 0, {**result, "job_ids": created, "total_quote": plain(cost_each * len(created)), "price_source": source}
 
 
 def reserve(args, contract, rows):
@@ -449,7 +511,10 @@ def build_parser():
 
     command = commands.add_parser("quote", help="record a live estimate for a planned request")
     command.add_argument("request", type=Path, help="planned request JSON, see preflight.py --help")
-    command.add_argument("--cost-each", type=cost_argument, required=True, help="live quote for one take, in credits")
+    command.add_argument(
+        "--cost-each", type=cost_argument, help="live quote for one take, in credits. Optional when the guard saw it",
+    )
+    command.add_argument("--quote-ref", default="", help="quote_ref of the live estimate. guard.py needs it")
     command.add_argument("--models", type=Path, default=DEFAULT_MODELS)
     command.add_argument(
         "--accept-unverified", action="append", default=[], metavar="CHECK",

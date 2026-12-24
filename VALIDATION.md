@@ -1,4 +1,17 @@
-# Validation for 2.1.1
+# Validation for 2.2.0
+
+Version 2.2.0 adds the guard, `scripts/guard.py`, and links each quote to the live estimate it came from. No credits were spent on it. **No paid job has been sent through the guard yet**, so the real answer of a generation call has not been seen.
+
+| Check | Result |
+| - | - |
+| Unit tests | 82 pass: the 57 from 2.1.1, unchanged, and 25 for the guard. GitHub runs them on Linux, Windows and macOS with Python 3.10 and 3.15 |
+| Live estimates | Read on 2026-12-24. The answer holds the exact price and the `quote_ref` together, which is what the guard reads |
+| Real Claude Code sessions | PENDING_E2E |
+| Codex | Not tried. The rules come from its [documentation](https://learn.chatgpt.com/docs/hooks), read on 2026-12-24 |
+
+The account's transaction list shows a name, an amount and a time, but no job id. Matching it to the log is still done by hand.
+
+## Checked for 2.1.1
 
 Version 2.1.1 changes guides only: which shots to build instead of generating, and how to place a title over a take. The scripts and tests are the same as in 2.1.0. All 57 tests were run again on 2026-12-22 on Linux with Python 3.13.18 and pass. No credits were spent. Everything below was checked on 2.1.0 or earlier.
 
@@ -55,7 +68,7 @@ One scene on one model is weak evidence. The pilot was never paid for, so this d
 
 ## Package
 
-- `SKILL.md` has 86 lines and its description has 582 characters. The [Agent Skills specification](https://agentskills.io/specification.md) allows 1,024.
+- `SKILL.md` has 96 lines and its description has 582 characters. The [Agent Skills specification](https://agentskills.io/specification.md) allows 1,024.
 - All relative links and anchors in the package, `README.md` and `MIGRATION.md` resolve.
 - A search found no stored price and no personal drive path in the package.
 - The contract schema is identical to the one on YS Director's 5.0.0 release branch.
