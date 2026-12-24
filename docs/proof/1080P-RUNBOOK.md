@@ -1,6 +1,6 @@
 # 1080p run: the plan
 
-**Status: not run. No credits spent and no cap approved.** Written on 2026-12-24, before any spending, so the result cannot move the goal. The result will go into its own file, whatever it is.
+**Status: run on 2026-12-24 for 88 credits. [The result](1080P-RESULT.md).** The rest of this page was written before any spending, so that the result could not move the goal. It is unchanged.
 
 The same scene as [the first paid run](RESULT.md), now as a 1080p final. It answers three questions:
 

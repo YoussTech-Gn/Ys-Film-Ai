@@ -61,6 +61,10 @@ Sometimes more has to change, for example a shorter job for one shot out of thre
 | A defect that was not in the previous version came from what was added since. Remove that first | Observed | Skill: Seedance Shot Prompt |
 | Clear the face, structure and movement before asking for better light or style | Observed | W 1:21:07 |
 
+A new take of a group makes every shot again, the good ones too. In the [1080p run](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/proof/1080P-RESULT.md) the repair of S02 left S02 as it was and broke S03 (Observed, one scene). So keep the usable shots of the old take, and take only the repaired shot from the new one.
+
+If an effect must wait for its cause inside one shot, and the first take ignores that, do not only reword it. The same scene showed the effect too early in three takes with three prompts (Observed, one scene). Split the shot, or hide the effect until its moment.
+
 An unchanged rerun is a fair test only when nothing in the prompt or references explains the defect. It counts as a repeat.
 
 ## After two repeats, switch method

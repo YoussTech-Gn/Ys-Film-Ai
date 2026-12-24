@@ -1,13 +1,15 @@
 # Validation for 2.4.0
 
-Version 2.4.0 changes when the skill starts by itself, adds a test for that, and can be installed as a Claude Code plugin. The scripts are the same as in 2.3.0.
+Version 2.4.0 changes when the skill starts by itself, adds a test for that, and can be installed as a Claude Code plugin. It also corrects the guard after its first real paid job.
 
 | Check | Result |
 | - | - |
 | Which skill starts, Claude Code | PENDING_ROUTING |
 | Which skill starts, Codex | PENDING_CODEX |
 | Plugin | On Linux, 2026-12-24, Claude Code 2.1.358: `claude plugin validate --strict` passes, and it installs from a local copy of this repository |
-| 1080p run | PENDING_1080P |
+| 1080p run | Two paid takes on Windows, 2026-12-24, 88 credits. Guard, log and account agree. The picture failed and so did the repair: [the result](docs/proof/1080P-RESULT.md) |
+| Unit tests | 113 pass: the 109 from 2.3.0 and 4 for the corrections of the guard |
+| Guard with scripted calls | On Linux, 2026-12-24, Claude Code 2.1.358: all six checks pass. The fake server now answers in words, like the real one |
 
 The guard is not part of the plugin. It watches one contract that the owner names, so `guard.py install` stays the only way to turn it on.
 
@@ -22,7 +24,7 @@ Version 2.3.0 adds `ledger.py reconcile` and the `repairs` check in preflight. N
 | Guard with scripted calls | On Linux, 2026-12-24, Claude Code 2.1.358, `python evals/guard/run.py --scripted`: all six checks pass again with the changed `guard.py` |
 | Free 1080p estimate | Taken on 2026-12-24 with the three real references attached. The answer has the same form as without them |
 
-That a charge appears within 15 minutes of sending is an assumption. If a model is charged when it ends, a slow job will be reported as a problem by mistake.
+That a charge appears within 15 minutes of sending is an assumption. In the 1080p run both charges came about 18 seconds after sending. If a model is charged when it ends, a slow job will be reported as a problem by mistake.
 
 ## Checked for 2.2.0
 

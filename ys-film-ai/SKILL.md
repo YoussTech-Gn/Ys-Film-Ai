@@ -10,7 +10,7 @@ metadata:
 
 Take shots someone has already approved and return takes that can be used, at a known cost. The value is control: which asset version was used, what each job cost, when a draft expires, and why a retry changed one thing.
 
-**Status: tried on one paid scene, which is weak evidence.** Three shots on `happy_wan` at 480p came back usable, one with a timing defect the owner accepted, and the log matched the account. No 1080p final, second video model, expiring draft or real timeout has been tried, and the guard has not yet watched a paid job. Vendor limits were read on the dates given. Say so when it affects a decision.
+**Status: tried on one paid scene, at 480p and at 1080p, which is weak evidence.** The guard let two 1080p jobs through once each and the log matched the account. One shot kept the same timing defect in all three takes, and the one paid repair failed. No second video model, expiring draft or real timeout has been tried. Vendor limits were read on the dates given. Say so when it affects a decision.
 
 ## Borders
 
