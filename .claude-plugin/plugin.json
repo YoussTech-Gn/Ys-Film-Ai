@@ -1,0 +1,12 @@
+{
+  "name": "ys-film-ai",
+  "displayName": "YS Film AI",
+  "version": "2.4.0",
+  "description": "Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once.",
+  "author": {"name": "YoussTech", "url": "https://github.com/YoussTech-Gn"},
+  "homepage": "https://github.com/YoussTech-Gn/Ys-Film-Ai",
+  "repository": "https://github.com/YoussTech-Gn/Ys-Film-Ai",
+  "license": "MIT",
+  "keywords": ["video", "higgsfield", "seedance", "credits", "film"],
+  "skills": ["./ys-film-ai"]
+}

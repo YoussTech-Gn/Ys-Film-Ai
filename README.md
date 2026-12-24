@@ -12,11 +12,17 @@ https://github.com/YoussTech-Gn/Ys-Film-Ai
 
 Copy the complete ys-film-ai folder into the skills directory
 for the agent I am using in this project.
-Verify that ys-film-ai/SKILL.md is installed and says version 2.3.0.
+Verify that ys-film-ai/SKILL.md is installed and says version 2.4.0.
 Tell me how to invoke it in a new session.
 ```
 
 You need Python 3.10 or newer, and [Higgsfield connected](https://higgsfield.ai/mcp) to your agent when you want to generate.
+
+In Claude Code you can also install it as a plugin, with one line. The command is then `/ys-film-ai:ys-film-ai`:
+
+```text
+/plugin install ys-film-ai --marketplace YoussTech-Gn/Ys-Film-Ai
+```
 
 <details>
 <summary>Prefer to do it by hand?</summary>
@@ -101,12 +107,11 @@ Film AI also works alone. It will just tell you that nobody has approved the cre
 
 ## What is tested, and what is not
 
-- **One paid scene is all the proof there is.** It was one model at 480p. That is a start, not a guarantee.
-- No 1080p final has been made. [The plan for one](docs/proof/1080P-RUNBOOK.md) is written, with its pass and fail rules.
-- Everything added since version 2.1.0, the guard and the repair check included, has not been tried on a paid scene.
+- **One paid scene is all the proof there is.** It was made with one model, at 480p and again at 1080p. That is a start, not a guarantee.
+- **At 1080p the money was right and the picture was not.** The guard, the log and the account agreed on all 88 credits. One shot has a timing defect, and the one paid repair did not fix it. [The result, failures included](docs/proof/1080P-RESULT.md).
 - The scripts pass their tests on Linux, Windows and macOS.
-- In 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion.
-- It has not been tried in Codex yet.
+- In Claude Code the right skill woke up by itself in all 15 test requests, each tried three times. That is a small test with one model.
+- **In Codex it is not reliable yet.** The test broke off after 6 of 15 requests, and in 3 of those Codex opened Film AI together with Director. Call the skill by name there.
 
 The details are in [VALIDATION.md](VALIDATION.md).
 

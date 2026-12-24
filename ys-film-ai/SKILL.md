@@ -1,16 +1,16 @@
 ---
 name: ys-film-ai
-description: Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once. Use to start a generation project, group shots into jobs, prepare character, location or voice references, build a previs, write Seedance, HappyWan, Muse Video or Seedream prompts for planned shots, check and quote a request, track credits, drafts and timeouts, repair a failed take, or hand takes back for editing and QC. Not for story, creative direction, shot design, choosing the final take, technical QC or delivery review. Those belong to YS Director.
+description: Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once. Use inside a generation project: to start one, group planned shots into jobs, prepare character, location or voice references, build a previs, write the Seedance, HappyWan, Muse Video or Seedream prompt of a job that will be quoted and sent, check and quote a request, track credits, drafts and timeouts, repair a paid take, or hand takes back for editing and QC. Not for a prompt on its own, such as one for an approved picture, nor for story, creative direction, shot design, titles and motion graphics, choosing the final take, technical QC or delivery review. Those belong to YS Director.
 metadata:
   author: YoussTech
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # YS Film AI
 
 Take shots someone has already approved and return takes that can be used, at a known cost. The value is control: which asset version was used, what each job cost, when a draft expires, and why a retry changed one thing.
 
-**Status: tried on one paid scene, which is weak evidence.** Three shots on `happy_wan` at 480p came back usable, one with a timing defect the owner accepted, and the log matched the account. No 1080p final, second video model, expiring draft or real timeout has been tried, and the guard has not yet watched a paid job. Vendor limits were read on the dates given. Say so when it affects a decision.
+**Status: tried on one paid scene, at 480p and at 1080p, which is weak evidence.** The guard let two 1080p jobs through once each and the log matched the account. One shot kept the same timing defect in all three takes, and the one paid repair failed. No second video model, expiring draft or real timeout has been tried. Vendor limits were read on the dates given. Say so when it affects a decision.
 
 ## Borders
 

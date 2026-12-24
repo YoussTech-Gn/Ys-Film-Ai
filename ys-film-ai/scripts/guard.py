@@ -29,6 +29,8 @@ PRICED_FIELDS = ("model", "duration", "resolution", "aspect_ratio", "count", "ba
 LOCK_WAIT = 10
 HOOK_TIMEOUT = 30
 LIVE_WITHIN = timedelta(hours=1)
+SUBMITTED = re.compile(r"\s*Submitted (\d+) jobs?\b")
+JOB_LINE = re.compile(r"^\s*- ([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\b", re.MULTILINE)
 SETTINGS_FILE = {"claude": ".claude/settings.local.json", "codex": ".codex/hooks.json"}
 NEVER_SENT = "If it was never sent: ledger.py CONTRACT unknown JOB, then resolve JOB --outcome failed --billed 0."
 
@@ -48,11 +50,32 @@ def walk(value):
             yield from walk(item)
 
 
+def texts(value):
+    """Every piece of plain text inside a tool answer."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (dict, list)):
+        for item in value.values() if isinstance(value, dict) else value:
+            yield from texts(item)
+
+
+def jobs_in_text(answer):
+    """Higgsfield answers a generation in words: "Submitted 1 job." and then one line "- ID" per job."""
+    for text in texts(answer):
+        count = SUBMITTED.match(text)
+        found = JOB_LINE.findall(text) if count else []
+        # The prompt stands in the same text. With any other number of ids, nobody knows which are jobs.
+        if found and len(found) == int(count[1]):
+            return [(None, job) for job in found]
+    return []
+
+
 def returned_jobs(answer):
     """(index or None, id) for each job the provider names."""
     for item in walk(answer):
-        if isinstance(item.get("jobs"), list):
-            jobs = [job for job in item["jobs"] if isinstance(job, dict)]
+        listed = next((item[name] for name in ("jobs", "results") if isinstance(item.get(name), list)), None)
+        if listed is not None:
+            jobs = [job for job in listed if isinstance(job, dict)]
             found = [(job.get("index"), job.get("job_id") or job.get("id")) for job in jobs]
         elif isinstance(item.get("job_ids"), list):
             found = [(None, job) for job in item["job_ids"]]
@@ -63,7 +86,7 @@ def returned_jobs(answer):
         found = [(index, job) for index, job in found if isinstance(job, str) and job]
         if found:
             return found
-    return []
+    return jobs_in_text(answer)
 
 
 def record_estimate(event, state, now):
@@ -126,7 +149,8 @@ def refs_in(event):
         if not isinstance(ref, str) or not ref.startswith("quote:") or set(params) != {"ref"}:
             raise Refused(
                 'Send params as {"ref": "QUOTE_REF"} and nothing else, so that what is sent is what was priced. '
-                "Put every setting in the estimate."
+                "Put every setting in the estimate. If this tool is not Higgsfield's, the owner can run "
+                "guard.py install again with --server and the name of the Higgsfield server."
             )
         refs.append((index, ref))
     return refs
@@ -189,7 +213,7 @@ def claim(event, agent, contract, rows, state, now):
     return None
 
 
-def after_send(event, failed, rows, state):
+def after_send(event, failed, rows, state, now):
     call = event.get("tool_use_id")
     asked = state.get("asked_cap")
     if asked and asked["call"] == call:
@@ -199,6 +223,9 @@ def after_send(event, failed, rows, state):
     names = ", ".join(row["job_id"] for row in sent)
     if not sent:
         return "The guard found no job in the log for this call. Check the account's transactions."
+    for row in sent:
+        # The owner may take long to answer the guard's question, and the charge comes after that.
+        row["settings"] = json.dumps({**settings_of(row), "answered_at": stamp(now)}, sort_keys=True)
     if failed:
         for row in sent:
             row["status"] = "unknown"
@@ -251,6 +278,7 @@ def handle(event, contract_path, agent):
         fields, rows = read_log(path)
         state = read_guard(path) or {"quotes": {}}
         state["last_seen"] = stamp(now)
+        state["server"] = str(event["tool_name"]).rsplit("__", 1)[0].removeprefix("mcp__")
         decision, message = None, None
         if name in tools["estimate"]:
             message = record_estimate(event, state, now)
@@ -260,7 +288,7 @@ def handle(event, contract_path, agent):
             message = claim(event, agent, contract, rows, state, now)
             decision = "ask" if message else None
         else:
-            message = after_send(event, failed, rows, state)
+            message = after_send(event, failed, rows, state, now)
         # The state goes first. A crash in between leaves a job unsent in the log, never sent twice.
         write_guard(path, state)
         if name in tools["generate"]:
@@ -315,7 +343,10 @@ def hook_groups(contract_path, agent, server):
     # A bare server name would be compared as an exact string, so the pattern always ends in .*
     if server and not re.fullmatch(r"[A-Za-z0-9_-]+", server):
         raise Refused("--server takes letters, digits, - and _ only, as in the tool names.")
-    matcher = f"mcp__.*{server or '[Hh]iggsfield'}.*__.*"
+    # The owner names the server, and an app may put a random id in its place. The tool names stay the same.
+    tools = read_json(TOOLS)
+    names = "|".join(tools["estimate"] + tools["generate"] + tools["history"] + tools["paid"])
+    matcher = f"mcp__.*{server}.*__.*" if server else f"mcp__(.*[Hh]iggsfield.*__.*|.*__({names}))"
     if agent == "claude":
         base = {"type": "command", "command": words[0], "args": words[1:], "timeout": HOOK_TIMEOUT}
         handlers = {
@@ -358,7 +389,7 @@ def status(args):
     seen = state.get("last_seen")
     live = bool(seen) and datetime.now(timezone.utc) - parse_utc(seen) <= LIVE_WITHIN
     return report(
-        0 if live else 2, mode="guard" if live else "ledger", last_seen=seen,
+        0 if live else 2, mode="guard" if live else "ledger", last_seen=seen, server=state.get("server"),
         estimates_seen=len(state.get("quotes", {})), approved_cap=state.get("approved_cap"),
         note="The guard saw a call in the last hour." if live else
         "Nothing shows that the guard is running. Take one live estimate, then run status again.",
@@ -398,7 +429,7 @@ def main():
     command = add("install", install, "show the hook settings, or write them with --write")
     command.add_argument("--agent", choices=SETTINGS_FILE, required=True)
     command.add_argument("--project", type=Path, default=Path("."), help="folder you open in the agent")
-    command.add_argument("--server", help="name of the MCP server, if it does not contain Higgsfield")
+    command.add_argument("--server", help="watch every tool of this MCP server and no other server")
     command.add_argument("--write", action="store_true")
     add("status", status, "show whether the guard is running")
     add("approve-cap", approve_cap, "the owner approves the cap by hand. Needed in Codex")

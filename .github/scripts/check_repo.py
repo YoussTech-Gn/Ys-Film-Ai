@@ -13,6 +13,7 @@ VERSION = r"(\d+\.\d+\.\d+)"
 VERSIONS = {
     "ys-film-ai/SKILL.md": rf'^  version: "{VERSION}"$',
     "README.md": rf"SKILL\.md is installed and says version {VERSION}\.",
+    ".claude-plugin/plugin.json": rf'^  "version": "{VERSION}",$',
     "VALIDATION.md": rf"\A# Validation for {VERSION}$",
 }
 

@@ -1,5 +1,6 @@
 import csv
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -199,6 +200,7 @@ class GuardTests(unittest.TestCase):
             [{"type": "text", "text": json.dumps({"jobs": [{"id": "p1", "status": "queued"}]})}],
             {"content": [], "structuredContent": {"job_ids": ["p2"]}},
             {"job_id": "p3"},
+            {"content": [], "structuredContent": {"results": [{"id": "p4", "type": "video", "status": "pending"}]}},
         ]
         self.set_cap(1000)
         self.approve("1000")
@@ -207,6 +209,24 @@ class GuardTests(unittest.TestCase):
             self.send(f"quote:{number}", call=f"call-{number}")
             self.hook("PostToolUse", "generate_video", {}, shape, call=f"call-{number}")
             self.assertEqual(self.rows()[job]["provider_job_id"], f"p{number}")
+
+    def answer_in_words(self, count, *lines):
+        """The form of the first real paid answer: words, no JSON."""
+        self.approve()
+        job, = self.ready("quote:a")
+        self.send("quote:a")
+        text = f"Submitted {count} job{'s' * (count > 1)}.\n" + "\n".join(lines)
+        blocks = [{"type": "text", "text": text}, {"type": "text", "text": "Call jobs_wait to follow it."}]
+        self.hook("PostToolUse", "generate_video", {}, blocks)
+        return self.rows()[job]
+
+    def test_the_provider_id_is_read_from_words(self):
+        first = "7491cd6b-888d-47f1-8e0a-1cc1f1909f6a"
+        self.assertEqual(self.answer_in_words(1, f'- {first} "Three shots"')["provider_job_id"], first)
+
+    def test_an_id_inside_the_prompt_is_not_trusted(self):
+        ids = [f"- {number}0000000-0000-0000-0000-000000000000" for number in (1, 2)]
+        self.assertEqual(self.answer_in_words(1, f'{ids[0]} "A list:', f'{ids[1]}"')["provider_job_id"], "")
 
     def test_an_answer_without_an_id_is_reported(self):
         job, = self.ready("quote:a")
@@ -276,7 +296,8 @@ class GuardTests(unittest.TestCase):
     def test_status_tells_the_truth(self):
         self.assertEqual(self.guard("status", self.contract, code=2)["mode"], "ledger")
         self.estimate("quote:a")
-        self.assertEqual(self.guard("status", self.contract)["mode"], "guard")
+        found = self.guard("status", self.contract)
+        self.assertEqual((found["mode"], found["server"]), ("guard", "Higgsfield"))
         state = json.loads(self.state.read_text(encoding="utf-8"))
         self.state.write_text(json.dumps({**state, "last_seen": "2026-01-01T00:00:00Z"}), encoding="utf-8")
         self.assertEqual(self.guard("status", self.contract, code=2)["mode"], "ledger")
@@ -309,6 +330,20 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(settings["hooks"]["PreToolUse"][1]["hooks"][0]["onFailure"], "block")
         self.assertEqual(set(settings["hooks"]), {"PreToolUse", "PostToolUse", "PostToolUseFailure"})
 
+    def test_a_server_under_any_name_is_watched(self):
+        def watched(tool, *extra):
+            args = ("install", self.contract, "--agent", "claude", "--project", self.root, *extra)
+            matcher = self.guard(*args)["add"]["hooks"]["PreToolUse"][0]["matcher"]
+            return bool(re.fullmatch(matcher, tool))
+
+        unnamed = "mcp__f629def2-2ace-4a82-8eec-1a4b3c574bd0__"
+        for tool in ("estimate_video_cost", "generate_video", "generate_image_batch", "transactions", "upscale_video"):
+            self.assertTrue(watched(unnamed + tool), tool)
+        self.assertTrue(watched("mcp__claude_ai_Higgsfield__a_tool_added_tomorrow"))
+        self.assertFalse(watched("mcp__github__create_issue"))
+        self.assertTrue(watched(unnamed + "a_tool_added_tomorrow", "--server", "f629def2"))
+        self.assertFalse(watched("mcp__other__generate_image", "--server", "f629def2"))
+
     def test_the_installed_command_runs(self):
         for agent in ("claude", "codex"):
             groups = self.guard("install", self.contract, "--agent", agent, "--project", self.root)["add"]["hooks"]
@@ -322,7 +357,7 @@ class GuardTests(unittest.TestCase):
 
     def test_a_tool_is_in_one_list_only(self):
         tools = json.loads((ROOT / "specs" / "guard-tools.json").read_text(encoding="utf-8"))
-        names = tools["estimate"] + tools["generate"] + tools["free"]
+        names = [name for value in tools.values() if isinstance(value, list) for name in value]
         self.assertEqual(len(names), len(set(names)))
 
 

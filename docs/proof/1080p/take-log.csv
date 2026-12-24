@@ -1,0 +1,7 @@
+shot_id,take_id,model_version,input_refs,prompt_path,settings,seed_if_supported,output_path,cost,currency,verdict,defect,next_action,job_id,src_start_frame,src_end_frame,failure_class,root_cause,waiver_reason
+S01,S01-a,happy_wan,@Odile;@Watch;@Shop,prompts/01-group.md,1080p 16:9 11s audio on,,takes/group-a.mp4,,,usable,,,job-f12e72f965c6,0,85,,,
+S02,S02-a,happy_wan,@Odile;@Watch;@Shop,prompts/01-group.md,1080p 16:9 11s audio on,,takes/group-a.mp4,,,rejected,"Second hand moves during the first crown turn (about clip frame 92), not after the second",Prompt 02: separate the turning and the start of the hand in time,job-f12e72f965c6,85,157,adherence,prompt,
+S03,S03-a,happy_wan,@Odile;@Watch;@Shop,prompts/01-group.md,1080p 16:9 11s audio on,,takes/group-a.mp4,,,usable,,,job-f12e72f965c6,157,265,,,
+S01,S01-b,happy_wan,@Odile;@Watch;@Shop,prompts/02-group.md,1080p 16:9 11s audio on,,takes/group-b.mp4,,,usable,,,job-04911684d9db,0,85,,,
+S02,S02-b,happy_wan,@Odile;@Watch;@Shop,prompts/02-group.md,1080p 16:9 11s audio on,,takes/group-b.mp4,,,rejected,"Second hand jumps at about clip frame 93, during the first crown turn. Same defect as take 1",Do not retry in words. Split the shot or hide the dial until the hand may move,job-04911684d9db,85,157,adherence,model,
+S03,S03-b,happy_wan,@Odile;@Watch;@Shop,prompts/02-group.md,1080p 16:9 11s audio on,,takes/group-b.mp4,,,rejected,Pendulums never stop and the ticking goes on to the end,Use S03 of take 1,job-04911684d9db,157,265,adherence,model,

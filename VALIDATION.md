@@ -1,4 +1,19 @@
-# Validation for 2.3.0
+# Validation for 2.4.0
+
+Version 2.4.0 changes when the skill starts by itself, adds a test for that, and can be installed as a Claude Code plugin. It also corrects the guard after its first real paid job.
+
+| Check | Result |
+| - | - |
+| Which skill starts, Claude Code | On Windows, 2026-12-24, Claude Code 2.1.346 with `claude-opus-5-5`, the 15 requests of [cases.json](evals/routing/cases.json), three tries each. **2.4.0: 15 of 15 cases, 45 of 45 tries.** 2.3.0 on the same day: 14 of 15. It missed the case the new description was written for, the prompt for an approved picture, in two of three tries |
+| Which skill starts, Codex | **Incomplete, and not good so far.** codex-cli 0.173.0, model not recorded. Six cases gave a result and three failed: both prompt requests and the delivery check. Codex opened YS Film AI together with YS Director there, in 8 of 9 tries. Codex has no skill tool, so the test counts reading a `SKILL.md`, and reading both may be a comparison. The other nine cases ended in an error whose cause is unknown. Codex also loaded the owner's own MCP servers, so this test was not isolated |
+| Plugin | On Linux, 2026-12-24, Claude Code 2.1.358: `claude plugin validate --strict` passes, and it installs from a local copy of this repository |
+| 1080p run | Two paid takes on Windows, 2026-12-24, 88 credits. Guard, log and account agree. The picture failed and so did the repair: [the result](docs/proof/1080P-RESULT.md) |
+| Unit tests | 113 pass: the 109 from 2.3.0 and 4 for the corrections of the guard |
+| Guard with scripted calls | On Linux, 2026-12-24, Claude Code 2.1.358: all six checks pass. The fake server now answers in words, like the real one |
+
+The guard is not part of the plugin. It watches one contract that the owner names, so `guard.py install` stays the only way to turn it on.
+
+## Checked for 2.3.0
 
 Version 2.3.0 adds `ledger.py reconcile` and the `repairs` check in preflight. No credits were spent on it. **Neither has been used on a paid job sent with this version.** The next paid test is [planned with its pass and fail rules](docs/proof/1080P-RUNBOOK.md) and has not been run.
 
@@ -9,7 +24,7 @@ Version 2.3.0 adds `ledger.py reconcile` and the `repairs` check in preflight. N
 | Guard with scripted calls | On Linux, 2026-12-24, Claude Code 2.1.358, `python evals/guard/run.py --scripted`: all six checks pass again with the changed `guard.py` |
 | Free 1080p estimate | Taken on 2026-12-24 with the three real references attached. The answer has the same form as without them |
 
-That a charge appears within 15 minutes of sending is an assumption. If a model is charged when it ends, a slow job will be reported as a problem by mistake.
+That a charge appears within 15 minutes of sending is an assumption. In the 1080p run both charges came about 18 seconds after sending. If a model is charged when it ends, a slow job will be reported as a problem by mistake.
 
 ## Checked for 2.2.0
 

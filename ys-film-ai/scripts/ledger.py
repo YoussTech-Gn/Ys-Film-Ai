@@ -522,6 +522,12 @@ def sent_time(row):
     return parse_utc(text) if text else None
 
 
+def answered_time(row):
+    """When the provider answered the call. The guard logs it, because its question can hold a call back."""
+    text = settings_of(row).get("answered_at")
+    return parse_utc(text) if text else sent_time(row)
+
+
 def without_refunds(items):
     """Charges that still stand. A refund cancels the latest earlier charge of the same size, same name first."""
     charges, loose = [], []
@@ -566,7 +572,7 @@ def reconcile(args, contract, rows):
 
     def in_time(row, charge):
         time_sent = sent_time(row)
-        return time_sent is None or -CLOCK_SKEW <= charge["at"] - time_sent <= CHARGED_WITHIN
+        return time_sent is None or time_sent - CLOCK_SKEW <= charge["at"] <= answered_time(row) + CHARGED_WITHIN
 
     problems, open_points, matched, left = [], [], [], list(charges)
     ended = [row for row in sent if row["status"] in FINAL and amount(row["cost"], "cost")]
@@ -604,7 +610,7 @@ def reconcile(args, contract, rows):
                 f"{twins[0]} looks the same, so the charge may belong to either." if twins
                 else "Check recent generations before you close it."))
         elif (oldest and (time_sent or since) < oldest) or (
-            read_at and time_sent and time_sent > read_at - CHARGED_WITHIN
+            read_at and time_sent and answered_time(row) > read_at - CHARGED_WITHIN
         ):
             open_points.append(f"{name}: the history does not cover it. Read the transactions again, all pages.")
         elif other:

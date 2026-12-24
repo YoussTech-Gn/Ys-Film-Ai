@@ -48,10 +48,10 @@ The cap in the contract is a promise. The guard makes the agent keep it: a hook 
 python scripts/guard.py install production-contract.json --agent claude --project FOLDER_YOU_OPEN
 ```
 
-This only shows the settings. The owner looks at them, then the same command with `--write` adds them to `.claude/settings.local.json`, or to `.codex/hooks.json` with `--agent codex`. Other hooks in the file stay. For another film, run `install` again with its contract. To turn the guard off, the owner deletes its entries from that file.
+This only shows the settings. The owner looks at them, then the same command with `--write` adds them to `.claude/settings.local.json`, or to `.codex/hooks.json` with `--agent codex`. Other hooks in the file stay. It knows Higgsfield's tools by their names, because an app may show the server under a random id. To watch every tool of the server, new ones included, add `--server` with a part of its name. Do the same if another server in this folder has a tool of the same name, such as `generate_image`, because the guard would refuse it. `status` shows that name after the first estimate. For another film, run `install` again with its contract. The settings hold the full path of `guard.py`. If the skill moves, or a plugin update puts it in a new folder, Claude Code blocks the calls because the script is missing. Run `install` again then. To turn the guard off, the owner deletes its entries from that file.
 
 1. Trust the folder. Claude Code ignores the hooks of a folder that is not trusted, and Codex skips hooks nobody reviewed.
-2. Start a new session and take one live estimate, which is free.
+2. Take one live estimate, which is free. Start a new session first if the guard does not see it.
 3. Run `python scripts/guard.py status production-contract.json`. `guard` means the hook saw a call in the last hour. Anything else means **ledger mode**, whatever the settings say.
 
 | With the guard on | |
@@ -60,13 +60,13 @@ This only shows the settings. The owner looks at them, then the same command wit
 | Sending | Only `{"ref": "QUOTE_REF"}`, once per submitted job. Put every setting in the estimate |
 | New or higher cap | Claude Code asks the owner at the first paid call. In Codex the owner runs `guard.py approve-cap` in their own terminal |
 | A tool that takes no `quote_ref`, such as `upscale_video` | Claude Code asks the owner each time. Codex refuses it |
-| After sending | The provider's id is recorded. If the call failed, the job becomes `unknown` and its credits stay held |
+| After sending | The provider's id is recorded. If the guard cannot read it, it says so and you add it with `submit`. If the call failed, the job becomes `unknown` and its credits stay held |
 
 **When the owner says no, or a call never left,** the job still counts as sent. Close it with `unknown`, then `resolve JOB_ID --outcome failed --billed 0`, and take a new estimate.
 
 **What it cannot stop:** a call made outside these tools, such as a shell command or the website, and an agent that edits the settings, the log or the guard's file. Codex documents no way to block a call when a hook crashes, so there the guard is weaker. The balance in the account is the last word.
 
-Grade: Script for the rules. Hypothesis for a real paid job, because none has been sent through it.
+Grade: Script for the rules. Observed for one paid job: it asked for the cap, let the job through and kept the price, but could not read the provider's id. That was corrected in 2.4.0.
 
 ## One paid job, start to end
 
@@ -160,7 +160,7 @@ python scripts/ledger.py production-contract.json reconcile
 | 1 | A charge has no job, a job has no charge, or the amounts differ | Tell the owner before anything else is sent |
 | 2 | Something is open: a running job, a page not read, a job without a sending time | Do what the line says, then run it again |
 
-The account gives a name, an amount and a time, and no job id. So the match rests on the model, the price and the time: a charge must appear within 15 minutes of sending. Two equal jobs sent together can be swapped, which does not change the totals.
+The account gives a name, an amount and a time, and no job id. So the match rests on the model, the price and the time: a charge must appear within 15 minutes of sending. With the guard, the 15 minutes start when the provider answers, so the owner may take their time over its question. Two equal jobs sent together can be swapped, which does not change the totals.
 
 The same account may pay for other work. **Only the owner can say so.** Then add `--not-ours CREATED_AT` for that charge, with the time copied exactly. `--since` and `--until` limit the period. Logs from before 2.3.0 hold no sending time, so they need `--since` and end with exit 2 at best.
 

@@ -67,6 +67,12 @@ class ReconcileTests(unittest.TestCase):
         self.assertEqual([item["job_id"] for item in result["matched"]], ["a", "b"])
         self.assertEqual((result["account_total"], result["log_total"]), ("80", "80"))
 
+    def test_a_late_yes_of_the_owner_moves_the_window(self):
+        self.log(("a", "completed", 40, -90, {"sent_at": at(-90), "answered_at": at(-50)}))
+        self.reconcile(spend(40, -50.1))
+        self.log(("a", "completed", 40, -90, {"sent_at": at(-90)}))
+        self.reconcile(spend(40, -50.1), code=1)
+
     def test_a_charge_without_a_job_fails(self):
         self.log(("a", "completed", 40, -60))
         result = self.reconcile(spend(40, -59.9), spend(40, -50), code=1)

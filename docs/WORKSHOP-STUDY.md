@@ -1,6 +1,6 @@
 # Workshop study: changes for Ys-Film-Ai
 
-Studied 2026-12-22 from the full transcript (0:34:41 to 5:51:58). The main study and the time-stamped table are in the Ys-Director repo: [study](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/WORKSHOP-STUDY.md) and [table](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/WORKSHOP-REFERENCE-TABLE.md). Plan discussed: [UPGRADE-PLAN.md](UPGRADE-PLAN.md).
+Studied 2026-12-22 from the full transcript (0:34:41 to 5:51:58). The main study and the time-stamped table are in the Ys-Director repo: [study](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/WORKSHOP-STUDY.md) and [table](https://github.com/YoussTech-Gn/Ys-Director/blob/main/docs/WORKSHOP-REFERENCE-TABLE.md). Plan discussed: [UPGRADE-PLAN.md](archive/UPGRADE-PLAN.md).
 
 ## 1. The ledger must count jobs, not shots
 
