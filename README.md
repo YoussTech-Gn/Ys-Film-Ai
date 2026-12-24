@@ -12,7 +12,7 @@ https://github.com/YoussTech-Gn/Ys-Film-Ai
 
 Copy the complete ys-film-ai folder into the skills directory
 for the agent I am using in this project.
-Verify that ys-film-ai/SKILL.md is installed and says version 2.2.0.
+Verify that ys-film-ai/SKILL.md is installed and says version 2.3.0.
 Tell me how to invoke it in a new session.
 ```
 
@@ -68,7 +68,8 @@ AI video is fun until you ask where the credits went. With this skill, your agen
 2. **Waits for your limit.** You set a credit cap. The log refuses to set aside credits for a job that would go over it, and [the guard](#the-guard) can stop the call itself.
 3. **Prepares the pictures.** Faces, places and props come first, to help your character stay the same person in the next shot.
 4. **Writes the prompts and sends the jobs.** Neighbouring shots can share one job.
-5. **Fixes one thing at a time.** If a cup passes through a table, it repairs the cup. It does not start your film again.
+5. **Fixes one thing at a time.** If a cup passes through a table, it repairs the cup. It does not start your film again. A script compares the repair with the old job and refuses two changes at once.
+6. **Checks the bill.** It compares the charges in your Higgsfield account with its own log and names any it cannot explain.
 
 ## The guard
 
@@ -101,8 +102,8 @@ Film AI also works alone. It will just tell you that nobody has approved the cre
 ## What is tested, and what is not
 
 - **One paid scene is all the proof there is.** It was one model at 480p. That is a start, not a guarantee.
-- No 1080p final has been made.
-- Everything added since version 2.1.0, the guard included, has not been tried on a paid scene.
+- No 1080p final has been made. [The plan for one](docs/proof/1080P-RUNBOOK.md) is written, with its pass and fail rules.
+- Everything added since version 2.1.0, the guard and the repair check included, has not been tried on a paid scene.
 - The scripts pass their tests on Linux, Windows and macOS.
 - In 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion.
 - It has not been tried in Codex yet.

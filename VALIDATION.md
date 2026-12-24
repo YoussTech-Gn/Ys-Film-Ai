@@ -1,4 +1,17 @@
-# Validation for 2.2.0
+# Validation for 2.3.0
+
+Version 2.3.0 adds `ledger.py reconcile` and the `repairs` check in preflight. No credits were spent on it. **Neither has been used on a paid job sent with this version.** The next paid test is [planned with its pass and fail rules](docs/proof/1080P-RUNBOOK.md) and has not been run.
+
+| Check | Result |
+| - | - |
+| Unit tests | 109 pass: the 82 from 2.2.0, unchanged, and 27 for the two new checks |
+| `reconcile` on real charges | The log of the [first paid scene](docs/proof/RESULT.md) against the account, read on 2026-12-24: all seven charges found, 16.49 credits on both sides. It ends with exit 2, because that log holds no sending times |
+| Guard with scripted calls | On Linux, 2026-12-24, Claude Code 2.1.358, `python evals/guard/run.py --scripted`: all six checks pass again with the changed `guard.py` |
+| Free 1080p estimate | Taken on 2026-12-24 with the three real references attached. The answer has the same form as without them |
+
+That a charge appears within 15 minutes of sending is an assumption. If a model is charged when it ends, a slow job will be reported as a problem by mistake.
+
+## Checked for 2.2.0
 
 Version 2.2.0 adds the guard, `scripts/guard.py`, and links each quote to the live estimate it came from. No credits were spent on it. **No paid job has been sent through the guard yet**, so the real answer of a generation call has not been seen.
 
@@ -10,7 +23,7 @@ Version 2.2.0 adds the guard, `scripts/guard.py`, and links each quote to the li
 | Claude Code with scripted calls | On Linux, 2026-12-24, Claude Code 2.1.358, `python evals/guard/run.py --scripted`. The same checks pass, and two more: a new cap also stops the call in `bypassPermissions` mode, and after the owner's yes the call goes through and the cap is recorded. A script gave the yes. Nobody has clicked it in the app yet |
 | Codex | Not tried. The rules come from its [documentation](https://learn.chatgpt.com/docs/hooks), read on 2026-12-24 |
 
-The account's transaction list shows a name, an amount and a time, but no job id. Matching it to the log is still done by hand.
+The account's transaction list shows a name, an amount and a time, but no job id. Matching it to the log was done by hand until 2.3.0.
 
 ## Checked for 2.1.1
 

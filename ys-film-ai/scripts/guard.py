@@ -18,7 +18,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from ledger import (
-    Refused, amount, locked, plain, read_guard, read_log, set_provider_id, settings_of, stamp,
+    CLOCK_SKEW, Refused, amount, locked, plain, read_guard, read_log, set_provider_id, settings_of, stamp,
     swap_in, totals, write_guard, write_log,
 )
 from preflight import contract_file, load_contract, parse_utc, read_json
@@ -78,6 +78,34 @@ def record_estimate(event, state, now):
         "credits": plain(amount(credits, "Estimate")), "at": stamp(now),
         # A reference to other params hides what was priced, so nothing is claimed about it.
         "params": {} if "ref" in params else {name: params[name] for name in PRICED_FIELDS if name in params},
+    }
+    return None
+
+
+def record_history(event, rows, state, now):
+    """Keep the account's transactions for ledger.py reconcile, so the agent does not copy them by hand."""
+    page = next((item for item in walk(event.get("tool_response")) if isinstance(item.get("items"), list)), None)
+    if page is None or "next_cursor" not in page:
+        return "The guard could not read this account history."
+    items = [
+        {**{name: item[name] for name in ("created_at", "display_name", "action")}, "credits": plain(item["credits"])}
+        for item in page["items"]
+    ]
+    cursor = event.get("tool_input", {}).get("cursor")
+    seen = state.get("transactions")
+    if cursor:
+        if not seen or seen["next"] != cursor:
+            return "This page does not follow the last one the guard saw. Start again without a cursor."
+    else:
+        seen = {"read_at": stamp(now), "oldest": None, "items": []}
+    times = [item["created_at"] for item in items]
+    # Other work in the same account is not this project's business, so older entries are not kept.
+    sent = [settings_of(row).get("submitted_at") for row in rows if row["status"] not in ("quoted", "released")]
+    start = min((parse_utc(at) for at in sent if at), default=None) if all(sent) else None
+    kept = [item for item in items if start is None or parse_utc(item["created_at"]) >= start - CLOCK_SKEW]
+    state["transactions"] = {
+        "read_at": seen["read_at"], "next": page["next_cursor"],
+        "oldest": min(times, key=parse_utc) if times else seen["oldest"], "items": seen["items"] + kept,
     }
     return None
 
@@ -204,14 +232,14 @@ def handle(event, contract_path, agent):
     tools = read_json(TOOLS)
     if name in tools["free"]:
         return None, None
-    if name not in tools["estimate"] + tools["generate"]:
+    if name not in tools["estimate"] + tools["generate"] + tools["history"]:
         if not before:
             return None, None
         reason = f"{name} may cost credits and cannot be tied to a reserved quote."
         if agent == "claude":
             return "ask", reason + " Approve it only if you know its price."
         return "deny", reason + " Use an estimate and a generate tool instead."
-    if name in tools["estimate"] and (before or failed):
+    if name not in tools["generate"] and (before or failed):
         return None, None
 
     contract = load_contract(contract_path)
@@ -226,6 +254,8 @@ def handle(event, contract_path, agent):
         decision, message = None, None
         if name in tools["estimate"]:
             message = record_estimate(event, state, now)
+        elif name in tools["history"]:
+            message = record_history(event, rows, state, now)
         elif before:
             message = claim(event, agent, contract, rows, state, now)
             decision = "ask" if message else None

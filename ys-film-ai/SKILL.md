@@ -3,7 +3,7 @@ name: ys-film-ai
 description: Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once. Use to start a generation project, group shots into jobs, prepare character, location or voice references, build a previs, write Seedance, HappyWan, Muse Video or Seedream prompts for planned shots, check and quote a request, track credits, drafts and timeouts, repair a failed take, or hand takes back for editing and QC. Not for story, creative direction, shot design, choosing the final take, technical QC or delivery review. Those belong to YS Director.
 metadata:
   author: YoussTech
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # YS Film AI
@@ -55,8 +55,8 @@ Open one guide per step, when you reach it.
 | 6. Quote | Take a live estimate for one take, then record it with its `quote_ref` | Same section |
 | 7. Reserve | Hold the credits for every take you will send now, before sending the first. Repeats stay unreserved | Same section |
 | 8. Submit | Mark the job as submitted, **then** send the `quote_ref` and nothing else, then check that the provider's id is in the log. While it runs, [do other work](references/session-and-budget.md#while-a-job-runs) | Same section |
-| 9. Record | Enter the credits really charged. Then add one row per shot to `take-log.csv` | [Log first](references/take-repair.md#log-first-then-judge) |
-| 10. Repair | Reuse, trim or crop first. Otherwise change one thing. After two repeats, switch method | [Take repair](references/take-repair.md) |
+| 9. Record | Enter the credits really charged. At the end of a session, [compare the account with the log](references/session-and-budget.md#compare-the-account-with-the-log). Then add one row per shot to `take-log.csv` | [Log first](references/take-repair.md#log-first-then-judge) |
+| 10. Repair | Reuse, trim or crop first. Otherwise change one thing and name the old job in `repairs`. After two repeats, switch method | [Take repair](references/take-repair.md) |
 | 11. Hand back | Return the files, the logs, known defects and every UNVERIFIED point | [Post and handoff](references/post-handoff.md) |
 
 After a timeout, run `unknown` and look for the job. Do not send it again: [after a timeout](references/session-and-budget.md#after-a-timeout).
@@ -85,7 +85,7 @@ They read and write local files only and never call Higgsfield. You make the liv
 | `init_project.py` | Create the contract, plan and logs | 0 created, 1 refused |
 | `preflight.py` | Check a planned request against the model limits, the plan, consent and the delivery size | 0 pass, 1 fail, 2 unverified |
 | `guard.py` | `install` and `status` of the hook, `approve-cap` for the owner | 0 done, 1 refused, 2 not seen running |
-| `ledger.py` | `quote`, `reserve`, `release`, `submit`, `complete`, `fail`, `unknown`, `resolve`, `refund`, `due`, `summary` | 0 done, 1 refused, 2 unverified |
+| `ledger.py` | `quote`, `reserve`, `release`, `submit`, `complete`, `fail`, `unknown`, `resolve`, `refund`, `due`, `summary`, `reconcile` | 0 done, 1 refused, 2 unverified |
 
 `--help` lists the request fields and the order of the ledger steps. Change `job-log.csv` only through `ledger.py`.
 

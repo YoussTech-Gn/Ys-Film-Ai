@@ -7,9 +7,9 @@ Exit 0 done, 1 refused, 2 unverified.
 
 import argparse
 import csv
-import hashlib
 import json
 import os
+import re
 import shutil
 import socket
 import sys
@@ -23,7 +23,8 @@ from fractions import Fraction
 from pathlib import Path
 
 from preflight import (
-    DEFAULT_MODELS, contract_file, load_contract, parse_utc, preflight, read_csv, read_json,
+    DEFAULT_MODELS, contract_file, load_contract, parse_utc, preflight, prompt_hash, read_csv, read_json,
+    reference_files, settings_of,
 )
 
 
@@ -36,6 +37,8 @@ HELD = ("reserved", "submitted", "unknown")
 FINAL = ("completed", "failed")
 STATUSES = ("quoted", *HELD, *FINAL, "released")
 DUE_WITHIN = timedelta(hours=48)
+CLOCK_SKEW = timedelta(minutes=2)
+CHARGED_WITHIN = timedelta(minutes=15)  # how long after sending a charge may appear
 
 WORKFLOW = """\
 order of work:
@@ -53,6 +56,7 @@ order of work:
              generations before sending anything again
   resolve    ends "unknown" once you know what happened
   refund     a finished job was refunded later
+  reconcile  at the end of a session. Compares the account with the log
 
 A job still "reserved" was never sent. A job "submitted" may have been.
 """
@@ -209,14 +213,6 @@ def totals(rows):
     return spent, held
 
 
-def settings_of(row):
-    try:
-        settings = json.loads(row.get("settings") or "{}")
-    except ValueError:
-        return {}
-    return settings if isinstance(settings, dict) else {}
-
-
 def find(rows, job_id, *allowed):
     row = next((row for row in rows if row["job_id"] == job_id), None)
     if row is None:
@@ -234,24 +230,6 @@ def set_provider_id(rows, row, provider_job_id):
     if any(other is not row and other.get("provider_job_id") == provider_job_id for other in rows):
         raise Refused(f"Provider id {provider_job_id} already belongs to another job")
     row["provider_job_id"] = provider_job_id
-
-
-def reference_files(request, contract, contract_path):
-    """The file behind each reference, with its hash if it can be read, and references with no file."""
-    declared = {element["id"]: element.get("reference") for element in contract["elements"]}
-    files, missing = [], []
-    for reference in request.get("references", []):
-        name = reference.get("element") or reference["path"]
-        path = reference.get("path") or declared.get(name)
-        if not path:
-            missing.append(name)
-            continue
-        entry = {"ref": name, "path": path}
-        file = contract_file(contract_path, path)
-        if file.is_file():
-            entry["sha256"] = hashlib.sha256(file.read_bytes()).hexdigest()
-        files.append(entry)
-    return files, missing
 
 
 def priced_by(args, contract, request, rows):
@@ -300,10 +278,12 @@ def quote(args, contract, rows):
         }
     settings = {
         name: request[name]
-        for name in ("purpose", "resolution", "aspect_ratio", "finalises") if name in request
+        for name in ("purpose", "resolution", "aspect_ratio", "finalises", "repairs") if name in request
     }
     cost_each, source = priced_by(args, contract, request, rows)
-    settings["price_source"] = source
+    settings.update(price_source=source, quoted=plain(cost_each))
+    if report.changed:
+        settings["changed"] = report.changed
     if args.quote_ref:
         settings["quote_ref"] = args.quote_ref
     settings["shots"] = [shot["shot_id"] for shot in request.get("shots", [])]
@@ -312,6 +292,11 @@ def quote(args, contract, rows):
     files, missing = reference_files(request, contract, args.contract)
     if files:
         settings["reference_files"] = files
+    prompt = prompt_hash(request, args.contract)
+    if prompt:
+        settings["prompt_sha256"] = prompt
+    elif request.get("prompt_path"):
+        missing.append(request["prompt_path"])
     if missing:
         result["note"] = "No file is recorded for " + ", ".join(missing) + ". Give its path in the request."
     references = dict.fromkeys(
@@ -364,6 +349,9 @@ def submit(args, contract, rows):
     if row["status"] == "submitted" and not args.provider_job_id:
         raise Refused(f"{args.job_id} is already submitted. Do not send it again.")
     set_provider_id(rows, row, args.provider_job_id)
+    if row["status"] == "reserved":
+        now = stamp(datetime.now(timezone.utc))
+        row["settings"] = json.dumps({**settings_of(row), "submitted_at": now}, sort_keys=True)
     row["status"] = "submitted"
     return 0, {"job_id": args.job_id, "job_status": "submitted"}
 
@@ -494,7 +482,166 @@ def summary(args, contract, rows):
     return 0, result
 
 
-READ_ONLY = {"due": due, "summary": summary}
+def history(args, path):
+    """Account transactions as (items, when they were read, whether older ones are missing before `oldest`)."""
+    if args.transactions:
+        pages = [read_json(file) for file in args.transactions]
+        items = [item for page in pages for item in (page["items"] if isinstance(page, dict) else page)]
+        complete = any(isinstance(page, dict) and page.get("next_cursor", 0) is None for page in pages)
+        read_at, source = None, "file"
+        oldest = min((parse_utc(item["created_at"]) for item in items), default=None)
+    else:
+        seen = (read_guard(path) or {}).get("transactions")
+        if not seen:
+            raise Refused(
+                "The guard saw no account history. Call the transactions tool, or save its answers as JSON files "
+                "and give them with --transactions."
+            )
+        items, complete, source = seen["items"], seen["next"] is None, "guard"
+        read_at, oldest = parse_utc(seen["read_at"]), seen["oldest"] and parse_utc(seen["oldest"])
+    unique = {(item["created_at"], item["display_name"], str(item["credits"]), item["action"]) for item in items}
+    found = [
+        {"at": parse_utc(at), "name": name, "credits": Decimal(credits), "action": action}
+        for at, name, credits, action in unique
+    ]
+    return sorted(found, key=lambda item: item["at"]), read_at, None if complete else oldest, source
+
+
+def model_named(name, models):
+    """The model id a display name stands for: "Higgsfield Soul V2" is soul_2. The longest match wins."""
+    def words(text):
+        found = re.findall(r"[a-z]+|\d+", re.sub(r"\bv(?=\d)", "", text.lower()))
+        return f" {' '.join(found)} "
+
+    return max((model for model in models if words(model) in words(name)), key=len, default=None)
+
+
+def sent_time(row):
+    settings = settings_of(row)
+    text = settings.get("sent_at") or settings.get("submitted_at")
+    return parse_utc(text) if text else None
+
+
+def without_refunds(items):
+    """Charges that still stand. A refund cancels the latest earlier charge of the same size, same name first."""
+    charges, loose = [], []
+    for item in items:
+        if not item["credits"]:
+            continue
+        if item["action"] != "refund":
+            if item["credits"] < 0:
+                charges.append({**item, "credits": -item["credits"]})
+            continue
+        same = [charge for charge in charges if charge["credits"] == abs(item["credits"])]
+        same = [charge for charge in same if charge["name"] == item["name"]] or same
+        if same:
+            charges.remove(same[-1])
+        else:
+            loose.append(item)
+    return charges, loose
+
+
+def reconcile(args, contract, rows):
+    """Compare every charge in the account with the log. The account names no job, so model, size and time decide."""
+    path = contract_file(args.contract, contract["job_log"])
+    items, read_at, oldest, source = history(args, path)
+    sent = [row for row in rows if row["status"] in ("submitted", "unknown", *FINAL)]
+    # A log older than 2.3.0 also calls a job "failed" that was never sent.
+    times = [sent_time(row) for row in sent if sent_time(row)]
+    timeless = [row["job_id"] for row in sent if not sent_time(row) and amount(row["cost"], "cost")]
+    if args.since is None and (timeless or not times):
+        raise Refused("Give --since. " + (f"No sending time is logged for {', '.join(timeless)}." if timeless
+                                          else "No job in this log was sent, so there is no start to count from."))
+    since = args.since or min(times) - CLOCK_SKEW
+    items = [item for item in items if item["at"] >= since and (args.until is None or item["at"] <= args.until)]
+    sent = [row for row in sent if not sent_time(row) or (
+        sent_time(row) >= since and (args.until is None or sent_time(row) <= args.until))]
+    charges, loose = without_refunds(items)
+    models = {row["model_version"] for row in rows} | {model["id"] for model in read_json(args.models)["models"]}
+    for charge in charges:
+        charge["model"] = model_named(charge["name"], models)
+
+    def label(charge):
+        return f"{charge['name']}, {plain(charge['credits'])} credits at {charge['at'].isoformat()}"
+
+    def in_time(row, charge):
+        time_sent = sent_time(row)
+        return time_sent is None or -CLOCK_SKEW <= charge["at"] - time_sent <= CHARGED_WITHIN
+
+    problems, open_points, matched, left = [], [], [], list(charges)
+    ended = [row for row in sent if row["status"] in FINAL and amount(row["cost"], "cost")]
+    waiting = [row for row in sent if row["status"] in ("submitted", "unknown")]
+    order = datetime.max.replace(tzinfo=timezone.utc)
+    lost = []
+    for group in (ended, waiting):
+        for row in sorted(group, key=lambda row: sent_time(row) or order):
+            cost = amount(row["cost"], "cost")
+            fits = [c for c in left if c["credits"] == cost and in_time(row, c)]
+            named = [c for c in fits if c["model"] == row["model_version"]]
+            unnamed = [c for c in fits if c["model"] is None]
+            fits = named or unnamed
+            if fits:
+                if not named:
+                    open_points.append(f"{row['job_id']}: is {fits[0]['name']!r} the model {row['model_version']}?")
+                left.remove(fits[0])
+                matched.append({"job_id": row["job_id"], "credits": plain(cost), "charged_at": stamp(fits[0]["at"])})
+                if not sent_time(row):
+                    open_points.append(f"{row['job_id']}: matched by model and price only, no sending time is logged.")
+                if row in waiting:
+                    open_points.append(f"{row['job_id']} is {row['status']} and a charge fits it. Settle it.")
+            else:
+                lost.append(row)
+    for row in lost:
+        name, cost = row["job_id"], plain(amount(row["cost"], "cost"))
+        other = next((c for c in left if c["model"] == row["model_version"] and in_time(row, c)), None)
+        time_sent = sent_time(row)
+        if row in waiting:
+            twins = [
+                item["job_id"] for item in waiting if item is not row and item not in lost
+                and (item["model_version"], item["cost"]) == (row["model_version"], row["cost"])
+            ]
+            open_points.append(f"{name} is {row['status']} and no charge fits it. " + (
+                f"{twins[0]} looks the same, so the charge may belong to either." if twins
+                else "Check recent generations before you close it."))
+        elif (oldest and (time_sent or since) < oldest) or (
+            read_at and time_sent and time_sent > read_at - CHARGED_WITHIN
+        ):
+            open_points.append(f"{name}: the history does not cover it. Read the transactions again, all pages.")
+        elif other:
+            left.remove(other)
+            problems.append(f"{name}: the log says {cost} credits, the account shows {label(other)}.")
+        else:
+            problems.append(f"{name}: the log says {cost} credits, the account shows no such charge.")
+
+    explained = []
+    for charge in left:
+        if charge["at"] in args.not_ours:
+            explained.append(label(charge))
+            continue
+        hint = next((
+            row["job_id"] for row in rows if row["model_version"] == charge["model"]
+            and settings_of(row).get("quoted", row["cost"]) == plain(charge["credits"])
+            and row["job_id"] not in [item["job_id"] for item in matched] and in_time(row, charge)
+        ), None)
+        problems.append(f"Not in the log: {label(charge)}." + (f" It may be {hint}." if hint else ""))
+    unused = [at for at in args.not_ours if at not in [charge["at"] for charge in charges]]
+    if unused:
+        raise Refused(f"No charge at {unused[0].isoformat()}. Copy the time exactly.")
+    open_points += [f"A refund fits no charge: {label(item)}." for item in loose]
+    if oldest and oldest > since:
+        open_points.append(f"The history starts at {stamp(oldest)}, after {stamp(since)}. Read the older pages.")
+    result = {
+        "history": source, "since": stamp(since), "matched": matched,
+        "account_total": plain(sum((charge["credits"] for charge in charges), Decimal(0))),
+        "log_total": plain(sum((amount(row["cost"], "cost") for row in ended), Decimal(0))),
+        "problems": problems, "open": open_points,
+    }
+    if explained:
+        result["not_ours"] = explained
+    return 1 if problems else 2 if open_points else 0, result
+
+
+READ_ONLY = {"due": due, "summary": summary, "reconcile": reconcile}
 WRITERS = {
     "quote": quote, "reserve": reserve, "release": release, "submit": submit,
     "complete": complete, "fail": fail, "unknown": unknown, "resolve": resolve, "refund": refund,
@@ -547,6 +694,21 @@ def build_parser():
     command = commands.add_parser("due", help="list drafts with under 48 hours left")
     command.add_argument("--now", type=time_argument, help="use this time instead of the clock")
     commands.add_parser("summary", help="show spending and cost per usable second")
+    command = commands.add_parser(
+        "reconcile", help="compare the account's charges with the log",
+        description="Exit 1: a charge or a job has no partner. Exit 2: something is still open.",
+    )
+    command.add_argument(
+        "--transactions", type=Path, nargs="+", metavar="FILE",
+        help="saved answers of the transactions tool. Not needed when the guard saw them",
+    )
+    command.add_argument("--since", type=time_argument, help="ignore older charges. Default: the first job sent")
+    command.add_argument("--until", type=time_argument, help="ignore newer charges")
+    command.add_argument(
+        "--not-ours", type=time_argument, action="append", default=[], metavar="CREATED_AT",
+        help="a charge the owner says belongs to other work. Repeat as needed",
+    )
+    command.add_argument("--models", type=Path, default=DEFAULT_MODELS)
     return parser
 
 
