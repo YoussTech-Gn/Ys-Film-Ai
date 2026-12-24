@@ -339,7 +339,8 @@ def approve_cap(args):
     contract, path = job_log_of(args.contract)
     if contract.get("credit_cap") is None:
         raise Refused("The contract has no credit_cap.")
-    if not sys.stdin.isatty():
+    # Windows calls NUL a terminal, so the input alone proves nothing.
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise Refused("The owner must run this in their own terminal.")
     cap = plain(amount(contract["credit_cap"], "credit_cap"))
     print(f"Project {contract['project_id']} may spend up to {cap} credits.")

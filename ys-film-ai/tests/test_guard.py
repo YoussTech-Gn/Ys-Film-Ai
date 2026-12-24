@@ -283,6 +283,14 @@ class GuardTests(unittest.TestCase):
 
     def test_an_agent_cannot_approve_the_cap_through_a_pipe(self):
         self.assertIn("own terminal", self.guard("approve-cap", self.contract, code=1)["error"])
+        cap = json.loads(self.contract.read_text(encoding="utf-8"))["credit_cap"]
+        piped = subprocess.run(
+            [sys.executable, str(SCRIPTS / "guard.py"), "approve-cap", str(self.contract)],
+            input=f"{cap}\n", capture_output=True, text=True,
+        )
+        self.assertEqual(piped.returncode, 1, piped.stdout + piped.stderr)
+        self.assertIn("own terminal", json.loads(piped.stdout)["error"])
+        self.assertFalse(self.state.exists())
 
     def test_install_shows_first_and_keeps_other_settings(self):
         args = ("install", self.contract, "--agent", "claude", "--project", self.root)
