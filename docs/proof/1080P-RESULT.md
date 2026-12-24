@@ -1,6 +1,6 @@
 # 1080p run: the result
 
-**The money side passed. The picture side failed.** Two takes were bought on 2026-12-24 for 88 credits, the whole approved cap. The guard, the log and the account agree. The repair did not fix the defect it was bought for, and it broke a shot that had been good.
+**The money side passed. The picture side failed.** Two takes were bought on 2026-12-24 for 88 credits, the whole approved cap. The guard, [the log](1080p/job-log.csv) and the account agree. The repair did not fix the defect it was bought for, and it broke a shot that had been good.
 
 The [plan with its pass and fail rules](1080P-RUNBOOK.md) was written before any spending. This page answers it line by line.
 
@@ -33,7 +33,7 @@ Only the text of shot 2. [Prompt 01](1080p/prompts/01-group.md) said that the ha
 
 ## What this shows
 
-- **The second hand starts with the first turn in all three takes of this scene**, the [480p one](RESULT.md) included, with three different prompts. On `happy_wan`, for this shot, better words did not separate cause and effect. The next try should be another method: split the shot, or hide the dial until the hand may move.
+- **The second hand starts with the first turn in all three takes of this scene**, the [480p one](RESULT.md) included. Two of them used the same words for this shot, the third used new ones. On `happy_wan`, for this shot, better words did not separate cause and effect. The next try should be another method: split the shot, or hide the dial until the hand may move.
 - **Repairing one shot of a group buys the whole group again.** Nothing about S03 was changed, and it still came out worse. Keep the good shots of the first take and use only the repaired one from the second. For a short shot, compare the price of sending it alone.
 - **A test server does not replace a real call.** The guard had passed all its checks, and the first real paid answer was in words instead of the JSON it expected. It said so and did not guess. In the app, the server also had a random id instead of the name Higgsfield. Both are corrected in 2.4.0, and take 2 went through the corrected version.
 
@@ -48,7 +48,7 @@ Only the text of shot 2. [Prompt 01](1080p/prompts/01-group.md) said that the ha
 
 The guard asked the owner about the new cap of 88 before take 1, and the owner accepted. Take 2 stayed under that cap, so the guard did not ask again. That is how it is built: **the cap is the approval, not each take.**
 
-Usable result: S01 and S03 of take 1. S02 is `rejected` until the owner decides otherwise. In the 480p run the owner accepted the same defect.
+Usable result, as the [take log](1080p/take-log.csv) says: S01 and S03 of take 1, and S01 of take 2. S02 is `rejected` until the owner decides otherwise. In the 480p run the owner accepted the same defect.
 
 ## What it does not show
 

@@ -51,7 +51,7 @@ def claude(root, prompt, model, names):
             if item.get("type") == "tool_use" and item.get("name") == "Skill":
                 seen.append(str(item["input"].get("skill", "")).rsplit(":", 1)[-1])
     if result.returncode or listed is None:
-        raise RuntimeError(f"claude stopped with {result.returncode}: {(result.stdout + result.stderr)[-300:]}")
+        raise RuntimeError(f"claude stopped with {result.returncode}: {result.stdout + result.stderr}")
     missing = [name for name in names if name not in listed]
     if missing:
         raise RuntimeError(f"Claude Code did not list {', '.join(missing)}")
@@ -66,7 +66,7 @@ def codex(root, prompt, model, names):
         encoding="utf-8", cwd=root, timeout=300,
     )
     if result.returncode:
-        raise RuntimeError(f"codex stopped with {result.returncode}: {(result.stdout + result.stderr)[-300:]}")
+        raise RuntimeError(f"codex stopped with {result.returncode}: {result.stdout + result.stderr}")
     commands = [
         str(event["item"].get("command", "")) for event in events(result.stdout)
         if isinstance(event.get("item"), dict) and event["item"].get("type") == "command_execution"
@@ -108,6 +108,7 @@ def main():
         try:
             seen, log = start(root / "project", case["prompt"], args.model, names)
         except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+            (root / f"{case['id']}-{number}.error.txt").write_text(str(error), encoding="utf-8")
             return None, str(error)
         (root / f"{case['id']}-{number}.jsonl").write_text(log, encoding="utf-8")
         return sorted(set(seen)) or ["none"], None
@@ -121,7 +122,7 @@ def main():
         errors = [error for _, error in tries if error]
         if errors:
             broken += 1
-            print(f"ERROR {case['id']}: {errors[0]}")
+            print(f"ERROR {case['id']}: {errors[0].strip()[-300:]}")
             continue
         allowed = case["expect"]
         right = sum(len(seen) == 1 and seen[0] in allowed for seen, _ in tries)

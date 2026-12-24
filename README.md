@@ -110,8 +110,8 @@ Film AI also works alone. It will just tell you that nobody has approved the cre
 - **One paid scene is all the proof there is.** It was made with one model, at 480p and again at 1080p. That is a start, not a guarantee.
 - **At 1080p the money was right and the picture was not.** The guard, the log and the account agreed on all 88 credits. One shot has a timing defect, and the one paid repair did not fix it. [The result, failures included](docs/proof/1080P-RESULT.md).
 - The scripts pass their tests on Linux, Windows and macOS.
-- In 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion.
-- It has not been tried in Codex yet.
+- In Claude Code the right skill woke up by itself in all 15 test requests, each tried three times. That is a small test with one model.
+- **In Codex it is not reliable yet.** The test broke off after 6 of 15 requests, and in 3 of those Codex opened Film AI together with Director. Call the skill by name there.
 
 The details are in [VALIDATION.md](VALIDATION.md).
 

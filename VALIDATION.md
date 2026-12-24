@@ -4,8 +4,8 @@ Version 2.4.0 changes when the skill starts by itself, adds a test for that, and
 
 | Check | Result |
 | - | - |
-| Which skill starts, Claude Code | PENDING_ROUTING |
-| Which skill starts, Codex | PENDING_CODEX |
+| Which skill starts, Claude Code | On Windows, 2026-12-24, Claude Code 2.1.346 with `claude-opus-5-5`, the 15 requests of [cases.json](evals/routing/cases.json), three tries each. **2.4.0: 15 of 15 cases, 45 of 45 tries.** 2.3.0 on the same day: 14 of 15. It missed the case the new description was written for, the prompt for an approved picture, in two of three tries |
+| Which skill starts, Codex | **Incomplete, and not good so far.** codex-cli 0.173.0, model not recorded. Six cases gave a result and three failed: both prompt requests and the delivery check. Codex opened YS Film AI together with YS Director there, in 8 of 9 tries. Codex has no skill tool, so the test counts reading a `SKILL.md`, and reading both may be a comparison. The other nine cases ended in an error whose cause is unknown. Codex also loaded the owner's own MCP servers, so this test was not isolated |
 | Plugin | On Linux, 2026-12-24, Claude Code 2.1.358: `claude plugin validate --strict` passes, and it installs from a local copy of this repository |
 | 1080p run | Two paid takes on Windows, 2026-12-24, 88 credits. Guard, log and account agree. The picture failed and so did the repair: [the result](docs/proof/1080P-RESULT.md) |
 | Unit tests | 113 pass: the 109 from 2.3.0 and 4 for the corrections of the guard |
