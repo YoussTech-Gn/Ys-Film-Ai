@@ -41,6 +41,8 @@ python -m unittest discover -s tests
 
 On Windows, use `py -3` in place of `python`. You only need Python 3.10 or newer. The tests never call Higgsfield, so they cost nothing. GitHub runs them again on Linux, Windows and macOS when you open the pull request.
 
+If you changed the guard and have Claude Code, also run `python evals/guard/run.py --scripted` from the repo folder. It uses a fake server and a fake model, so it costs nothing.
+
 4. Open the pull request. Say what changed, why, and what you checked. "I did not test this on Windows" is a perfectly good sentence.
 
 ## House rules

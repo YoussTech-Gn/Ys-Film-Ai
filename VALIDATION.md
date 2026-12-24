@@ -6,7 +6,8 @@ Version 2.2.0 adds the guard, `scripts/guard.py`, and links each quote to the li
 | - | - |
 | Unit tests | 82 pass: the 57 from 2.1.1, unchanged, and 25 for the guard. GitHub runs them on Linux, Windows and macOS with Python 3.10 and 3.15 |
 | Live estimates | Read on 2026-12-24. The answer holds the exact price and the `quote_ref` together, which is what the guard reads |
-| Real Claude Code sessions | PENDING_E2E |
+| Claude Code with a real model | On Windows, 2026-12-24, Claude Code 2.1.346, a fake server that logs each call. Without the guard the call reached the server. With it, one reserved job passed once and its id was recorded, and these did not reach the server: raw settings, a second send, a call under a new cap, and any call when the guard script was missing |
+| Claude Code with scripted calls | On Linux, 2026-12-24, Claude Code 2.1.358, `python evals/guard/run.py --scripted`. The same checks pass, and two more: a new cap also stops the call in `bypassPermissions` mode, and after the owner's yes the call goes through and the cap is recorded. A script gave the yes. Nobody has clicked it in the app yet |
 | Codex | Not tried. The rules come from its [documentation](https://learn.chatgpt.com/docs/hooks), read on 2026-12-24 |
 
 The account's transaction list shows a name, an amount and a time, but no job id. Matching it to the log is still done by hand.

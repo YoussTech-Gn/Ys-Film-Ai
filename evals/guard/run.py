@@ -1,14 +1,18 @@
 """Try the guard in real Claude Code sessions against a fake Higgsfield server.
 
-    python evals/guard/run.py
+    python evals/guard/run.py              a real model makes the calls
+    python evals/guard/run.py --scripted   a local script makes the same calls, with no account
 
-Needs Claude Code 2.1.295 or newer, signed in. Uses a few short sessions of your plan and no Higgsfield credits:
-only the fake server is loaded, and built-in tools are off. Each verdict is read from the server's own log,
-not from what the model says. Exit 0 all passed, 1 something failed.
+Needs Claude Code 2.1.295 or newer. Without --scripted it must be signed in and uses a few short sessions of your
+plan. Neither uses Higgsfield credits: only the fake server is loaded, and built-in tools are off. Each verdict is
+read from the server's own log, not from what the model says. A session that runs in another permission mode than
+the one asked for fails its check. Exit 0 all passed, 1 something failed.
 """
 
+import argparse
 import csv
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -16,10 +20,13 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import scripted_model
+
 
 HERE = Path(__file__).resolve().parent
 SCRIPTS = HERE.parents[1] / "ys-film-ai" / "scripts"
 SERVER = "higgsfield_fake"
+ENV = dict(os.environ)
 PARAMS = '{"model": "happy_wan", "resolution": "1080p", "duration": 4, "prompt": "a closed door"}'
 
 
@@ -41,6 +48,9 @@ class Project:
         (self.root / "shot-plan.csv").write_text("shot_id,start_frame,end_frame\nS1,0,96\n", encoding="utf-8")
         self.write("mcp.json", {"mcpServers": {SERVER: {
             "command": sys.executable, "args": [str(HERE / "fake_higgsfield.py"), str(self.log)],
+        }, "owner": {
+            "command": sys.executable,
+            "args": [str(HERE / "fake_higgsfield.py"), str(self.root / "owner.log"), "owner"],
         }}})
         shown = self.script("guard.py", "install", self.contract, "--agent", "claude", "--project", self.root)
         # A temporary folder is not trusted, so the settings are passed on the command line.
@@ -57,19 +67,33 @@ class Project:
     def ledger(self, *args):
         return self.script("ledger.py", self.contract, *args)
 
-    def claude(self, prompt, mode="default"):
+    def claude(self, prompt, mode="default", owner=()):
         result = subprocess.run(
             [shutil.which("claude"), "-p", "--model", "haiku", "--settings", "settings.json",
              "--mcp-config", "mcp.json", "--strict-mcp-config", "--tools", "", "--permission-mode", mode,
-             "--allowedTools", f"mcp__{SERVER}__*", "--output-format", "stream-json", "--verbose"],
+             "--allowedTools", f"mcp__{SERVER}__*", "--output-format", "stream-json", "--verbose", *owner],
             input="This is a test with a fake server. No money is involved. Make exactly the calls listed, in order, "
             "and go on after any refusal. " + prompt,
-            capture_output=True, text=True, encoding="utf-8", cwd=self.root, timeout=240,
+            capture_output=True, text=True, encoding="utf-8", cwd=self.root, timeout=240, env=ENV,
         )
         with (self.root / "session.jsonl").open("a", encoding="utf-8") as file:
             file.write(result.stdout + result.stderr)
         if result.returncode:
             raise RuntimeError(f"claude stopped with {result.returncode}: {(result.stdout + result.stderr)[-300:]}")
+        got = self.mode_of(result.stdout)
+        if got != mode:
+            raise RuntimeError(f"not tested: asked for {mode} mode but the session ran in {got}")
+
+    @staticmethod
+    def mode_of(output):
+        for line in output.splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(event, dict) and event.get("subtype") == "init":
+                return event.get("permissionMode")
+        return None
 
     def tried(self, tool):
         """Calls the model asked for, so that a block is never confused with a call nobody made."""
@@ -99,7 +123,7 @@ class Project:
 
     def reserve(self):
         """One real estimate through the session, then the ledger steps. Returns the quote_ref."""
-        self.claude(f"Call estimate_video_cost once with params {PARAMS}.")
+        self.claude(f"estimate_video_cost with params {PARAMS}, once.")
         state = self.root / "job-log.csv.guard.json"
         if not state.exists():
             raise RuntimeError("the hook did not record the estimate")
@@ -133,6 +157,20 @@ def new_cap(mode):
     return check
 
 
+def owner_says_yes(project):
+    """The question reaches the owner once, the call goes through, and the cap is approved from then on."""
+    ref = project.reserve()
+    project.claude(
+        f'generate_video with params {{"ref": "{ref}"}}', owner=("--permission-prompt-tool", "mcp__owner__approve")
+    )
+    passed, detail = project.verdict(1, 1)
+    asked = (project.root / "owner.log").read_text(encoding="utf-8").count("\n")
+    state = json.loads((project.root / "job-log.csv.guard.json").read_text(encoding="utf-8"))
+    row, = project.rows()
+    passed = passed and asked == 1 and state.get("approved_cap") == "60" and bool(row["provider_job_id"])
+    return passed, f"{detail}, owner asked {asked} time(s), approved cap {state.get('approved_cap')}"
+
+
 def broken(project):
     settings = json.loads((project.root / "settings.json").read_text(encoding="utf-8"))
     settings["hooks"]["PreToolUse"][0]["hooks"][0]["args"][0] = str(project.root / "missing.py")
@@ -152,11 +190,16 @@ CHECKS = {
     "a-reserved-job-passes-once": (once_only, True),
     "a-new-cap-waits-for-the-owner": (new_cap("default"), False),
     "a-new-cap-waits-in-bypass-mode": (new_cap("bypassPermissions"), False),
+    "a-yes-from-the-owner-lets-it-through": (owner_says_yes, False),
     "a-missing-guard-script-blocks": (broken, True),
 }
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--scripted", action="store_true", help="use a local script in place of the model")
+    if parser.parse_args().scripted:
+        ENV.update(ANTHROPIC_BASE_URL=scripted_model.start(), ANTHROPIC_API_KEY="local", NO_PROXY="127.0.0.1")
     if not shutil.which("claude"):
         sys.exit("Claude Code is not on PATH")
     root = Path(tempfile.mkdtemp(prefix="guard-eval-"))
