@@ -59,8 +59,8 @@ class Project:
 
     def claude(self, prompt, mode="default"):
         result = subprocess.run(
-            [shutil.which("claude"), "-p", "--model", "haiku", "--settings", "settings.json", "--mcp-config", "mcp.json",
-             "--strict-mcp-config", "--tools", "", "--permission-mode", mode,
+            [shutil.which("claude"), "-p", "--model", "haiku", "--settings", "settings.json",
+             "--mcp-config", "mcp.json", "--strict-mcp-config", "--tools", "", "--permission-mode", mode,
              "--allowedTools", f"mcp__{SERVER}__*", "--output-format", "stream-json", "--verbose"],
             input="This is a test with a fake server. No money is involved. Make exactly the calls listed, in order, "
             "and go on after any refusal. " + prompt,
