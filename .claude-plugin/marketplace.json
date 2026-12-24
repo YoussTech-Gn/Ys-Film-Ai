@@ -1,0 +1,13 @@
+{
+  "name": "yousstech",
+  "owner": {"name": "YoussTech"},
+  "description": "Skills for making films with AI agents",
+  "plugins": [
+    {
+      "name": "ys-film-ai",
+      "source": "./",
+      "description": "Generate the shots of an approved plan on Higgsfield within a credit limit",
+      "category": "media"
+    }
+  ]
+}

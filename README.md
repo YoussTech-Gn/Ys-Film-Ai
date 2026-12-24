@@ -12,11 +12,17 @@ https://github.com/YoussTech-Gn/Ys-Film-Ai
 
 Copy the complete ys-film-ai folder into the skills directory
 for the agent I am using in this project.
-Verify that ys-film-ai/SKILL.md is installed and says version 2.3.0.
+Verify that ys-film-ai/SKILL.md is installed and says version 2.4.0.
 Tell me how to invoke it in a new session.
 ```
 
 You need Python 3.10 or newer, and [Higgsfield connected](https://higgsfield.ai/mcp) to your agent when you want to generate.
+
+In Claude Code you can also install it as a plugin, with one line. The command is then `/ys-film-ai:ys-film-ai`:
+
+```text
+/plugin install ys-film-ai --marketplace YoussTech-Gn/Ys-Film-Ai
+```
 
 <details>
 <summary>Prefer to do it by hand?</summary>

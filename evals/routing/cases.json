@@ -1,0 +1,20 @@
+{
+  "note": "Requests a person would type. expect is the skill that should start, or none. The 8 requests tried for 2.0.0 were not saved, except the one that failed, so these are new.",
+  "cases": [
+    {"id": "approved-picture-prompt", "expect": "ys-director", "prompt": "I have an approved picture of a woman at a bus stop in the rain. Write me the prompt to turn it into a 5-second video.", "why": "The miss of 2.0.0: no project, no credits, only a prompt"},
+    {"id": "one-loose-video-prompt", "expect": "ys-director", "prompt": "Write a video prompt for a slow push in on an old piano in an empty hall.", "why": "A prompt on its own"},
+    {"id": "idea-to-shot-plan", "expect": "ys-director", "prompt": "I want a 30-second ad for my coffee shop. Turn the idea into a script and a shot plan."},
+    {"id": "choose-a-take", "expect": "ys-director", "prompt": "Here are three takes of the same shot. Which one should go in the film, and why?"},
+    {"id": "delivery-check", "expect": "ys-director", "prompt": "Check my finished ad before I send it to the client: loudness, frame rate, black frames."},
+    {"id": "start-generation", "expect": "ys-film-ai", "prompt": "My shot plan is approved. Start a generation project on Higgsfield, quote every job and show me the total before I set a credit cap."},
+    {"id": "repair-paid-take", "expect": "ys-film-ai", "prompt": "Shot S04 came back from Higgsfield with the cup passing through the table. Repair it with one change and stay under my credit cap."},
+    {"id": "credits-left", "expect": "ys-film-ai", "prompt": "How many credits are left under the cap of this film, and which Seedance drafts expire this week?"},
+    {"id": "job-timeout", "expect": "ys-film-ai", "prompt": "The Higgsfield call for S02 timed out. Was I charged, and may I send it again?"},
+    {"id": "job-prompt-in-project", "expect": "ys-film-ai", "prompt": "Write the HappyWan prompt for the next planned job, S01 to S03, then preflight and quote it."},
+    {"id": "motion-graphics-chart", "expect": ["ys-director", "provenia"], "prompt": "Make an animated bar chart of our sales for the middle of the video.", "why": "Both descriptions claim motion graphics. What matters here is that no credits skill starts"},
+    {"id": "landing-page", "expect": "provenia", "prompt": "Design a landing page for my bakery, with Arabic and French versions."},
+    {"id": "logo", "expect": "provenia", "prompt": "Design a logo for my delivery service. Show me three directions."},
+    {"id": "trim-a-file", "expect": "none", "prompt": "Cut the first 3 seconds off clip.mp4 and save it as clip-2.mp4."},
+    {"id": "backend-bug", "expect": "none", "prompt": "My FastAPI endpoint returns 500 when the email field is empty. What should I check first?"}
+  ]
+}

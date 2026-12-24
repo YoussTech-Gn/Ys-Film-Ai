@@ -48,7 +48,7 @@ The cap in the contract is a promise. The guard makes the agent keep it: a hook 
 python scripts/guard.py install production-contract.json --agent claude --project FOLDER_YOU_OPEN
 ```
 
-This only shows the settings. The owner looks at them, then the same command with `--write` adds them to `.claude/settings.local.json`, or to `.codex/hooks.json` with `--agent codex`. Other hooks in the file stay. For another film, run `install` again with its contract. To turn the guard off, the owner deletes its entries from that file.
+This only shows the settings. The owner looks at them, then the same command with `--write` adds them to `.claude/settings.local.json`, or to `.codex/hooks.json` with `--agent codex`. Other hooks in the file stay. For another film, run `install` again with its contract. The settings hold the full path of `guard.py`. If the skill moves, or a plugin update puts it in a new folder, Claude Code blocks the calls because the script is missing. Run `install` again then. To turn the guard off, the owner deletes its entries from that file.
 
 1. Trust the folder. Claude Code ignores the hooks of a folder that is not trusted, and Codex skips hooks nobody reviewed.
 2. Start a new session and take one live estimate, which is free.

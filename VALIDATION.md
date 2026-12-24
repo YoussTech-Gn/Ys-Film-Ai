@@ -1,4 +1,17 @@
-# Validation for 2.3.0
+# Validation for 2.4.0
+
+Version 2.4.0 changes when the skill starts by itself, adds a test for that, and can be installed as a Claude Code plugin. The scripts are the same as in 2.3.0.
+
+| Check | Result |
+| - | - |
+| Which skill starts, Claude Code | PENDING_ROUTING |
+| Which skill starts, Codex | PENDING_CODEX |
+| Plugin | On Linux, 2026-12-24, Claude Code 2.1.358: `claude plugin validate --strict` passes, and it installs from a local copy of this repository |
+| 1080p run | PENDING_1080P |
+
+The guard is not part of the plugin. It watches one contract that the owner names, so `guard.py install` stays the only way to turn it on.
+
+## Checked for 2.3.0
 
 Version 2.3.0 adds `ledger.py reconcile` and the `repairs` check in preflight. No credits were spent on it. **Neither has been used on a paid job sent with this version.** The next paid test is [planned with its pass and fail rules](docs/proof/1080P-RUNBOOK.md) and has not been run.
 

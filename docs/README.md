@@ -10,5 +10,5 @@ These files show what was true on the day they were written. If one disagrees wi
 | [proof/1080P-RUNBOOK.md](proof/1080P-RUNBOOK.md) | The next paid test, with its pass and fail rules. Not run yet |
 | [pilot/](pilot/README.md) | An earlier plan for the same scene. It was never paid for |
 | [WORKSHOP-STUDY.md](WORKSHOP-STUDY.md) | What a six-hour filmmaking workshop changed in the skill |
-| [AUDIT.md](AUDIT.md), [UPGRADE-PLAN.md](UPGRADE-PLAN.md) | How version 2.0.0 was checked and planned. Finished |
-| [parts/](parts/README.md) | The 11 work orders for the upgrade. Finished |
+| [archive/AUDIT.md](archive/AUDIT.md), [archive/UPGRADE-PLAN.md](archive/UPGRADE-PLAN.md) | How version 2.0.0 was checked and planned. Finished |
+| [archive/parts/](archive/parts/README.md) | The 11 work orders for the upgrade. Finished |
