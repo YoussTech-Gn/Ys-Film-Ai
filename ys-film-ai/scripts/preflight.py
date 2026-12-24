@@ -7,6 +7,7 @@ Reads local files only. The live model catalog wins over specs/models.json.
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import re
@@ -24,7 +25,7 @@ ROLES = ("image", "video", "audio", "start_frame", "end_frame")
 FRAME_ROLES = ("start_frame", "end_frame")
 REQUEST_FIELDS = {
     "model", "purpose", "resolution", "aspect_ratio", "seconds", "setup_seconds",
-    "takes", "shots", "references", "deliveries", "prompt_path", "finalises",
+    "takes", "shots", "references", "deliveries", "prompt_path", "finalises", "repairs",
 }
 SHOT_FIELDS = {"shot_id", "seconds"}
 REFERENCE_FIELDS = {"role", "element", "path", "seconds", "real_person"}
@@ -56,6 +57,9 @@ planned request (JSON object, unknown fields are refused):
   deliveries     optional list of delivery ids. Default: all in the contract
   prompt_path    optional. Copied into the job log
   finalises      optional. job_id of the draft this request finalises
+  repairs        optional. job_id of the take this request repeats. Only one
+                 input may differ from that job: the prompt, one reference,
+                 or one setting
 
 example:
 
@@ -81,6 +85,7 @@ example:
 class Report:
     def __init__(self):
         self.checks = []
+        self.changed = None  # what a repair changes, set by check_repairs
 
     def add(self, status, check, message):
         self.checks.append({"check": check, "status": status, "message": message})
@@ -156,6 +161,42 @@ def split_ids(text):
     return [item.strip() for item in (text or "").split(";") if item.strip()]
 
 
+def settings_of(row):
+    try:
+        settings = json.loads(row.get("settings") or "{}")
+    except ValueError:
+        return {}
+    return settings if isinstance(settings, dict) else {}
+
+
+def reference_files(request, contract, contract_path):
+    """The file behind each reference, with its hash if it can be read, and references with no file."""
+    declared = {element["id"]: element.get("reference") for element in contract["elements"]}
+    files, missing = [], []
+    for reference in request.get("references", []):
+        name = reference.get("element") or reference["path"]
+        path = reference.get("path") or declared.get(name)
+        if not path:
+            missing.append(name)
+            continue
+        entry = {"ref": name, "path": path}
+        file = contract_file(contract_path, path)
+        if file.is_file():
+            entry["sha256"] = hashlib.sha256(file.read_bytes()).hexdigest()
+        files.append(entry)
+    return files, missing
+
+
+def prompt_hash(request, contract_path):
+    """SHA-256 of the prompt file, or None. Line endings do not count, because Git changes them on Windows."""
+    if not request.get("prompt_path"):
+        return None
+    file = contract_file(contract_path, request["prompt_path"])
+    if not file.is_file():
+        return None
+    return hashlib.sha256(file.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def validate_request(request):
     """Raise ValueError on a malformed request, so a typo never skips a check."""
     if not isinstance(request, dict):
@@ -179,7 +220,7 @@ def validate_request(request):
             raise ValueError(f"Request needs {name}")
     if request["purpose"] not in PURPOSES:
         raise ValueError("purpose must be one of: " + ", ".join(PURPOSES))
-    for name in ("aspect_ratio", "prompt_path", "finalises"):
+    for name in ("aspect_ratio", "prompt_path", "finalises", "repairs"):
         if name in request and (not isinstance(request[name], str) or not request[name]):
             raise ValueError(f"{name} must be a nonempty string")
     seconds(request, "seconds", "Request")
@@ -486,6 +527,127 @@ def check_finalises(report, request, contract, contract_path, now):
         report.passed("finalises", f"{job_id} is still available.")
 
 
+def changed_references(request, contract, contract_path, parent):
+    """Names of the references that differ from the parent job, and names that cannot be compared."""
+    def by_name(files, names):
+        found = {name: [] for name in names}
+        for item in files:
+            found.setdefault(item["ref"], []).append(item)
+        return found
+
+    names = [item.get("element") or item["path"] for item in request.get("references", [])]
+    new = by_name(reference_files(request, contract, contract_path)[0], names)
+    old = by_name(settings_of(parent).get("reference_files", []), split_ids(parent.get("input_refs")))
+    changed, unclear = [], []
+    # A reference named by its path gets a new name with a new file. That is one swap, not two changes.
+    gone, added = [name for name in old if name not in new], [name for name in new if name not in old]
+    changed += [" -> ".join(pair) for pair in zip(gone, added)]
+    changed += gone[len(added):] + added[len(gone):]
+    for name in new:
+        if name not in old:
+            continue
+        hashes = [sorted(item.get("sha256") or "" for item in side[name]) for side in (old, new)]
+        if all(side and "" not in side for side in hashes):
+            if hashes[0] != hashes[1]:
+                changed.append(name)
+        elif sorted(item["path"] for item in old[name]) != sorted(item["path"] for item in new[name]):
+            changed.append(name)
+        else:
+            unclear.append(name)
+    return changed, unclear
+
+
+def defects(contract, contract_path, job_id):
+    """(shot, failure class) of every defect logged for one job."""
+    path = contract_file(contract_path, contract["take_log"])
+    takes = read_csv(path)[1] if path.exists() else []
+    return {
+        (take.get("shot_id"), take["failure_class"]) for take in takes
+        if take.get("job_id") == job_id and take.get("failure_class")
+    }
+
+
+def check_repairs(report, request, contract, contract_path):
+    """A repair changes one input of a finished job, and the same method is not tried a third time."""
+    rows = []
+    if contract.get("job_log"):
+        path = contract_file(contract_path, contract["job_log"])
+        rows = read_csv(path)[1] if path.exists() else []
+    jobs = {row.get("job_id"): row for row in rows}
+    if not request.get("repairs"):
+        shots = {shot["shot_id"] for shot in request.get("shots", [])}
+        for row in rows:
+            settings = settings_of(row)
+            again = shots & set(settings.get("shots", []))
+            if (
+                again and row.get("status") == "completed" and settings.get("purpose") == request["purpose"]
+                and row.get("job_id") != request.get("finalises")
+            ):
+                report.warn(
+                    "repairs", f"{', '.join(sorted(again))} was already generated in {row['job_id']}. "
+                    "If this repeats that take, name the job in repairs.",
+                )
+                break
+        return
+    parent = jobs.get(request["repairs"])
+    if parent is None or parent.get("status") != "completed":
+        report.fail("repairs", f"{request['repairs']} is not a completed job in the job log.")
+        return
+
+    before, changed, unclear = settings_of(parent), [], []
+    old_prompt, new_prompt = before.get("prompt_sha256"), prompt_hash(request, contract_path)
+    if old_prompt and new_prompt:
+        changed += ["prompt"] if old_prompt != new_prompt else []
+    elif parent.get("prompt_path") or request.get("prompt_path"):
+        unclear.append("prompt")
+    references, unknown = changed_references(request, contract, contract_path, parent)
+    changed += [f"reference {name}" for name in references]
+    unclear += [f"reference {name}" for name in unknown]
+    changed += ["model"] if parent.get("model_version") != request["model"] else []
+    for name in ("resolution", "aspect_ratio"):
+        if str(before.get(name, "")).lower() != str(request.get(name, "")).lower():
+            changed.append(name)
+    if Fraction(parent.get("seconds") or 0) != Fraction(request.get("seconds") or 0):
+        changed.append("seconds")
+    if set(before.get("shots", [])) != {shot["shot_id"] for shot in request.get("shots", [])}:
+        changed.append("shots")
+
+    if len(changed) > 1:
+        report.fail(
+            "repairs", f"{len(changed)} things differ from {parent['job_id']}: {', '.join(changed)}. Change one. "
+            "If the plan really changes, it is a new approach: leave repairs out and tell the owner.",
+        )
+        return
+    if unclear:
+        report.unverified(
+            "repairs", f"No hash to compare for {', '.join(unclear)}. Confirm that only one thing differs.",
+        )
+    report.changed = method = changed[0].split(" ")[0] if changed else "nothing"
+
+    # Walk back over the repairs that used the same method.
+    chain, row = [parent["job_id"]], parent
+    while settings_of(row).get("changed") == method:
+        row = jobs.get(settings_of(row).get("repairs"))
+        if row is None or row["job_id"] in chain:
+            break
+        chain.append(row["job_id"])
+    if method == "nothing" and len(chain) > 1:
+        report.fail("repairs", f"This request was already sent {len(chain)} times unchanged. Switch method.")
+    elif len(chain) > 2:
+        found = [defects(contract, contract_path, job) for job in chain[:3]]
+        if set.intersection(*found):
+            report.fail(
+                "repairs", f"The same defect came back after {len(chain) - 1} repairs of the {method}. Switch method.",
+            )
+        elif not all(found):
+            report.unverified(
+                "repairs", f"The {method} was already repaired {len(chain) - 1} times and take-log.csv does not say "
+                "whether the defect is the same. If it is, switch method.",
+            )
+    if "repairs" not in report.names("FAIL") + report.names("UNVERIFIED"):
+        report.passed("repairs", f"Compared with {parent['job_id']}, this changes: {''.join(changed) or 'nothing'}.")
+
+
 def preflight(request, contract, contract_path, snapshot, now=None):
     """Check one planned request and return a Report."""
     validate_request(request)
@@ -496,6 +658,7 @@ def preflight(request, contract, contract_path, snapshot, now=None):
     check_consent(report, request, contract)
     if request.get("finalises"):
         check_finalises(report, request, contract, contract_path, now)
+    check_repairs(report, request, contract, contract_path)
     model = find_model(snapshot, request["model"])
     if model is None:
         report.unverified("model", f"{request['model']} is not in the snapshot, so its limits were not checked.")

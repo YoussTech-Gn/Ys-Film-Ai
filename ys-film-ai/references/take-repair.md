@@ -39,8 +39,12 @@ Grade: Hypothesis, cheapest first. Steps 1 and 2 follow W 4:28:18 and 4:26:56.
 1. Write the time and the visible defect: "frame 38, cup passes through the table".
 2. Choose one `root_cause`. It is a guess until the next take.
 3. Change only that. Same model, settings, references and length.
-4. Write the change in `next_action` and save the prompt as a new version.
+4. Write the change in `next_action` and save the prompt as a new version. In the new request, name the old job: `"repairs": "JOB_ID"`.
 5. Compare the same moment in both takes, then look at the whole take again.
+
+With `repairs`, preflight compares the new request with the old job: the text of the prompt, each reference file, the model, the resolution, the ratio, the length and the shots. It refuses a second difference, and it refuses to send the same request a third time. A job logged before 2.3.0 has no prompt to compare, so the check is UNVERIFIED (Script).
+
+Sometimes more has to change, for example a shorter job for one shot out of three. That is a new approach and not a repair. Leave `repairs` out and tell the owner that the two takes cannot be compared. Preflight then only warns that the shot was generated before (Script).
 
 | `root_cause` | What to change | Do not |
 | - | - | - |
@@ -61,7 +65,7 @@ An unchanged rerun is a fair test only when nothing in the prompt or references 
 
 ## After two repeats, switch method
 
-If the same defect returns in two retries after the first failure, stop retrying that way (Hypothesis, the same limit as in Director's take audit). Choose one:
+If the same defect returns in two retries after the first failure, stop retrying that way (Hypothesis, the same limit as in Director's take audit). Preflight counts repairs of the same kind in a row. It refuses the third if `take-log.csv` shows the same `failure_class` on the same shot each time, and asks if the log does not say (Script). Choose one:
 
 - Change the angle or framing so that the defect cannot be seen.
 - Split the shot at a cut, or remove the second event.

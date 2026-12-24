@@ -1,0 +1,35 @@
+{
+  "model": "happy_wan",
+  "purpose": "final",
+  "resolution": "1080p",
+  "aspect_ratio": "16:9",
+  "seconds": 11,
+  "setup_seconds": 1.5,
+  "takes": 1,
+  "shots": [
+    {
+      "shot_id": "S01"
+    },
+    {
+      "shot_id": "S02"
+    },
+    {
+      "shot_id": "S03"
+    }
+  ],
+  "references": [
+    {
+      "role": "image",
+      "element": "@Odile"
+    },
+    {
+      "role": "image",
+      "element": "@Watch"
+    },
+    {
+      "role": "image",
+      "element": "@Shop"
+    }
+  ],
+  "prompt_path": "prompts/01-group.md"
+}

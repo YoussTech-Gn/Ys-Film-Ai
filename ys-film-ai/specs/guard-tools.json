@@ -12,6 +12,7 @@
     "get_preset_instructions", "get_presets", "job_display", "jobs_wait", "list_voices", "list_workspaces",
     "media_confirm", "media_import_url", "media_upload", "media_upload_widget", "models_explore",
     "show_generation_by_ids", "show_generations", "show_medias", "show_plans_and_credits",
-    "show_reference_elements", "transactions"
-  ]
+    "show_reference_elements"
+  ],
+  "history": ["transactions"]
 }

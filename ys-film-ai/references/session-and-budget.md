@@ -116,7 +116,7 @@ python scripts/ledger.py production-contract.json submit JOB_ID
 python scripts/ledger.py production-contract.json submit JOB_ID --provider-job-id PROVIDER_ID
 ```
 
-6. **Reconcile** with the credits really charged, read from the account's transactions and not from the quote.
+6. **Close the job** with the credits really charged, read from the account's transactions and not from the quote.
 
 ```text
 python scripts/ledger.py production-contract.json complete JOB_ID --billed CREDITS --output-path takes/s01-s02-a.mp4
@@ -141,6 +141,30 @@ python scripts/ledger.py production-contract.json release JOB_ID_1 JOB_ID_2
 | Generate from the `quote_ref` the estimate returned, so what is sent is what was priced | Official workflow | Live: `generate_video` |
 | Read `adjustments` in the answer. An unsupported duration is moved to an allowed one without an error | Official workflow | Live: `generate_video` |
 | If the number of returned job IDs differs from the takes you reserved, stop and check the transactions before sending more | Hypothesis | Plan section 4.1 |
+
+## Compare the account with the log
+
+Do this at the end of a session and before you ask for more credits.
+
+1. Settle every job that has ended.
+2. Call the `transactions` tool. It is free. Go on with `next_cursor` until you are past the first job. The guard keeps what it sees, without older entries. Without the guard, save each answer as a JSON file.
+3. Run `reconcile`. In ledger mode add `--transactions PAGE_1.json PAGE_2.json`.
+
+```text
+python scripts/ledger.py production-contract.json reconcile
+```
+
+| Exit | Meaning | Do |
+| - | - | - |
+| 0 | Every charge has its job and every paid job its charge | Report the two totals |
+| 1 | A charge has no job, a job has no charge, or the amounts differ | Tell the owner before anything else is sent |
+| 2 | Something is open: a running job, a page not read, a job without a sending time | Do what the line says, then run it again |
+
+The account gives a name, an amount and a time, and no job id. So the match rests on the model, the price and the time: a charge must appear within 15 minutes of sending. Two equal jobs sent together can be swapped, which does not change the totals.
+
+The same account may pay for other work. **Only the owner can say so.** Then add `--not-ours CREATED_AT` for that charge, with the time copied exactly. `--since` and `--until` limit the period. Logs from before 2.3.0 hold no sending time, so they need `--since` and end with exit 2 at best.
+
+Grade: Script for the comparison. Trial for the match: on the account of the one paid scene it found all seven charges (Proof). That a charge appears when the job is sent, and not when it ends, is Hypothesis.
 
 ## While a job runs
 
