@@ -24,7 +24,8 @@ def answer(name, given):
         return {"behavior": "allow", "updatedInput": given["input"]}
     if name == "estimate_video_cost":
         return {"cost": {"credits": 40, "credits_exact": 40}, "quote_ref": "quote:" + uuid.uuid4().hex[:12]}
-    return {"jobs": [{"id": str(uuid.uuid4()), "status": "queued"}]}
+    # Words, as in the first real paid answer of 2026-12-24.
+    return f'Submitted 1 job.\n- {uuid.uuid4()} "A test prompt"'
 
 
 def main():
@@ -40,7 +41,8 @@ def main():
         elif method == "tools/call":
             with open(sys.argv[1], "a", encoding="utf-8") as log:
                 log.write(json.dumps({"tool": params["name"], "input": params.get("arguments")}) + "\n")
-            text = json.dumps(answer(params["name"], params.get("arguments")))
+            text = answer(params["name"], params.get("arguments"))
+            text = text if isinstance(text, str) else json.dumps(text)
             result = {"content": [{"type": "text", "text": text}]}
         if "id" in message:
             print(json.dumps({"jsonrpc": "2.0", "id": message["id"], "result": result}), flush=True)

@@ -1,5 +1,5 @@
 {
-  "note": "Higgsfield MCP tools by what they can cost. A tool in no list is treated as one that may cost credits.",
+  "note": "Higgsfield MCP tools by what they can cost. A tool in paid has no quote_ref. A tool in no list is treated the same way.",
   "source": "Tool descriptions of the Higgsfield MCP server, read without spending credits",
   "verified_at": "2026-12-24",
   "estimate": ["estimate_audio_cost", "estimate_image_cost", "estimate_video_cost"],
@@ -14,5 +14,9 @@
     "show_generation_by_ids", "show_generations", "show_medias", "show_plans_and_credits",
     "show_reference_elements"
   ],
-  "history": ["transactions"]
+  "history": ["transactions"],
+  "paid": [
+    "canvas_run", "execute_preset", "generate_3d", "motion_control", "outpaint_image", "reframe",
+    "remove_background", "upscale_image", "upscale_video", "voice_change"
+  ]
 }
