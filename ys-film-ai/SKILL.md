@@ -3,14 +3,14 @@ name: ys-film-ai
 description: Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once. Use to start a generation project, group shots into jobs, prepare character, location or voice references, build a previs, write Seedance, HappyWan, Muse Video or Seedream prompts for planned shots, check and quote a request, track credits, drafts and timeouts, repair a failed take, or hand takes back for editing and QC. Not for story, creative direction, shot design, choosing the final take, technical QC or delivery review. Those belong to YS Director.
 metadata:
   author: YoussTech
-  version: "2.1.1"
+  version: "2.2.0"
 ---
 
 # YS Film AI
 
 Take shots someone has already approved and return takes that can be used, at a known cost. The value is control: which asset version was used, what each job cost, when a draft expires, and why a retry changed one thing.
 
-**Status: tried on one paid scene, which is weak evidence.** Three shots on `happy_wan` at 480p came back usable, one with a timing defect the owner accepted, and the log matched the account. No 1080p final, second video model, expiring draft or real timeout has been tried. Vendor limits were read on the dates given. Say so when it affects a decision.
+**Status: tried on one paid scene, which is weak evidence.** Three shots on `happy_wan` at 480p came back usable, one with a timing defect the owner accepted, and the log matched the account. No 1080p final, second video model, expiring draft or real timeout has been tried, and the guard has not yet watched a paid job. Vendor limits were read on the dates given. Say so when it affects a decision.
 
 ## Borders
 
@@ -21,6 +21,15 @@ Take shots someone has already approved and return takes that can be used, at a 
 | Report what it saw in a take | Claim technical QC. Without Director's `qc_media.py` result, technical QC is UNVERIFIED |
 
 [YS Director](https://github.com/YoussTech-Gn/Ys-Director) is a separate skill. If it is not installed, do your part, mark creative approval as missing, and name the open checks. For a request that is only planning, review or QC, say that it belongs to YS Director.
+
+## Guard mode and ledger mode
+
+| Mode | What stops a wrong paid call |
+| - | - |
+| Guard | `guard.py` runs as a hook. It reads the price from the live estimate and lets a call through once, only for a job you reserved and submitted |
+| Ledger | Nothing but you. The log refuses to reserve over the cap, but it cannot stop a call |
+
+Run `python scripts/guard.py status CONTRACT` after the first live estimate. Say which mode is active before the first paid job. In ledger mode, offer to [turn the guard on](references/session-and-budget.md#turn-the-guard-on), and go on if the owner declines. Never edit the guard's settings, its `.guard.json` file or the cap to get past a refusal. Do what the refusal says, or ask the owner.
 
 ## Before any credit is spent
 
@@ -43,9 +52,9 @@ Open one guide per step, when you reach it.
 | 3. Plan the group | Take out shots that [should be built, not generated](references/shots-and-previs.md#build-it-instead-of-generating-it). Put neighbouring shots into one job, split at a cut, choose the cheapest spatial control | [Shots and previs](references/shots-and-previs.md) |
 | 4. Write the prompt | Use the grammar of the chosen model and save the prompt as a file | [Prompt grammars](references/prompt-grammars.md) |
 | 5. Preflight | `FAIL`: change the plan. `UNVERIFIED`: look it up live | [One paid job](references/session-and-budget.md#one-paid-job-start-to-end) |
-| 6. Quote | Take a live estimate for one take, then record it | Same section |
+| 6. Quote | Take a live estimate for one take, then record it with its `quote_ref` | Same section |
 | 7. Reserve | Hold the credits for every take you will send now, before sending the first. Repeats stay unreserved | Same section |
-| 8. Submit | Mark the job as submitted, **then** send it, then add the provider's id. While it runs, [do other work](references/session-and-budget.md#while-a-job-runs) | Same section |
+| 8. Submit | Mark the job as submitted, **then** send the `quote_ref` and nothing else, then check that the provider's id is in the log. While it runs, [do other work](references/session-and-budget.md#while-a-job-runs) | Same section |
 | 9. Record | Enter the credits really charged. Then add one row per shot to `take-log.csv` | [Log first](references/take-repair.md#log-first-then-judge) |
 | 10. Repair | Reuse, trim or crop first. Otherwise change one thing. After two repeats, switch method | [Take repair](references/take-repair.md) |
 | 11. Hand back | Return the files, the logs, known defects and every UNVERIFIED point | [Post and handoff](references/post-handoff.md) |
@@ -75,6 +84,7 @@ They read and write local files only and never call Higgsfield. You make the liv
 | - | - | - |
 | `init_project.py` | Create the contract, plan and logs | 0 created, 1 refused |
 | `preflight.py` | Check a planned request against the model limits, the plan, consent and the delivery size | 0 pass, 1 fail, 2 unverified |
+| `guard.py` | `install` and `status` of the hook, `approve-cap` for the owner | 0 done, 1 refused, 2 not seen running |
 | `ledger.py` | `quote`, `reserve`, `release`, `submit`, `complete`, `fail`, `unknown`, `resolve`, `refund`, `due`, `summary` | 0 done, 1 refused, 2 unverified |
 
 `--help` lists the request fields and the order of the ledger steps. Change `job-log.csv` only through `ledger.py`.

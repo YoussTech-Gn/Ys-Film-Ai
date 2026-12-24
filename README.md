@@ -12,7 +12,7 @@ https://github.com/YoussTech-Gn/Ys-Film-Ai
 
 Copy the complete ys-film-ai folder into the skills directory
 for the agent I am using in this project.
-Verify that ys-film-ai/SKILL.md is installed and says version 2.1.1.
+Verify that ys-film-ai/SKILL.md is installed and says version 2.2.0.
 Tell me how to invoke it in a new session.
 ```
 
@@ -65,12 +65,25 @@ The [full story, with every credit](docs/proof/RESULT.md), is in the repo.
 AI video is fun until you ask where the credits went. With this skill, your agent:
 
 1. **Asks the price first.** It gets a live quote for every job before anything is paid for.
-2. **Waits for your limit.** You set a credit cap. The log refuses to set aside credits for a job that would go over it.
+2. **Waits for your limit.** You set a credit cap. The log refuses to set aside credits for a job that would go over it, and [the guard](#the-guard) can stop the call itself.
 3. **Prepares the pictures.** Faces, places and props come first, to help your character stay the same person in the next shot.
 4. **Writes the prompts and sends the jobs.** Neighbouring shots can share one job.
 5. **Fixes one thing at a time.** If a cup passes through a table, it repairs the cup. It does not start your film again.
 
-**One honest warning:** the agent sends the jobs, so the cap only protects you while the agent follows the skill. Look at your Higgsfield balance yourself too. Trust, but count.
+## The guard
+
+The agent sends the jobs. Without help, your cap only works while the agent remembers it. So ask for a bouncer:
+
+> Turn on the guard for this project. Show me the settings before you write them.
+
+| | Ledger mode | Guard mode |
+| - | - | - |
+| Who writes down the price | The agent | The guard, straight from Higgsfield's answer |
+| A paid call nobody reserved | Goes through | Stopped |
+| The same job sent twice | Goes through | Stopped |
+| Your cap goes up | Nobody asks | You are asked, with the number |
+
+It runs on your computer as a hook in Claude Code or Codex, and it costs nothing. It is a good bouncer, not a bank vault. It cannot see calls made outside the Higgsfield tools, and an agent with a terminal could switch it off. It is weaker in Codex, which has no setting to stop a call when a hook crashes. Look at your Higgsfield balance yourself too. Trust, but count.
 
 ## No shot plan yet?
 
@@ -89,8 +102,8 @@ Film AI also works alone. It will just tell you that nobody has approved the cre
 
 - **One paid scene is all the proof there is.** It was one model at 480p. That is a start, not a guarantee.
 - No 1080p final has been made.
-- Versions 2.1.0 and 2.1.1 learned from that scene, but their new advice has not been tried on another paid one.
-- The scripts pass their tests on Linux and Windows.
+- Everything added since version 2.1.0, the guard included, has not been tried on a paid scene.
+- The scripts pass their tests on Linux, Windows and macOS.
 - In 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion.
 - It has not been tried in Codex yet.
 

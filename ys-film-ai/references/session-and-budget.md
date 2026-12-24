@@ -40,6 +40,34 @@ python scripts/ledger.py production-contract.json due
 
 Commands here assume the skill folder is the current folder and the contract path is adjusted. On Windows use `py -3` in place of `python`.
 
+## Turn the guard on
+
+The cap in the contract is a promise. The guard makes the agent keep it: a hook that checks every Higgsfield tool call before it leaves. It needs Claude Code 2.1.295 or newer, or Codex, and it watches one contract at a time.
+
+```text
+python scripts/guard.py install production-contract.json --agent claude --project FOLDER_YOU_OPEN
+```
+
+This only shows the settings. The owner looks at them, then the same command with `--write` adds them to `.claude/settings.local.json`, or to `.codex/hooks.json` with `--agent codex`. Other hooks in the file stay. For another film, run `install` again with its contract. To turn the guard off, the owner deletes its entries from that file.
+
+1. Trust the folder. Claude Code ignores the hooks of a folder that is not trusted, and Codex skips hooks nobody reviewed.
+2. Start a new session and take one live estimate, which is free.
+3. Run `python scripts/guard.py status production-contract.json`. `guard` means the hook saw a call in the last hour. Anything else means **ledger mode**, whatever the settings say.
+
+| With the guard on | |
+| - | - |
+| Price | Read from the estimate itself. `quote` refuses a different `--cost-each`, and an estimate for another model, length or size |
+| Sending | Only `{"ref": "QUOTE_REF"}`, once per submitted job. Put every setting in the estimate |
+| New or higher cap | Claude Code asks the owner at the first paid call. In Codex the owner runs `guard.py approve-cap` in their own terminal |
+| A tool that takes no `quote_ref`, such as `upscale_video` | Claude Code asks the owner each time. Codex refuses it |
+| After sending | The provider's id is recorded. If the call failed, the job becomes `unknown` and its credits stay held |
+
+**When the owner says no, or a call never left,** the job still counts as sent. Close it with `unknown`, then `resolve JOB_ID --outcome failed --billed 0`, and take a new estimate.
+
+**What it cannot stop:** a call made outside these tools, such as a shell command or the website, and an agent that edits the settings, the log or the guard's file. Codex documents no way to block a call when a hook crashes, so there the guard is weaker. The balance in the account is the last word.
+
+Grade: Script for the rules. Hypothesis for a real paid job, because none has been sent through it.
+
 ## One paid job, start to end
 
 Grade of the loop: Trial. On one paid scene the log matched the account, job by job (Proof). The order and the cap are enforced by Script.
@@ -70,10 +98,10 @@ python scripts/preflight.py production-contract.json requests/s01-s02.json
 ```
 
 3. **Get a live estimate** for one take, with the real prompt, references and settings. Never reuse an old figure or one from a web page.
-4. **Record, then reserve.** `quote` runs preflight again and prints one `job_id` per take. `reserve` takes all of them or none.
+4. **Record, then reserve.** `quote` runs preflight again and prints one `job_id` per take. Give it the `quote_ref` of the estimate. `--cost-each` may be left out when the guard saw that estimate, and `price_source` in the answer says who gave the price: `guard` or `typed`. `reserve` takes all of them or none.
 
 ```text
-python scripts/ledger.py production-contract.json quote requests/s01-s02.json --cost-each LIVE_QUOTE
+python scripts/ledger.py production-contract.json quote requests/s01-s02.json --quote-ref QUOTE_REF --cost-each LIVE_QUOTE
 python scripts/ledger.py production-contract.json reserve JOB_ID_1 JOB_ID_2
 ```
 
@@ -81,7 +109,7 @@ python scripts/ledger.py production-contract.json reserve JOB_ID_1 JOB_ID_2
 
    For a check you confirmed live, add `--accept-unverified CHECK_NAME`. The name is kept in the row.
 
-5. **Mark as submitted, then send.** Do this for each job, in this order, so a crash never hides a job that may have been paid.
+5. **Mark as submitted, then send.** Do this for each job, in this order, so a crash never hides a job that may have been paid. Send `params: {"ref": "QUOTE_REF"}` with no other field. The second command is not needed when the guard already recorded the id.
 
 ```text
 python scripts/ledger.py production-contract.json submit JOB_ID
