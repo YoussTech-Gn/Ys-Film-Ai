@@ -27,6 +27,8 @@ The red second hand in S02, take 1 above and take 2 below, at clip frames 86, 98
 
 Sound was read from the spectrogram, not judged by ear. In take 1 the ticking stops near 7.5 seconds, as asked. In take 2 it does not. Three more limits: one pendulum was tracked frame by frame and the others were looked at in stills, the clips were judged from frames and not watched at speed, and Director's `qc_media.py` was not run.
 
+Take 1 is the clip in the README. It is in [docs/media](../media/stopped-watch-1080p.mp4) with all its frames, compressed again from 24.7 to 3.8 MB, beside a silent preview.
+
 ## What was changed for the repair
 
 Only the text of shot 2. [Prompt 01](1080p/prompts/01-group.md) said that the hand is still until the second click. [Prompt 02](1080p/prompts/02-group.md) gave the two events their own times: turning until 5.3 seconds, then fingers at rest, and only then the hand. Preflight compared both requests and confirmed that nothing but the prompt differs.
