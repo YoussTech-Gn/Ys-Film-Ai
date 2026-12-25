@@ -1,6 +1,6 @@
 ---
 name: ys-film-ai
-description: Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once. Use inside a generation project: to start one, group planned shots into jobs, prepare character, location or voice references, build a previs, write the Seedance, HappyWan, Muse Video or Seedream prompt of a job that will be quoted and sent, check and quote a request, track credits, drafts and timeouts, repair a paid take, or hand takes back for editing and QC. Not for a prompt on its own, such as one for an approved picture, nor for story, creative direction, shot design, titles and motion graphics, choosing the final take, technical QC or delivery review. Those belong to YS Director.
+description: "Turn an approved shot plan into generated takes through Higgsfield within a credit limit, with every paid job recorded once. Use inside a generation project: to start one, group planned shots into jobs, prepare character, location or voice references, build a previs, write the Seedance, HappyWan, Muse Video or Seedream prompt of a job that will be quoted and sent, check and quote a request, track credits, drafts and timeouts, repair a paid take, or hand takes back for editing and QC. Not for a prompt on its own, such as one for an approved picture, nor for story, creative direction, shot design, titles and motion graphics, choosing the final take, technical QC or delivery review. Those belong to YS Director."
 metadata:
   author: YoussTech
   version: "2.4.0"
