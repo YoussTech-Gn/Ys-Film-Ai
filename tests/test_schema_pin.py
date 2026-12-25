@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 
-ASSETS = Path(__file__).resolve().parents[1] / "assets"
+ASSETS = Path(__file__).resolve().parents[1] / "ys-film-ai" / "assets"
 SCHEMA = ASSETS / "production-contract.schema.json"
 PIN = ASSETS / "schema-pin.json"
 SOURCE_REPO = "https://github.com/YoussTech-Gn/Ys-Director"

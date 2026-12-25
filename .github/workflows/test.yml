@@ -23,5 +23,4 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests
-        working-directory: ys-film-ai
       - run: python .github/scripts/check_repo.py
