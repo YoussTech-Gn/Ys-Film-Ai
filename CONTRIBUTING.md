@@ -35,7 +35,6 @@ For a typo, just send the pull request. For something bigger, open an issue firs
 3. Run the tests:
 
 ```text
-cd ys-film-ai
 python -m unittest discover -s tests
 ```
 

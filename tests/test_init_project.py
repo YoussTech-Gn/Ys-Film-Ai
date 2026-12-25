@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest import mock
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "ys-film-ai"
 sys.path.insert(0, str(ROOT / "scripts"))
 import init_project  # noqa: E402
 import ledger  # noqa: E402
