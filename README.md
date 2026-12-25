@@ -52,19 +52,19 @@ That costs nothing. You get a number, and you decide. Later you can ask things l
 
 ## See what it made
 
-[![A watch repairer winds a stopped pocket watch, and every other clock in the shop stops](docs/media/stopped-watch.webp)](docs/media/stopped-watch.mp4?raw=true)
+[![A watch repairer winds a stopped pocket watch, and every other clock in the shop stops](docs/media/stopped-watch-1080p.webp)](docs/media/stopped-watch-1080p.mp4?raw=true)
 
-*She fixes one watch and breaks every clock in the shop. We have all had that kind of day at work. The preview is silent and the ticking is half the story, so [download the clip with sound](docs/media/stopped-watch.mp4?raw=true) (3 MB).*
+*She fixes one watch and breaks every clock in the shop. We have all had that kind of day at work. The preview is small and silent, and the ticking is half the story, so [download the 1080p clip with sound](docs/media/stopped-watch-1080p.mp4?raw=true) (4 MB).*
 
-This skill made that clip, in version 2.0.0: three shots, 10 seconds, 480p. It cost **16.49 credits**, 10 for the video and 6.49 for the pictures that guided it.
+This skill made that clip, in version 2.3.0: three shots, 11 seconds, 1080p, in one job of **44 credits**. The pictures that guided it came from an earlier 480p version of the scene and had cost 6.49.
 
 It did not go perfectly, and I would rather you hear that from me:
 
-- The first face came back with a dark blond bob. The brief said short grey hair. We tried again.
-- The shop picture arrived with an extra lamp and a window nobody ordered. Cropping them out was free.
-- In the close-up, the second hand starts moving before she has finished winding. An eager little watch. I saw it and kept the shot.
+- In the close-up, the second hand starts moving before she has finished winding. An eager little watch.
+- I paid another 44 credits to fix that. The second take had the same eager watch, and this time the clocks on the wall forgot to stop. So you are looking at the first take.
+- What did work: every credit was quoted first, and the log matched the account to the last one.
 
-The [full story, with every credit](docs/proof/RESULT.md), is in the repo.
+The [full story of this clip](docs/proof/1080P-RESULT.md) is in the repo, and so is [the first one, at 480p](docs/proof/RESULT.md), with its own mistakes.
 
 ## What it does for you
 
