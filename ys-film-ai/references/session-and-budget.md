@@ -66,7 +66,7 @@ This only shows the settings. The owner looks at them, then the same command wit
 
 **What it cannot stop:** a call made outside these tools, such as a shell command or the website, and an agent that edits the settings, the log or the guard's file. Codex documents no way to block a call when a hook crashes, so there the guard is weaker. The balance in the account is the last word.
 
-Grade: Script for the rules. Observed for one paid job: it asked for the cap, let the job through and kept the price, but could not read the provider's id. That was corrected in 2.4.0.
+Grade: Script for the rules. Observed for two paid jobs in Claude Code: it asked once for the cap, let each job through once and kept the prices. It could not read the provider's id of the first. After the correction in 2.4.0 it recorded the second by itself.
 
 ## One paid job, start to end
 

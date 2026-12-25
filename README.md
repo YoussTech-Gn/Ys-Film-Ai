@@ -18,7 +18,7 @@ Tell me how to invoke it in a new session.
 
 You need Python 3.10 or newer, and [Higgsfield connected](https://higgsfield.ai/mcp) to your agent when you want to generate.
 
-In Claude Code you can also install it as a plugin, with one line. The command is then `/ys-film-ai:ys-film-ai`:
+In Claude Code 2.1.275 or newer you can install it as a plugin instead, with one line. Pick one way, not both:
 
 ```text
 /plugin install ys-film-ai --marketplace YoussTech-Gn/Ys-Film-Ai
@@ -36,11 +36,11 @@ In Claude Code you can also install it as a plugin, with one line. The command i
 
 </details>
 
-**Coming from an older version?** Read [MIGRATION.md](MIGRATION.md) first. Version 2 does a different job from the versions before it.
+**Already have it?** Delete the old `ys-film-ai` folder before you copy the new one, and turn [the guard](#the-guard) on again if you use it. Coming from version 4.0.0 or `ai-commercial-director`? Those did a different job, so read [MIGRATION.md](MIGRATION.md) first.
 
 ## Your first five minutes
 
-Start a new session. Type `/ys-film-ai` in Claude Code or `$ys-film-ai` in Codex, then talk to it normally:
+Start a new session. Type `/ys-film-ai` in Claude Code, `/ys-film-ai:ys-film-ai` if you installed the plugin, or `$ys-film-ai` in Codex. Then talk to it normally:
 
 > Start a project from this shot plan. Quote every job and show me the total before I set a credit cap.
 
@@ -62,7 +62,7 @@ It did not go perfectly, and I would rather you hear that from me:
 
 - In the close-up, the second hand starts moving before she has finished winding. An eager little watch.
 - I paid another 44 credits to fix that. The second take had the same eager watch, and this time the clocks on the wall forgot to stop. So you are looking at the first take.
-- What did work: every credit was quoted first, and the log matched the account to the last one.
+- What did work: the price of each take was known before it was sent, and the log matched the account to the last credit.
 
 The [full story of this clip](docs/proof/1080P-RESULT.md) is in the repo, and so is [the first one, at 480p](docs/proof/RESULT.md), with its own mistakes.
 
@@ -74,7 +74,7 @@ AI video is fun until you ask where the credits went. With this skill, your agen
 2. **Waits for your limit.** You set a credit cap. The log refuses to set aside credits for a job that would go over it, and [the guard](#the-guard) can stop the call itself.
 3. **Prepares the pictures.** Faces, places and props come first, to help your character stay the same person in the next shot.
 4. **Writes the prompts and sends the jobs.** Neighbouring shots can share one job.
-5. **Fixes one thing at a time.** If a cup passes through a table, it repairs the cup. It does not start your film again. A script compares the repair with the old job and refuses two changes at once.
+5. **Repairs with one change at a time.** If a cup passes through a table, it looks for a free way out first, such as a trim. If it has to pay for a new take, a script compares the new job with the old one and refuses a second change. Shots that share a job are all made again, so it keeps the good ones it already has. No repair is guaranteed. [Ours failed](docs/proof/1080P-RESULT.md).
 6. **Checks the bill.** It compares the charges in your Higgsfield account with its own log and names any it cannot explain.
 
 ## The guard
@@ -88,9 +88,17 @@ The agent sends the jobs. Without help, your cap only works while the agent reme
 | Who writes down the price | The agent | The guard, straight from Higgsfield's answer |
 | A paid call nobody reserved | Goes through | Stopped |
 | The same job sent twice | Goes through | Stopped |
-| Your cap goes up | Nobody asks | You are asked, with the number |
+| A new or higher cap | Nobody asks | Claude Code asks you, with the number. In Codex the call stops until you approve the cap in your own terminal |
 
-It runs on your computer as a hook in Claude Code or Codex, and it costs nothing. It is a good bouncer, not a bank vault. It cannot see calls made outside the Higgsfield tools, and an agent with a terminal could switch it off. It is weaker in Codex, which has no setting to stop a call when a hook crashes. Look at your Higgsfield balance yourself too. Trust, but count.
+Your yes covers the cap, not each job. While there is room under it, the guard does not ask again.
+
+It runs on your computer as a hook in Claude Code 2.1.295 or newer, or in Codex, and it costs nothing. It is off until you turn it on, also when you installed the plugin. It is a good bouncer, not a bank vault:
+
+- It cannot see calls made outside the Higgsfield tools, and an agent with a terminal could switch it off.
+- It is weaker in Codex, which has no setting to stop a call when a hook crashes.
+- It can also stop a tool of the same name from another service in that folder, such as `generate_image`. [One setting](ys-film-ai/references/session-and-budget.md#turn-the-guard-on) limits it to Higgsfield.
+
+Look at your Higgsfield balance yourself too. Trust, but count.
 
 ## No shot plan yet?
 
@@ -107,8 +115,9 @@ Film AI also works alone. It will just tell you that nobody has approved the cre
 
 ## What is tested, and what is not
 
-- **One paid scene is all the proof there is.** It was made with one model, at 480p and again at 1080p. That is a start, not a guarantee.
+- **One paid scene is all the proof there is.** It was made with one video model, at 480p and again at 1080p. That is a start, not a guarantee.
 - **At 1080p the money was right and the picture was not.** The guard, the log and the account agreed on all 88 credits. One shot has a timing defect, and the one paid repair did not fix it. [The result, failures included](docs/proof/1080P-RESULT.md).
+- **The guard has watched two paid jobs, both in Claude Code.** Both went through once. It could not read the job number of the first one. That was corrected, and the second was recorded by itself. In Codex it has not been tried.
 - The scripts pass their tests on Linux, Windows and macOS.
 - In Claude Code the right skill woke up by itself in all 15 test requests, each tried three times. That is a small test with one model.
 - **In Codex it is not reliable yet.** The test broke off after 6 of 15 requests, and in 3 of those Codex opened Film AI together with Director. Call the skill by name there.

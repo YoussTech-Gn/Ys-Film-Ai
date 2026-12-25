@@ -62,6 +62,6 @@ Not changed in this part. What became of each point: [FOLLOW-UP.md](FOLLOW-UP.md
 
 ## Files
 
-The clip is in [docs/media](../media/stopped-watch.mp4), beside a silent preview for the README. The reference pictures are not in the repository. `job-log.csv` and `take-log.csv` name their paths in the owner's project files, folder `p11-proof`.
+The clip is in [docs/media](../media/stopped-watch.mp4), beside a silent preview. The README showed it until the [1080p run](1080P-RESULT.md). The reference pictures are not in the repository. `job-log.csv` and `take-log.csv` name their paths in the owner's project files, folder `p11-proof`.
 
 Director's `validate_contract.py` passes on this folder with one warning: `@Watch` has no `reference` path, because the pictures live outside the repository and it accepts only paths beside the contract.
