@@ -49,6 +49,11 @@ def main():
                 problems.append(f"{name}: {link} does not exist")
             elif anchor and file.suffix == ".md" and anchor not in anchors(file):
                 problems.append(f"{name}: {link} has no such heading")
+    # Installers such as `npx skills` skip a skill whose unquoted description contains ": ".
+    skill = (ROOT / "ys-film-ai/SKILL.md").read_text(encoding="utf-8")
+    description = re.search(r"^description: (.*)$", skill, re.M)
+    if not description or not re.fullmatch(r'"(?:[^"\\]|\\.)+"', description[1]):
+        problems.append("ys-film-ai/SKILL.md: description must be one double-quoted line")
     versions = {}
     for name, pattern in VERSIONS.items():
         match = re.search(pattern, (ROOT / name).read_text(encoding="utf-8"), re.M)
